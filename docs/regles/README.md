@@ -89,4 +89,6 @@ nombres du jeu.
 - [ ] 0 balise `[OUVERT]` ; chaque `[DÉCISION]` est validée par l'auteur
 - [ ] Chaque règle a au moins un cas nominal, un cas limite et un cas d'interdiction
 - [ ] Priorités, égalités, réserves épuisées et plafonds écrits dans `10-priorites.md`
-- [ ] Invariants propres au jeu listés (conservation du matériel, bornes…) pour `docs/tests.md` § 7
+- [ ] Invariants propres au jeu listés (conservation du matériel, bornes…) pour `docs/tests.md` § 8
+- [ ] Pour chaque règle qui calcule (vainqueur, coût, score…), la formule est écrite assez précisément pour
+      qu'un oracle indépendant puisse la recoder (`docs/tests.md` § 2)

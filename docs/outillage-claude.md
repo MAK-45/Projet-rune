@@ -67,7 +67,9 @@ Pilote le plan pas à pas : voir le mode d'emploi en tête de `PLAN.md`.
   `get-documentation` en dépendent.
 - **En local** : rien à faire.
 - **En session cloud Claude Code** au réseau restreint :
-  - autoriser l'hôte `svelte.dev` dans les réglages réseau de l'environnement ;
+  - utiliser l'environnement cloud **« Projet-rune »** (personnel, créé le 2026-11-20) : il autorise l'hôte
+    `svelte.dev` en plus des registres de paquets. Vérifié dans cet environnement : le serveur MCP démarre,
+    `list-sections` et `svelte-autofixer` répondent ;
   - Node n'utilise le proxy de la session que si `NODE_USE_ENV_PROXY=1` : c'est déjà dans `.mcp.json` pour le
     serveur ; pour la CLI, préfixer : `NODE_USE_ENV_PROXY=1 npx @sveltejs/mcp list-sections`.
 - **Sans accès à `svelte.dev`** (constaté le 2026-11-20 dans l'environnement cloud par défaut) :

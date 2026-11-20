@@ -6,14 +6,16 @@ fixées à l'implémentation (étapes 2 et 3) puis tenues à jour ici.
 
 ## 1. Objectifs
 
-| Objectif                      | Conséquence technique                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Tout est automatique          | Le moteur avance seul jusqu'à la prochaine décision d'un joueur et calcule lui-même les choix légaux.           |
-| Le joueur ne fait que choisir | Chaque décision arrive avec la **liste exhaustive** des options légales et leurs cibles à surligner.            |
-| Règles testables en code      | Moteur en TypeScript pur, exécuté par Vitest dans Node, sans navigateur.                                        |
-| Parties reproductibles        | Déterminisme total : configuration + graine + réponses ⇒ même partie (sauvegarde, annulation, bugs rejouables). |
-| Information cachée maîtrisée  | L'interface affiche une **vue** calculée par le moteur pour un spectateur donné.                                |
-| Évolutif                      | Le même moteur pourra tourner côté serveur pour un jeu en ligne (question Q2 de `PLAN.md`).                     |
+| Objectif                      | Conséquence technique                                                                                                               |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Tout est automatique          | Le moteur avance seul jusqu'à la prochaine décision d'un joueur et calcule lui-même les choix légaux.                               |
+| Le joueur ne fait que choisir | Chaque décision arrive avec la **liste exhaustive** des options légales et leurs cibles à surligner.                                |
+| Règles testables en code      | Moteur en TypeScript pur, exécuté par Vitest dans Node, sans navigateur.                                                            |
+| Parties reproductibles        | Déterminisme total : configuration + graine + réponses ⇒ même partie (sauvegarde, annulation, bugs rejouables).                     |
+| Information cachée maîtrisée  | L'interface affiche une **vue** calculée par le moteur pour un spectateur donné.                                                    |
+| Humains et IA à la même table | Chaque siège est `human` ou `ai` ; le moteur ne fait aucune différence, seul le `GameStore` (§ 10) sait qui répond.                 |
+| Vérification automatique      | Des bots jouent des milliers de parties et contrôlent les règles à chaque pas (`docs/tests.md` § 2) : pas de test manuel exhaustif. |
+| Évolutif                      | Le même moteur pourra tourner côté serveur pour un jeu en ligne (question Q2 de `PLAN.md`).                                         |
 
 ## 2. Vue d'ensemble
 
@@ -193,6 +195,7 @@ export interface Ctx {
 	rng: Rng; // seule source d'aléa
 	emit(event: Omit<GameEvent, 'seq'>): void;
 	revealBarrier(): void; // de l'information cachée vient d'être révélée : pas d'annulation en deçà
+	trace(ruleId: string): void; // « la règle R-… vient de s'appliquer » (couverture, § 7)
 }
 ```
 
@@ -246,6 +249,16 @@ export interface Engine {
 export function createEngine(game: GameDefinition, config: GameConfig, seed: number): Engine;
 export function restore(game: GameDefinition, save: SaveFile): Engine;
 export function stateHash(state: GameState): string; // empreinte stable (ex. FNV-1a sur JSON.stringify)
+
+// Configuration de partie : qui est assis à chaque place
+export type Seat =
+	| { player: PlayerId; kind: 'human'; name: string }
+	| { player: PlayerId; kind: 'ai'; level: AiLevel; name: string };
+export type AiLevel = 'facile' | 'normal' | 'difficile';
+export interface GameConfig {
+	seats: Seat[]; // ordre de table ; 1 humain + IA = partie solo
+	// … options propres au jeu (personnages choisis, variantes) : définies par docs/regles/
+}
 ```
 
 Fonctionnement :
@@ -259,6 +272,12 @@ Fonctionnement :
    la politique d'interface l'interdit pour ce joueur (réglage « toujours me demander », fourni au moteur
    hors de l'état). La réponse est enregistrée avec `auto: true`.
 5. `snapshot()` renvoie une copie (`structuredClone`) : rien à l'extérieur ne peut modifier l'état interne.
+6. **Humain ou IA, même chemin** : le moteur ignore qui est assis à une place. Il pose la question au
+   joueur `p2` ; si le siège de `p2` est une IA, c'est le `GameStore` qui fait répondre l'IA (§ 10). Les
+   règles sont donc vérifiées exactement de la même façon pour les humains et pour les IA.
+7. **Traçage des règles** : `ctx.trace('R-XXX-nn')` marque qu'une règle vient de s'appliquer. Ce compteur
+   (hors de l'état, sans effet sur la partie) alimente le rapport de couverture de la vérification
+   automatique (`docs/tests.md` § 2).
 
 ## 8. Rejouabilité : sauvegarde, annulation, barrières
 
@@ -279,7 +298,8 @@ export interface SaveFile {
   appelle `ctx.revealBarrier()`. On ne peut plus annuler en deçà : impossible de voir une carte puis de
   revenir en arrière.
 - **Rapports de bug** : un fichier de sauvegarde suffit à reproduire un problème, et devient un test de
-  régression (`docs/tests.md` § 4, niveau 4).
+  régression (`docs/tests.md` § 5, niveau 4). C'est ce que produit la vérification automatique quand elle
+  trouve une violation.
 - Le champ `format` permet de refuser proprement une sauvegarde d'une version incompatible.
 
 ## 9. Aléa (RNG) et événements
@@ -339,13 +359,13 @@ export class GameStore {
 
 	answer(optionIds: string[]) {
 		const pending = this.pending;
-		if (!pending) return;
+		if (!pending || this.isAiTurn) return; // un humain ne répond jamais à la place d'une IA
 		this.#engine.answer({ decisionId: pending.id, optionIds });
 		this.#changed();
 	}
 
 	undo() {
-		this.#engine.undo();
+		this.#engine.undo(); // annule jusqu'à la dernière décision HUMAINE (les coups d'IA suivants aussi)
 		this.#changed();
 	}
 
@@ -353,6 +373,7 @@ export class GameStore {
 		this.selection = [];
 		this.#version += 1;
 		this.#storage.write(this.#engine.save()); // dans la méthode, pas dans un $effect
+		void this.#playAiTurns(); // enchaîne les tours d'IA éventuels
 	}
 }
 ```
@@ -360,6 +381,19 @@ export class GameStore {
 Pourquoi ce motif : le moteur est un objet externe non réactif ; **tous** ses changements passent par les
 méthodes du store, qui incrémentent `#version`. Les dérivés relisent alors le moteur. Pas d'`$effect`, pas de
 copie d'état à synchroniser à la main, et le store se teste dans Node (T-UI-05).
+
+**Tours d'IA** (compléments du store, esquisse) :
+
+- `isAiTurn = $derived(...)` : vrai si le siège du joueur de `pending` est `kind: 'ai'`.
+- `aiThinking = $state(false)` : affiché par l'UI (« Bleu (IA) réfléchit… »).
+- `#playAiTurns()` : tant que c'est à une IA de décider, passe `aiThinking` à vrai, demande sa réponse à
+  l'`AiPlayer` du siège (§ 13) avec la **vue de ce joueur**, attend un court délai réglable pour que les
+  humains suivent le coup, puis appelle `engine.answer` et `#changed()`. S'arrête dès que la décision revient
+  à un humain ou que la partie est finie.
+- Les IA tournent dans un **Web Worker** (`src/lib/game/ai-worker.ts`) : l'interface reste fluide pendant
+  qu'une IA réfléchit. Dans les tests Node, le même `AiPlayer` est appelé directement, sans délai.
+- Une réponse d'IA passe par `engine.answer` comme une réponse humaine : elle est donc validée (une IA ne
+  peut pas tricher ni jouer un coup illégal) et rejouable depuis la sauvegarde.
 
 ```ts
 // src/lib/game/context.ts
@@ -382,6 +416,9 @@ export type Viewer = PlayerId | 'all'; // 'all' = mode « tout visible »
   **nombre**, ordre des pioches masqué (nombre de cartes seulement), état du RNG retiré.
 - L'UI affiche **toujours** une vue, jamais l'état brut. Le mode « tout visible » (Q1 de `PLAN.md`) utilise
   `viewer = 'all'`.
+- Avec des IA à la table, l'écran montre la vue des **humains** : les mains des IA restent cachées (sinon
+  l'humain verrait ce que l'IA ne peut pas voir de lui). Seul un mode « apprentissage », choisi
+  explicitement, les dévoile.
 - La vue contient aussi les **résumés d'affichage** pour que l'UI n'ait rien à calculer : progression de
   chaque joueur vers chaque condition de victoire, valeurs calculées (scores, influences…), marqueurs
   (premier joueur, a passé, actif).
@@ -416,18 +453,46 @@ export interface EffectImpl<P> {
 
 - `canApply` alimente à la fois les options (jouable) et `blocked` (visible mais impossible, avec raison).
 
-## 13. Bots
+## 13. Bots et IA
+
+Deux usages, une seule interface :
+
+1. **Vérification automatique** (dès l'étape 2) : des bots rapides jouent des milliers de parties pour
+   prouver que le moteur respecte les règles (`docs/tests.md` § 2).
+2. **Adversaires** (étape « IA adversaires ») : jouer seul contre la machine, ou compléter une table.
 
 ```ts
-export type Bot = (view: unknown, decision: PendingDecision, rng: Rng) => string[];
+// src/lib/engine/bots/ (esquisse)
+export interface AiPlayer {
+	readonly level: AiLevel | 'random';
+	/** Choisit les ids d'options. Ne reçoit que la vue de SON joueur : aucune information cachée. */
+	choose(input: {
+		game: GameDefinition;
+		view: unknown;
+		decision: PendingDecision;
+		seed: number;
+		budgetMs: number;
+	}): Promise<string[]>;
+}
 ```
 
-- `randomBot` : choisit uniformément parmi les options (et un nombre aléatoire d'éléments dans les bornes
-  d'un choix multiple). Sert aux tests d'invariants et de robustesse.
-- `heuristicBot` (étape de simulation) : pour chaque option, rejoue la partie sur une copie, évalue l'état
-  obtenu (ressources, progression vers la victoire) et prend la meilleure. Il ne lit que sa **vue**.
-- Les bots ne reçoivent que des données JSON : ils peuvent tourner dans Node (simulations) ou dans le
-  navigateur (jouer contre l'ordinateur, Q4).
+| Niveau      | Principe                                                                                                                                                                                                       | Usage                                       |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `random`    | uniforme parmi les options (et un nombre aléatoire d'éléments dans les bornes d'un choix multiple)                                                                                                             | vérification : explore les recoins bizarres |
+| `facile`    | gloutonne à 1 coup avec une part d'aléa : évalue l'état obtenu par chaque option, choisit parmi les meilleures                                                                                                 | débutants                                   |
+| `normal`    | gloutonne à 1 coup, évaluation complète (ressources, progression vers chaque condition de victoire, menaces)                                                                                                   | joueur moyen ; vérification « réaliste »    |
+| `difficile` | recherche Monte-Carlo par ensembles d'information (ISMCTS) : tire des mondes cohérents avec ce que l'IA sait (mains adverses, pioches), simule la suite, garde le coup le plus solide, dans un budget de temps | joueur confirmé                             |
+
+- **Pas de triche** : une IA ne voit que `viewFor(state, sonJoueur)`. Pour simuler, elle reconstruit des
+  états complets plausibles (« déterminisation ») en tirant au hasard l'information cachée compatible.
+- **Évaluation** : fonction `evaluate(state, joueur)` propre au jeu, dont les poids sont des **données**
+  (`content/ai-weights.ts`), ajustables sans toucher au code.
+- **Déterminisme** : graine et budget fixés ⇒ même coup (tests reproductibles). En partie réelle, la
+  graine vient du RNG de l'application, pas de l'état du jeu.
+- **Sûreté** : la réponse d'une IA passe par `engine.answer` ; une option illégale lèverait une erreur
+  (testé : 0 erreur sur des milliers de parties).
+- Les IA ne manipulent que des données JSON : elles tournent dans Node (tests, simulations) comme dans un
+  Web Worker du navigateur (parties).
 
 ## 14. Évolution : jeu en ligne
 

@@ -14,6 +14,8 @@ possèdent. Ce document ne contient aucune règle du jeu.
 4. **Tout ce qui est public est visible sans clic** (§ 7).
 5. **Rien n'est irréversible par erreur** : « Annuler » tant qu'aucune information cachée n'a été révélée
    (§ 9).
+6. **Humains d'abord** : l'interface est faite pour de vrais joueurs ; les IA occupent les places libres
+   (§ 14). La vérification automatique par bots ne passe pas par l'interface.
 
 ## 2. Anatomie de l'écran
 
@@ -136,10 +138,13 @@ lisibles (icônes + nombres).
 
 ## 10. Information cachée et écran partagé (question Q1 de `PLAN.md`)
 
-- **Mode « tout visible »** : toutes les mains sont affichées (`viewer = 'all'`). Le plus rapide entre amis
+- **Mode « tout visible »** : les mains de tous les **humains** sont affichées. Le plus rapide entre amis
   autour d'un écran ou pour apprendre.
-- **Mode « écran partagé masqué »** : seule la main du joueur qui décide est visible ; quand la main passe à
-  un autre joueur, un écran « Au tour de Bleu — cliquer pour afficher » masque tout le plateau.
+- **Mode « écran partagé masqué »** : seule la main du joueur humain qui décide est visible ; quand la main
+  passe à un autre humain, un écran « Au tour de Bleu — cliquer pour afficher » masque tout le plateau.
+- Les mains des **IA** sont toujours cachées (sauf mode « apprentissage » choisi explicitement) : l'IA ne voit
+  pas vos cartes, vous ne voyez pas les siennes.
+- Un seul humain contre des IA : pas d'écran de passage, sa main est toujours visible.
 - Le mode se choisit à la création de la partie (étape « Partie complète ») ; la démo de l'étape 3 utilise
   « tout visible ».
 
@@ -164,3 +169,21 @@ lisibles (icônes + nombres).
 - Tout en français. Les textes de règles (questions, options, raisons de blocage, journal) viennent du
   moteur ; l'UI ne contient que des libellés génériques (« Valider », « Annuler », « Nouvelle partie »).
 - Nombres toujours affichés en chiffres, avec l'icône de la ressource.
+
+## 14. Joueurs humains et IA à la même table
+
+Le jeu se joue **entre vrais joueurs humains** (à tour de rôle sur un même écran) et/ou **contre des IA**
+(une partie solo = 1 humain + des IA). Chaque place se règle à la création de la partie : « Humain » ou
+« IA — Facile / Normal / Difficile ».
+
+- **Identification** : le `PlayerPanel` d'une IA porte un badge « IA · Normal » ; le `TurnHeader` affiche
+  « À vous, Rouge » pour un humain, « Bleu (IA) réfléchit… » pendant le tour d'une IA.
+- **Pas d'interaction pendant un tour d'IA** : aucune cible sélectionnable, `ActionBar` en lecture seule ;
+  l'humain peut consulter les panneaux et le journal.
+- **Lisibilité des coups d'IA** : chaque coup est montré (cibles brièvement surlignées en `is-preview`, puis
+  animation), suivi d'une ligne de journal. Délai entre deux coups d'IA réglable (instantané / normal /
+  lent) ; bouton « Pause » pour regarder la situation.
+- **Annuler** : revient à la dernière décision **humaine** et annule les coups d'IA qui l'ont suivie (même
+  barrière d'information cachée que § 9).
+- **Fluidité** : les IA calculent dans un Web Worker ; l'interface ne gèle jamais, même au niveau
+  « Difficile » (budget de temps par coup, `docs/architecture.md` § 13).

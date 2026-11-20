@@ -4,6 +4,11 @@ Jeu de société tour par tour jouable dans le navigateur. Le **moteur de règle
 tout ; l'**interface** (SvelteKit 3 / Svelte 5) affiche l'état et les **choix légaux**, que le joueur n'a
 plus qu'à cliquer. Tout ce qui n'est pas un choix est automatique.
 
+- Joué par de **vrais humains** à tour de rôle sur un même écran ; toute place peut être tenue par une **IA**
+  (jouer seul contre la machine).
+- La **vérification automatique** (`npm run verify` : des bots jouent des milliers de parties et contrôlent
+  chaque décision) prouve que les règles sont respectées ; l'utilisateur ne teste pas à la main.
+
 ## État du projet
 
 - Avancement, étape courante, verrous : **`PLAN.md`** (source de vérité du suivi).
@@ -34,9 +39,11 @@ plus qu'à cliquer. Tout ce qui n'est pas un choix est automatique.
 | `npm run lint`                                    | Prettier (vérification) + ESLint                              |
 | `npm run format`                                  | Prettier (écriture)                                           |
 | `npm run build`                                   | build statique (SPA) dans `build/`                            |
+| `npm run verify`                                  | vérification automatique longue (à partir de l'étape 2)       |
 
 Avant de déclarer une tâche finie : `npm run format && npm run lint && npm run check && npm run test`
-doivent passer (plus `npm run build` si l'UI a changé).
+doivent passer, plus `npm run build` si l'UI a changé et `npm run verify` si le moteur a changé. Une
+violation trouvée par `verify` devient d'abord un test de régression, puis on corrige.
 
 ## Architecture (résumé — détail dans `docs/architecture.md`)
 
@@ -88,8 +95,8 @@ doivent passer (plus `npm run build` si l'UI a changé).
   '$app/tsconfig' not found ». Ajoute les dépendances avec `--save-exact` quand une version doit être figée.
 - Liens internes : `href={resolve('/route')}` (`import { resolve } from '$app/paths'`), exigé par ESLint
   (`svelte/no-navigation-without-resolve`).
-- Sans accès à `svelte.dev` (session cloud au réseau restreint) : le serveur MCP `svelte` 0.1.30 plante au
-  démarrage et `list-sections` / `get-documentation` échouent. L'autofixer marche quand même en CLI **en
+- Session cloud : utiliser l'environnement « Projet-rune » (il autorise `svelte.dev`). Sans accès à
+  `svelte.dev`, le serveur MCP `svelte` 0.1.30 plante au démarrage et `list-sections` / `get-documentation` échouent. L'autofixer marche quand même en CLI **en
   passant le contenu** (`npx @sveltejs/mcp svelte-autofixer "$(cat <fichier>)" --svelte-version <v>`) : lire
   le résultat affiché et ignorer le code de sortie. Le mode « chemin de fichier » plante. En session cloud,
   préfixer les commandes réseau Node par `NODE_USE_ENV_PROXY=1`. Détails : `docs/outillage-claude.md`.

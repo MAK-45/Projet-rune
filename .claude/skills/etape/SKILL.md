@@ -58,8 +58,10 @@ pas ✅, refuse de la démarrer et explique pourquoi. Fin.
 
 ## 3. Clôturer l'étape
 
-1. Lance `npm run format && npm run lint && npm run check && npm run test` (et `npm run build` si l'UI a
-   changé). Tout doit passer ; sinon corrige, ne contourne pas.
+1. Lance `npm run format && npm run lint && npm run check && npm run test`, plus `npm run build` si l'UI a
+   changé et `npm run verify` si le moteur a changé (dès que le vérificateur existe, étape 2). Tout doit
+   passer ; sinon corrige, ne contourne pas. Une violation trouvée par `verify` devient un test de
+   régression avant d'être corrigée.
 2. Coche chaque case de la DoD en ajoutant sa preuve courte (commande → résultat).
 3. Remplis le « Bilan » : ce qui est fait, écarts par rapport au plan, comment vérifier (commandes, route à
    ouvrir), questions ouvertes.
