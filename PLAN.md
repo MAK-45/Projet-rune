@@ -14,9 +14,11 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 | Étape et objectif | Fichiers et tâches | Acceptation et contrôles |
 |---|---|---|
-| ☐ 1.1 Choisir la table mobile | [docs/ui-spec.md](docs/ui-spec.md), ce plan. Comparer **A** tablettes d'obsidienne, **B** registre de la cité, **C** procession astrale. Consigner le choix et les ajustements demandés. | Trois palettes, typographies, ambiances et croquis comparables. Contrôle documentaire des 13 Lieux, lisibilité, main et accès aux rivaux. Choix explicite obligatoire. Aucun code. |
+| ☐ 1.1 Choisir la table mobile | [docs/ui-spec.md](docs/ui-spec.md), ce plan. Comparer **A** tablettes d'obsidienne, **B** registre de la cité, **C** procession astrale. Consigner le choix et les ajustements demandés. | Trois palettes, typographies, ambiances et maquettes comparables. Contrôle documentaire des 13 Lieux, lisibilité, main et accès aux rivaux. Choix explicite obligatoire. Aucun code. |
 
-**Choix de l'auteur** — en attente. La proposition B facilite la comparaison des Lieux.
+[Comparer les trois maquettes](docs/maquettes/comparatif.png) · [Feuilleter sur mobile](docs/maquettes/RUNE-maquettes.pdf)
+
+**Choix de l'auteur** — en attente. Les trois écrans et le PDF ont été vérifiés visuellement. Le développement reste en attente du choix.
 
 ## 2 · Socle technique
 

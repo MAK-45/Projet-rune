@@ -2,68 +2,31 @@
 
 ## Jalon 1 · Trois directions à départager
 
-Même situation dans les trois croquis — tour 2, Mercure dispose de 3 Fidèles et sélectionne son jeton de 2. Le Port est accessible. Les nombres sont les Lieux. Les crochets indiquent une cible légale et le cadenas un seuil manquant. Les croquis représentent la structure défilante, pas les tailles réelles. **Aucune direction n'est validée.**
+[Ouvrir les trois écrans en PDF, un par page](maquettes/RUNE-maquettes.pdf) · [Voir le comparatif en grand](maquettes/comparatif.png)
+
+![A, plateau complet en or et turquoise. B, registre de parchemin avec les effets des Lieux. C, constellation et vue illustrée du Port.](maquettes/comparatif.png)
+
+**Même décision au tour 2.** Mars a 3 Fidèles et a posé un Prêtre de 1 au Port. Mercure, avec 3 Fidèles et 5 Pièces, sélectionne son Prêtre de 2. La pose est gratuite. Elle porterait son Influence locale de 0 à 2, devant Mars à 1. Les deux tarifs du Port s'appliquent seulement si Mercure bénéficie ensuite de son effet.
+
+Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Aucune direction n'est validée.**
 
 ### A · Les tablettes d'obsidienne
 
 Basalte `#151724`, ivoire `#FFF1D0`, or `#F5C45A`, cible turquoise `#70E3D0`. Titres Cinzel, texte et chiffres Atkinson Hyperlegible. Tuiles gravées à bords nets, icônes de temple en traits, sceau lumineux autour du Lieu actif. La grille rend l'ordre des Lieux visible d'un coup d'œil.
 
-```text
-┌───────────────────────────────┐
-│ II   INTENTION     ☀ Mercure  │
-│ Mars • 16    2 fid.   6 pièces│
-│ [01]      [02]       [03]     │
-│ [04]      [05]       [06]     │
-│ [07]      [08]     ⟦09 Port⟧   │
-│  10 🔒     11 🔒      12 🔒    │
-│       13  Faille 🔒           │
-│ Port  5 pièces → 2 Fidèles    │
-│ 3 fid.  5 pièces   0 foule    │
-│  1  (2)  3  P3     [Prier]    │
-│       [Poser au Port]         │
-└───────────────────────────────┘
-```
+[A · Agrandir la grille des 13 Lieux](maquettes/A-obsidienne.png)
 
 ### B · Le registre de la cité
 
 Papier `#FAF3E2`, encre `#26231F`, terre cuite `#923B2B`, cible vert pin `#006452`. Titres Fraunces, texte Source Sans 3. Gravures légères dans les marges, lignes numérotées comme un registre. Chaque ligne affiche le gain et les forces rivales. Plus de défilement, davantage d'informations lisibles.
 
-```text
-┌───────────────────────────────┐
-│ Mercure   Tour 2   Intention  │
-│ Mars   16 PD   2 fid.  6 p.   │
-│ 1–3    4–6   [7–9]    10–13   │
-│ [7  Artisans   Autel pour 5]  │
-│ [8  Académie   +2 ou +4    ]  │
-│ [9  Port       +2 ou +4 fid.] │
-│     Mars 1 • vous 0 → 2       │
-│ 10  Palais     🔒 5 Fidèles   │
-│ 3 fid.   5 pièces   0 foule   │
-│ 1  (2)  3  P3      [Prier]    │
-│        [Poser au Port]        │
-└───────────────────────────────┘
-```
+[B · Agrandir le registre et les effets](maquettes/B-registre.png)
 
 ### C · La procession astrale
 
 Bleu nuit `#081E30`, brume `#EFFAFF`, lilas `#D8BCFF`, cible citron `#E3FA74`. Titres Space Grotesk, texte et chiffres IBM Plex Sans. Les Lieux forment une constellation verticale. Le Lieu choisi occupe la scène centrale et sa fiche explique les conséquences. Prévoir une liste directe des treize Lieux pour éviter les balayages répétés.
 
-```text
-┌───────────────────────────────┐
-│ 02  Mercure      [Tous lieux] │
-│ Mars • PD16 • 2 fid. • 6 p.   │
-│       [07]──[08]              │
-│                ╲              │
-│          ◇ 09 PORT ◇          │
-│         Mars 1   Vous 2       │
-│     5 → 2 fid.   11 → 4 fid.  │
-│                ╲              │
-│               10 🔒──11 🔒    │
-│ 3 fid.   5 pièces   0 foule   │
-│ 1  (2)  3  P3       [Prier]   │
-│ [Préc.] [Poser ici] [Suiv.]   │
-└───────────────────────────────┘
-```
+[C · Agrandir la constellation du Port](maquettes/C-astrale.png)
 
 **Recommandation à discuter — B.** Les treize effets et les forces concurrentes se comparent sans ouvrir chaque tuile. A privilégie la vision globale et C l'immersion. Le choix de l'auteur fixe palette, polices, iconographie, densité et navigation avant le setup. Prévoir polices locales avec licences et repli système.
 
