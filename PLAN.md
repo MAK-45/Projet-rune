@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape 3.15 validée. Reprise prévue à l’étape 3.16, Orcus et Saturne.
+**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape 3.16 validée. Projet en pause. Prochaine étape à la reprise, 3.17 Mercure et Uranus.
 
 ## Mode d'emploi
 
@@ -62,6 +62,8 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **3.15 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`5f04891`).** Les 481 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. I8–11, L2d, C04–05, C10, V02 et V05 utilisent les cartes réelles. Le Calice de clarté reste simulé avant la 3.17.
 
+**3.16 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`20f1bc6`).** Les 503 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. O1–4, S1–4 et SUP couvrent les aptitudes d’Orcus et de Saturne. Si la pile de Miracles est vide, Momification exige une Foule à retirer en Lumière.
+
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
 | ☑ 3.1 Figer les données | E `types.ts`, `catalog.ts`, T `catalog.test.ts`, règles. Revoir A1–A18, B1–B10 et les valeurs manquantes avec l'auteur. Versionner le catalogue réel ou son accord explicite pour prototype-1. | 8 runes, 13 Lieux, 28/44/33 cartes, 16 PD uniques, valeurs provisoires identifiées. D03–04 sur catalogue. |
@@ -79,7 +81,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☑ 3.13 Jouer les Miracles | E `miracles.ts`. Sept types, variantes imprimées, ciblage et durée. | M1–7 sur les quatre copies, T07, L2d et A14 des règles. |
 | ☑ 3.14 Résoudre les Intrigues de ressources | E `intrigues.ts`, `responses.ts`. I1–7, maxima, dons et destruction choisie. | I1–7, INT03, A12. Sérialiser pendant une réponse. |
 | ☑ 3.15 Résoudre les Intrigues de contrôle | E `intrigues.ts`, `contest.ts`. I8–11, priorités et blocage. | I8–11, L2d, C04–05, C10, V02 et V05 par jeu réel de cartes. |
-| ☐ 3.16 Orcus et Saturne | E `abilities/orcus.ts`, `abilities/saturne.ts`. Sacrifices, retours, gains et réponses. | O1–4, S1–4, SUP. |
+| ☑ 3.16 Orcus et Saturne | E `abilities/orcus.ts`, `abilities/saturne.ts`. Sacrifices, retours, gains et réponses. | O1–4, S1–4, SUP. |
 | ☐ 3.17 Mercure et Uranus | E `abilities/mercure.ts`, `abilities/uranus.ts`. Déplacements, révélations et Calices. | E1–4, U1–4, C04 et INT04 pour U4. |
 | ☐ 3.18 Fortuna et Mars | E `abilities/fortuna.ts`, `abilities/mars.ts`. Cartes imbriquées, révélation et Rituels. | F1–4, MARS1–4, INT02 et INT05. |
 | ☐ 3.19 Minerve et Poseidon | E `abilities/minerve.ts`, `abilities/poseidon.ts`. Choix multiples et dons. | N1–4, PSE1–4, INT01, INT04. |
