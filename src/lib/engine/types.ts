@@ -149,6 +149,7 @@ export type Frame =
       kind: 'select';
       actor: Seat;
       source: Start | 'revealed';
+      mode?: 'duplicity' | 'revealed' | 'hand';
       id: EffectId;
       picked: Choice[];
     }

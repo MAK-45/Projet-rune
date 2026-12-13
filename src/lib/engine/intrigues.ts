@@ -8,7 +8,7 @@ import { transferPrivilege } from './privileges';
 import { gain, lose, pay } from './resources';
 import { claimStake } from './stakes';
 import { altarIds } from './responses';
-import type { RoundActions } from './round';
+
 import type { GameState, Seat, CardId, Transition } from './types';
 
 function uniqueMaximum(values: number[]): Seat | null {
@@ -142,7 +142,7 @@ export function intrigueOptions(
   if (source === 'revealed' || source.kind !== 'play' || frame.picked.length)
     return [];
   const id = source.card;
-  const card = playableCard(state, actor, id);
+  const card = playableCard(state, actor, id, frame.mode);
   function target(
     field: 'card' | 'piece',
     value: string,
@@ -152,7 +152,7 @@ export function intrigueOptions(
       decision: { kind: 'pick', choice: { field, value } },
       apply(current) {
         const rest = replaceTop(current);
-        const apply = preparePlay(rest, actor, id, effect);
+        const apply = preparePlay(rest, actor, id, effect, frame.mode);
         if (!apply) throw new Error('Cible d’Intrigue indisponible');
         return apply(rest);
       },
@@ -203,15 +203,17 @@ export function intrigueOptions(
   );
 }
 
-function targetedIntrigue(
+export function targetedIntrigue(
   state: GameState,
   actor: Seat,
   card: CardId,
+  mode: SelectionFrame['mode'],
 ): Option | null {
   const source = { kind: 'play', card } as const;
   const frame: SelectionFrame = {
     kind: 'select',
     id: 'intrigue',
+    mode,
     actor,
     source,
     picked: [],
@@ -226,16 +228,20 @@ function targetedIntrigue(
   };
 }
 
-export const intrigueActions: RoundActions = (state, actor) => {
+export const intrigueActions = (
+  state: GameState,
+  actor: Seat,
+  mode: 'hand' | 'duplicity' = 'hand',
+): Option[] => {
   if (!state.contest || state.contest.result) return [];
   const options: Option[] = [];
   for (const id of state.players[actor].hand) {
-    const card = playableCard(state, actor, id);
+    const card = playableCard(state, actor, id, mode);
     if (card?.family !== 'intrigue') continue;
-    const apply = preparePlay(state, actor, id, intrigueEffect);
+    const apply = preparePlay(state, actor, id, intrigueEffect, mode);
     if (apply) options.push({ decision: { kind: 'play', card: id }, apply });
     else if (card.effect === 'I7' || card.effect === 'I9') {
-      const choice = targetedIntrigue(state, actor, id);
+      const choice = targetedIntrigue(state, actor, id, mode);
       if (choice) options.push(choice);
     }
   }

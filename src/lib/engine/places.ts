@@ -1,3 +1,4 @@
+import { resumeAbility } from './abilities/nested';
 import { abilityActions, abilityOptions } from './abilities';
 import { intrigueActions, intrigueOptions } from './intrigues';
 import { giftOptions, lossOptions } from './responses';
@@ -270,6 +271,9 @@ export function placeRules(
       }
       return rules.options(state, frame, actor);
     },
-    advance: rules.advance,
+    advance: (state, frame) =>
+      frame.kind === 'resolve' && ['F3', 'MARS4', 'PSE2'].includes(frame.id)
+        ? resumeAbility(state, frame)
+        : rules.advance(state, frame),
   };
 }

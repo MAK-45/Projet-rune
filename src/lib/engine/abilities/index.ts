@@ -1,3 +1,5 @@
+import { fortunaOptions, loyalty } from './fortuna';
+import { marsOptions } from './mars';
 import { mercureOptions, mercureEffect } from './mercure';
 import { uranusOptions, virtues } from './uranus';
 import type { Option } from '../actions';
@@ -24,6 +26,15 @@ function availableIds(state: GameState, actor: Seat) {
 
 function choices(state: GameState, frame: SelectionFrame) {
   switch (frame.id) {
+    case 'F2':
+    case 'F3':
+    case 'F4':
+      return fortunaOptions(state, frame);
+    case 'MARS1':
+    case 'MARS2':
+    case 'MARS3':
+    case 'MARS4':
+      return marsOptions(state, frame);
     case 'E1':
     case 'E2':
       return mercureOptions(state, frame);
@@ -67,6 +78,7 @@ export function abilityActions(state: GameState, actor: Seat) {
         id: string,
       ) => import('../types').Transition | null
     > = {
+      F1: loyalty,
       O4: resurrection,
       S4: ancientWill,
       E3: mercureEffect,

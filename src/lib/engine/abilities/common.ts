@@ -1,3 +1,4 @@
+import { selectionDecisions, type Selection } from '../actions';
 import type { Option } from '../actions';
 import { currentContest } from '../contest';
 import type { SelectionFrame } from '../frames';
@@ -55,4 +56,25 @@ export function pieceOptions(
       });
   }
   return options;
+}
+
+// Les paramètres antérieurs sont privés et restent sans effet sur la partie.
+export function prefix(
+  state: GameState,
+  frame: SelectionFrame,
+  choice: import('../types').Choice,
+): Option {
+  return {
+    decision: { kind: 'pick', choice },
+    apply: () => select(state, { ...frame, picked: [...frame.picked, choice] }),
+  };
+}
+export function discardPrefix(
+  state: GameState,
+  frame: SelectionFrame,
+  plan: Selection,
+) {
+  return selectionDecisions(plan, frame.picked).flatMap((d) =>
+    d.kind === 'pick' ? [prefix(state, frame, d.choice)] : [],
+  );
 }

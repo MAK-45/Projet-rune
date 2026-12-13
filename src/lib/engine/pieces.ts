@@ -218,3 +218,14 @@ export function weakenAt(state: GameState, at: Place, amount: number) {
   if (!hasToken) return null;
   return requests.length ? exchange(state, requests) : state;
 }
+
+export function deployToken(
+  state: GameState,
+  seat: Seat,
+  value: Rank,
+  at: Place,
+) {
+  return exchange(state, [
+    { seat, value, zone: { kind: 'board', at, stake: 0, boost: 0 } },
+  ]);
+}

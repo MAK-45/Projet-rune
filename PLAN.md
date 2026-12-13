@@ -83,7 +83,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☑ 3.15 Résoudre les Intrigues de contrôle | E `intrigues.ts`, `contest.ts`. I8–11, priorités et blocage. | I8–11, L2d, C04–05, C10, V02 et V05 par jeu réel de cartes. |
 | ☑ 3.16 Orcus et Saturne | E `abilities/orcus.ts`, `abilities/saturne.ts`. Sacrifices, retours, gains et réponses. | O1–4, S1–4, SUP. |
 | ☑ 3.17 Mercure et Uranus | E `abilities/mercure.ts`, `abilities/uranus.ts`. Déplacements, révélations et Calices. | E1–4, U1–4, C04 et INT04 pour U4. |
-| ☐ 3.18 Fortuna et Mars | E `abilities/fortuna.ts`, `abilities/mars.ts`. Cartes imbriquées, révélation et Rituels. | F1–4, MARS1–4, INT02 et INT05. |
+| ☑ 3.18 Fortuna et Mars | E `abilities/fortuna.ts`, `abilities/mars.ts`. Cartes imbriquées, révélation et Rituels. | F1–4, MARS1–4, INT02 et INT05. |
 | ☐ 3.19 Minerve et Poseidon | E `abilities/minerve.ts`, `abilities/poseidon.ts`. Choix multiples et dons. | N1–4, PSE1–4, INT01, INT04. |
 | ☐ 3.20 Auditer le moteur | E `view.ts`, `events.ts`, T `integration.test.ts`. Projections et replays de parties préparées pour les trois voies. | Tous les cas D à INT, dont B08–12, et UI01 avec règles branchées. Aucun effet factice, état non terminal bloqué ou fuite privée. |
 
@@ -121,3 +121,5 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☐ 7.3 Reconnecter et terminer | `server/persistence.ts`, U `ConnectionBanner.svelte`, `tests/net/resume.test.ts`. Pause, reprise, expiration et résultat selon [multiplayer.md](docs/multiplayer.md). | NET03–05 et TH11, puis suite intégrale et campagne de régression. Partie distante de bout en bout avec deux clients Node et une IA. |
 
 **3.17 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 512 tests, typage, lint et build réussis. Résoudre les aptitudes de Mercure et Uranus.
+
+**3.18 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 524 tests, typage, lint et build réussis. Résoudre Fortuna et Mars avec reprise des cartes imbriquées.

@@ -12,7 +12,7 @@ import {
   returnPriest,
 } from './pieces';
 import { gain } from './resources';
-import type { RoundActions } from './round';
+
 import type { Choice, GameState, Place, Seat } from './types';
 
 type Effect = (state: GameState) => GameState | null;
@@ -24,21 +24,28 @@ function commit(
   id: string,
   choices: Choice[],
   effect: Effect,
+  mode: SelectionFrame['mode'],
 ) {
-  return preparePlay(state, actor, id, () => (current) => {
-    const next = effect(current);
-    if (!next) throw new Error('Miracle sans réalisation');
-    return {
-      state: next,
-      events: [
-        {
-          code: 'miracle',
-          values: [actor, id, ...choices.map((c) => c.value)],
-          audience: 'public',
-        },
-      ],
-    };
-  });
+  return preparePlay(
+    state,
+    actor,
+    id,
+    () => (current) => {
+      const next = effect(current);
+      if (!next) throw new Error('Miracle sans réalisation');
+      return {
+        state: next,
+        events: [
+          {
+            code: 'miracle',
+            values: [actor, id, ...choices.map((c) => c.value)],
+            audience: 'public',
+          },
+        ],
+      };
+    },
+    mode,
+  );
 }
 
 function crowd(state: GameState, actor: Seat) {
@@ -46,17 +53,26 @@ function crowd(state: GameState, actor: Seat) {
   return paid && gain(paid, actor, 'crowds', 1);
 }
 
-export const miracleActions: RoundActions = (state, actor) => {
+export const miracleActions = (
+  state: GameState,
+  actor: Seat,
+  mode: 'hand' | 'duplicity' = 'hand',
+): Option[] => {
   if (!state.contest || state.contest.result) return [];
   const options: Option[] = [];
   for (const id of state.players[actor].hand) {
-    const card = playableCard(state, actor, id);
+    const card = playableCard(state, actor, id, mode);
     if (card?.family !== 'miracle') continue;
     const decision = { kind: 'play', card: id } as const;
     if (card.effect === 'M6') {
       if (!crowd(state, actor)) continue;
-      const apply = commit(state, actor, id, [], (current) =>
-        crowd(current, actor),
+      const apply = commit(
+        state,
+        actor,
+        id,
+        [],
+        (current) => crowd(current, actor),
+        mode,
       );
       if (apply) options.push({ decision, apply });
       continue;
@@ -64,6 +80,7 @@ export const miracleActions: RoundActions = (state, actor) => {
     const frame: SelectionFrame = {
       kind: 'select',
       id: 'miracle',
+      mode,
       actor,
       source: decision,
       picked: [],
@@ -93,7 +110,7 @@ export function miracleOptions(
   )
     return [];
   const id = source.card;
-  const card = playableCard(state, actor, id);
+  const card = playableCard(state, actor, id, frame.mode);
   if (card?.family !== 'miracle' || (picked.length && card.effect !== 'M2'))
     return [];
   const { at } = state.contest;
@@ -102,7 +119,14 @@ export function miracleOptions(
   const options: Option[] = [];
   function offer(choice: Choice, effect: Effect) {
     if (!effect(state)) return;
-    const apply = commit(state, actor, id, [...picked, choice], effect);
+    const apply = commit(
+      state,
+      actor,
+      id,
+      [...picked, choice],
+      effect,
+      frame.mode,
+    );
     if (apply)
       options.push({
         decision: { kind: 'pick', choice },
