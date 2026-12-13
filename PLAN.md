@@ -91,7 +91,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
-| ☐ 4.1 Créer les décideurs | B `policy.ts`, `score.ts`, `tests/ai/policy.test.ts`. Implémenter [les profils](docs/ai.md), générateurs indépendants et réponses. | BOT01–02. Toujours un choix autorisé sur chaque type de fenêtre. |
+| ☑ 4.1 Créer les décideurs | B `policy.ts`, `score.ts`, `tests/ai/policy.test.ts`. Implémenter [les profils](docs/ai.md), générateurs indépendants et réponses. | BOT01–02. Toujours un choix autorisé sur chaque type de fenêtre. |
 | ☐ 4.2 Exécuter et rejouer | `scripts/simulate.ts`, `scripts/replay.ts`, `package.json`, `.gitignore`, `tests/ai/simulation.test.ts`. Boucle Node, traces et budgets. | SIM01 sur 4 parties, SIM02, D06. Un échec est reproductible sans IA. |
 | ☐ 4.3 Qualifier les parties | `scripts/report.ts`, `tests/ai/campaign.test.ts`, docs/ai.md. Lancer les lots, analyser les blocages et les voies. | SIM01 sur 100 parties et SIM03. N fins pour N départs, rapport par seed et par effectif. Distinguer bilan technique et équilibre provisoire. |
 
@@ -127,3 +127,5 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 **3.19 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 537 tests, typage, lint et build réussis. Gérer les sélections de Minerve et les dons de Poseidon.
 
 **3.20 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 542 tests, typage, lint et build réussis. Isoler les vues privées et rejouer les trois voies de victoire.
+
+**4.1 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 549 tests, typage, lint et build réussis. Choisir les actions des quatre profils sur vue privée.
