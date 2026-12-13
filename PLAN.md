@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape courante 3.1, catalogue du moteur.
+**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape courante 3.2, création d’une partie.
 
 ## Mode d'emploi
 
@@ -32,11 +32,11 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 [Référence des règles](docs/rules.md) · [Contrat du moteur](docs/game-model.md). Tester les effets en isolation sur des états construits avant de brancher leurs dépendances. Aucun module de simulation, d'UI de jeu ou de réseau à ce jalon.
 
-**3.1 · Contrôles du 13 décembre 2026, étape en attente de validation.** L’auteur a accepté le catalogue provisoire `prototype-1` et les arbitrages A1–A18 et B1–B10. Les 14 tests du catalogue et le test de rendu passent, ainsi que `check`, `lint` et `build`. D03 suit R01 à quatre joueurs (Saturne, 21 en Lumière). La création effective des parties de D03 et la distribution de D04 avec trois cartes visibles seront testées en 3.2.
+**3.1 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`a68f8bb`).** L’auteur a accepté le catalogue provisoire `prototype-1` et les arbitrages A1–A18 et B1–B10. Les 14 tests du catalogue et le test de rendu passent, ainsi que `check`, `lint` et `build`. D03 suit R01 à quatre joueurs (Saturne, 21 en Lumière). La création effective des parties de D03 et la distribution de D04 avec trois cartes visibles seront testées en 3.2.
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
-| ☐ 3.1 Figer les données | E `types.ts`, `catalog.ts`, T `catalog.test.ts`, règles. Revoir A1–A18, B1–B10 et les valeurs manquantes avec l'auteur. Versionner le catalogue réel ou son accord explicite pour prototype-1. | 8 runes, 13 Lieux, 28/44/33 cartes, 16 PD uniques, valeurs provisoires identifiées. D03–04 sur catalogue. |
+| ☑ 3.1 Figer les données | E `types.ts`, `catalog.ts`, T `catalog.test.ts`, règles. Revoir A1–A18, B1–B10 et les valeurs manquantes avec l'auteur. Versionner le catalogue réel ou son accord explicite pour prototype-1. | 8 runes, 13 Lieux, 28/44/33 cartes, 16 PD uniques, valeurs provisoires identifiées. D03–04 sur catalogue. |
 | ☐ 3.2 Créer une partie | E `rng.ts`, `setup.ts`, `invariants.ts`, T `fixtures.ts`. Tirages, stocks, sièges et marché. | Distribution déterministe et refus des configurations impossibles. D01–05, D07. |
 | ☐ 3.3 Gérer pièces et ressources | E `pieces.ts`, `resources.ts`, `influence.ts`. Disponibilité, support des Autels, Patriarche, plafonds, échanges atomiques. | Conservation et calcul en temps réel. T01–10 sur primitives, INT03 sur échanges. |
 | ☐ 3.4 Définir les décisions | E `actions.ts`, `frames.ts`, `transition.ts`, `index.ts`. Files, options, révisions, sélection, journal et reprise. | Aucune mutation sur erreur. D06, D07, contrôles génériques et INT04 sur sélections synthétiques. |
