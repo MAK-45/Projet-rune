@@ -1,16 +1,18 @@
 # RUNE · Interface mobile
 
-## Jalon 1 · Six thèmes au choix de chaque joueur
+## Jalon 1 · Neuf thèmes au choix de chaque joueur
 
-[Ouvrir les six écrans en PDF, un par page](maquettes/RUNE-maquettes.pdf) · [Comparer les six thèmes](maquettes/comparatif-six.png)
+[Ouvrir les neuf écrans en PDF, un par page](maquettes/RUNE-maquettes.pdf) · [Comparer les neuf thèmes](maquettes/comparatif-neuf.png)
 
 ![A, plateau complet en or et turquoise. B, registre de parchemin avec les effets des Lieux. C, constellation et vue illustrée du Port.](maquettes/comparatif.png)
 
 ![D, carte miniature de l’archipel. E, console rétro et pavé numéroté. F, éventail d’estampes japonaises.](maquettes/comparatif-DEF.png)
 
+![G, rosace en vitrail avec les treize Lieux. H, planche de bande dessinée pop. I, photo monochrome et réglette orange.](maquettes/comparatif-GHI.png)
+
 **Même décision au tour 2.** Mars a 3 Fidèles et a posé un Prêtre de 1 au Port. Mercure, avec 3 Fidèles et 5 Pièces, sélectionne son Prêtre de 2. La pose est gratuite. Elle porterait son Influence locale de 0 à 2, devant Mars à 1. Les deux tarifs du Port s'appliquent seulement si Mercure bénéficie ensuite de son effet.
 
-Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Les trois thèmes initiaux sont conservés et trois nouveaux sont proposés.** Chaque humain choisit son affichage, y compris sur un appareil partagé. Voir [choix, stockage et ajout d’un thème](themes.md).
+Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Les six maquettes A à F sont conservées et les propositions G à I complètent le catalogue.** Chaque humain choisit son affichage, y compris sur un appareil partagé. Voir [choix, stockage et ajout d’un thème](themes.md).
 
 ### A · Les tablettes d'obsidienne
 
@@ -48,7 +50,25 @@ Ivoire `#FFF8E9`, indigo `#132F4C`, vermillon `#AB291D`, sélection `#AD3022` à
 
 [F · Agrandir l'éventail d'estampes](maquettes/F-estampes.png)
 
-**Présentation commune.** Les six dispositions donnent accès aux mêmes informations et aux mêmes décisions. Un seul contrôleur conserve la sélection lors d'un changement d'affichage.
+### G · Rosace des marées
+
+Lie-de-vin `#280F21`, ivoire `#FFF4DC`, ambre `#FFCF80`, pétale sélectionné `#FFDA87` avec numéro sombre. Titres Grenze Gotisch et texte Source Sans 3. Les treize Lieux entourent un vitrail circulaire. Leurs numéros restent droits. Choisir un pétale change le motif central et la fiche sous la rosace. Un cadenas distingue les seuils non atteints. Les Prêtres prennent la forme de petites fenêtres en ogive.
+
+[G · Agrandir la rosace](maquettes/G-rosace.png)
+
+### H · Pop des titans
+
+Encre `#16121D`, jaune `#FFF124`, cyan `#00D6EE`, rose `#FF5994`. Titres Bangers et texte Barlow Condensed. Les Lieux occupent les cases d'une planche de BD. La case sélectionnée s'agrandit et révèle l'illustration, le nom et le seuil. La comparaison d'Influence prend la forme d'un face-à-face. À trois joueurs ou plus, montrer une ligne par rune présente et celle du joueur actif, sans en masquer aucune. Réserver les trames de points et les inclinaisons aux éléments décoratifs.
+
+[H · Agrandir la planche pop](maquettes/H-pop.png)
+
+### I · Ligne de brume
+
+Blanc `#FFFFFF`, graphite `#16191B`, gris ardoise `#48515B`, repère orange `#FF612B` avec texte graphite. Titres et texte Inter Tight, graduations IBM Plex Mono. Une réglette verticale accompagne une photographie monochrome du Lieu. Le repère orange relie le numéro à la fiche. Les barres d'Influence portent toujours des valeurs numériques. Le coût et les commandes restent sous le panneau de consultation.
+
+[I · Agrandir la vue photographique](maquettes/I-brume.png)
+
+**Présentation commune.** Les neuf dispositions donnent accès aux mêmes informations et aux mêmes décisions. Un seul contrôleur conserve la sélection lors d'un changement d'affichage.
 
 ## Écrans et composants
 
