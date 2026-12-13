@@ -1,3 +1,5 @@
+import { minerveOptions } from './minerve';
+import { poseidonOptions } from './poseidon';
 import { fortunaOptions, loyalty } from './fortuna';
 import { marsOptions } from './mars';
 import { mercureOptions, mercureEffect } from './mercure';
@@ -35,6 +37,16 @@ function choices(state: GameState, frame: SelectionFrame) {
     case 'MARS3':
     case 'MARS4':
       return marsOptions(state, frame);
+    case 'N1':
+    case 'N2':
+    case 'N3':
+    case 'N4':
+      return minerveOptions(state, frame);
+    case 'PSE1':
+    case 'PSE2':
+    case 'PSE3':
+    case 'PSE4':
+      return poseidonOptions(state, frame);
     case 'E1':
     case 'E2':
       return mercureOptions(state, frame);
