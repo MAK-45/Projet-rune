@@ -1,3 +1,5 @@
+import { availableIds } from './abilities';
+import { reachedWays } from './endTurn';
 import { secretCard } from './cards';
 import { currentActor } from './frames';
 import { divinePower, patriarchStrength } from './influence';
@@ -14,6 +16,7 @@ export function viewFor(state: GameState, seat: Seat | null) {
   const frame = state.stack.at(-1);
   const actor = frame && currentActor(frame);
   const active = actor === seat;
+  const thresholds = reachedWays(state);
   const players = state.players.map(({ hand, ...player }, index) => {
     const s = index as Seat;
     const miracles = hand.filter(
@@ -23,6 +26,8 @@ export function viewFor(state: GameState, seat: Seat | null) {
       ...player,
       miracles,
       intrigues: hand.length - miracles,
+      abilities: availableIds(state, s),
+      thresholds: thresholds[index],
       power: divinePower(state, s),
       patriarch: patriarchStrength(state, s),
       altar: altarStrength(state, s),
@@ -65,6 +70,7 @@ export function viewFor(state: GameState, seat: Seat | null) {
       privilege: state.piles.privilege.length,
     },
     hand: seat === null ? [] : state.players[seat].hand,
+    recipient: active && frame?.kind === 'give' ? frame.to : null,
     window: active ? frame?.kind : undefined,
     selection: active && frame?.kind === 'select' ? frame : undefined,
     drawn: active && frame?.kind === 'keep' ? frame.drawn : [],

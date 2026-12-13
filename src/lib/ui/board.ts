@@ -1,0 +1,120 @@
+import type { Action, View } from '../engine';
+import type { Place, Seat } from '../engine/types';
+import { position, preview, previewOptions, ranking } from '../engine/preview';
+import { localInfluence } from '../engine/influence';
+import { locations, where } from './library';
+import { colors } from './setup';
+export function board(view: View, names: string[], visited: number[]) {
+  const s = position(view, view.actor ?? 0);
+  const current = view.contest?.at;
+  return locations.map((at) => {
+    const people = view.players.flatMap((p, i) => {
+      const totals = localInfluence(s, i as Seat, at);
+      if (!totals.present) return [];
+      const markers = Object.entries(view.pieces).filter(
+        ([, piece]) =>
+          piece.seat === i && 'at' in piece.zone && piece.zone.at === at,
+      );
+      return [
+        { ...totals, name: names[i], seat: i, markers, ...colors[p.color] },
+      ];
+    });
+    const status =
+      current === at
+        ? 'Actif'
+        : view.outcome || (current && at < current)
+          ? visited.includes(at)
+            ? 'Résolu'
+            : 'Ignoré'
+          : 'À venir';
+    return { at, people, status };
+  });
+}
+export type Tile = ReturnType<typeof board>[number];
+
+export function projection(view: View, action: Action) {
+  if (
+    action.decision.kind !== 'preach' ||
+    view.actor === undefined ||
+    action.revision !== view.revision
+  )
+    return;
+  const {
+    actor,
+    decision: { at },
+  } = action;
+  const s = position(view, actor);
+  const op = previewOptions(s, actor)[view.options.indexOf(action)];
+  if (!op) return;
+  const next = preview(s, op);
+  const rankingAfter = ranking(next, at);
+  return {
+    from: localInfluence(s, actor, at).influence,
+    to: rankingAfter.influence[actor],
+    lead: rankingAfter.winner === actor,
+    followers: next.players[actor].followers,
+    paid: s.players[actor].followers - next.players[actor].followers,
+    tithe: s.players[actor].coins - next.players[actor].coins,
+  };
+}
+export function atAction(
+  options: readonly Action[],
+  at: Place,
+  piece?: string,
+) {
+  return options.find(({ decision: d }) =>
+    d.kind === 'preach'
+      ? d.at === at && d.piece === piece
+      : d.kind === 'prayerEffect' || d.kind === 'takeEffect'
+        ? d.at === at
+        : d.kind === 'pick' &&
+          d.choice.field === 'place' &&
+          d.choice.value === at,
+  );
+}
+export function tokens(view: View, seat: number) {
+  const result = new Map<string, string[]>();
+  for (const [id, p] of Object.entries(view.pieces)) {
+    if (p.seat !== seat || p.zone.kind !== 'ready') continue;
+    const value = p.value === 'patriarch' ? 'P' : String(p.value);
+    const ids = result.get(value) ?? [];
+    ids.push(id);
+    result.set(value, ids);
+  }
+  return [...result].sort(([a], [b]) => a.localeCompare(b));
+}
+export function pieceLabel(view: View, id: string) {
+  const p = view.pieces[id];
+  if (!p) return '';
+  const { value, zone } = p;
+  const name =
+    value === 'patriarch'
+      ? 'Patriarche (' + view.players[p.seat].patriarch + ')'
+      : zone.kind === 'altar'
+        ? 'Autel (jeton ' + value + ')'
+        : 'Prêtre ' + value;
+  return (
+    name +
+    ('at' in zone ? ' · ' + where(zone.at) : '') +
+    (zone.kind === 'board' && zone.stake ? ' · mise ' + zone.stake : '') +
+    (zone.kind === 'board' && zone.boost ? ' · +' + zone.boost : '')
+  );
+}
+export function countAltars(view: View, seat: number) {
+  return Object.values(view.pieces).filter(
+    (p) => p.seat === seat && p.zone.kind === 'altar',
+  ).length;
+}
+export function priority(v: View, names: string[]) {
+  const c = v.contest;
+  if (!c) return '';
+  if (c.blocked) return 'Inquisition · effets et Aumônes bloqués';
+  if (c.control !== null) return 'Prise de contrôle · ' + names[c.control];
+  const carrier = Object.values(v.pieces).find(
+    ({ zone }) => zone.kind === 'board' && zone.at === c.at && zone.stake,
+  );
+  if (carrier) return 'Mise prioritaire · ' + names[carrier.seat];
+  return c.invert
+    ? 'Calice · influence puis PD les plus faibles'
+    : 'Influence puis PD les plus fortes';
+}

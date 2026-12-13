@@ -208,6 +208,10 @@ Pour les 32 lignes, tester face opposée, mauvais propriétaire, coût incomplet
 | UI02 | Sélection J2, coût de quatrième pose → changer les options puis confirmer deux fois | Cibles dérivées uniquement des options à jour, sélection périmée effacée, un envoi au maximum. |
 | UI03 | A → B, reprise après masquage, puis don à A → piloter la transmission | Rideau avant chaque nouvel humain, ancienne main supprimée. Passe seule automatique et journalisée. |
 | UI04 | Configuration solo, mixte et 5 humains → dérouler un journal complet | Bons contrôleurs, aucune main IA affichée, historique filtré, fin exacte. Sauvegarde incompatible → message explicite. |
+| UI05 | Obsidienne, plusieurs présences dont deux au même Lieu → repérer un pseudo | Les treize Lieux restent consultables. Tous les Lieux du joueur ressortent, les rivaux et les valeurs d’influence restent lisibles. |
+| UI06 | Parcourir les exemplaires de cartes et les treize Lieux → rendre les fiches | Image locale présente et effet en français sur chaque carte, valeurs propres aux variantes. |
+| UI07 | Pose, décompte, effet et série de trois Intrigues de Fortuna → préparer les animations | Bon pseudo, jeton et Lieu, gain public et trois cartes dans l’ordre. Aucun contenu de main privée. |
+| UI08 | Un rival atteint quatre Foules pendant le tour → consulter sa fiche | Seuil provisoire annoncé. Pas de vainqueur avant le contrôle de fin de tour. |
 | NET01 | Deux clients et une IA → démarrer, synchroniser puis rejouer localement | Même résultat et révisions. Aucune fuite de pioche, choix ou main privée, même pendant F3 et L11. |
 | NET02 | Requête répétée, révision périmée, acteur erroné, commande invalide ou simultanée → traiter | Un seul effet accepté, accusé idempotent, rejets sans mutation. |
 | NET03 | Déconnexion au milieu d'un don → reconnecter avant 120 s / laisser expirer | Pause, reprise exacte au même siège / interruption sans vainqueur. |

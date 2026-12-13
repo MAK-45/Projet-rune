@@ -4,19 +4,25 @@ import type { GameState, Seat, Transition } from './types';
 
 type Outcome = NonNullable<GameState['outcome']>;
 
-function outcomeAtEnd(state: GameState) {
+export function reachedWays(state: GameState) {
   const altars = state.players.map(() => 0);
   for (const { seat, zone } of Object.values(state.pieces)) {
     if (zone.kind === 'altar') altars[seat]++;
   }
-  let result: Outcome | null = null;
-  // Un célébrant peut gagner. Seules les conditions encore remplies comptent.
-  for (const [index, player] of state.players.entries()) {
-    const winner = index as Seat;
+  return state.players.map((player, index) => {
     const ways: Outcome['ways'] = [];
     if (altars[index] >= 5) ways.push('altars');
     if (player.crowds >= 4) ways.push('crowds');
     if (player.invocations === 2) ways.push('invocations');
+    return ways;
+  });
+}
+
+function outcomeAtEnd(state: GameState) {
+  let result: Outcome | null = null;
+  // Un célébrant peut gagner. Seules les conditions encore remplies comptent.
+  for (const [index, ways] of reachedWays(state).entries()) {
+    const winner = index as Seat;
     if (!ways.length) continue;
     if (
       !result ||

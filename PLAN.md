@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 à 4 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). Prochaine étape, 5.1 Préparer les thèmes.
+**Jalons 1 à 4 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). Le jalon 5 est en cours de validation sur le seul thème A, Tablettes d’obsidienne.
 
 ## Mode d'emploi
 
@@ -110,6 +110,8 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☑ 4.3 Qualifier les parties | `scripts/report.ts`, `tests/ai/campaign.test.ts`, docs/ai.md. Lancer les lots, analyser les blocages et les voies. | SIM01 sur 100 parties et SIM03. N fins pour N départs, rapport par seed et par effectif. Distinguer bilan technique et équilibre provisoire. |
 
 ## 5 · Humains sur le même appareil
+
+**Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. Le plateau, les commandes, les illustrations et les animations restent soumis à sa validation sur mobile. Les cases du jalon restent ouvertes. Les thèmes B à I, le choix entre plusieurs thèmes et les comparaisons entre dispositions attendent les itérations suivantes. Les jalons 6 et 7 restent hors périmètre.
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|

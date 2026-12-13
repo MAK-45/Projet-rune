@@ -1,0 +1,108 @@
+<script lang="ts">
+  import { resolve } from '$app/paths';
+  import { onMount } from 'svelte';
+  import { getTable } from '$lib/ui/context';
+  import type { Screen } from '$lib/ui/controller';
+  import type { Action } from '$lib/engine';
+  import type { Cue } from '$lib/ui/storage';
+  import Board from '$lib/ui/Board.svelte';
+  import PassScreen from '$lib/ui/PassScreen.svelte';
+  import SessionEnd from '$lib/ui/SessionEnd.svelte';
+  import Moment from '$lib/ui/Moment.svelte';
+  import { variables } from '$lib/ui/themes/registry';
+  const table = getTable();
+  let screen = $state.raw<Screen | null>(null),
+    moment = $state.raw<Cue | null>(null);
+  let ready = $state(false),
+    problem = $state('');
+  let timer: ReturnType<typeof setTimeout>;
+  function stopAnimation() {
+    clearTimeout(timer);
+    moment = null;
+  }
+  function show(cues: Cue[], index = 0) {
+    moment = cues[index] ?? null;
+    if (moment)
+      timer = setTimeout(
+        () => show(cues, index + 1),
+        moment.kind === 'pose' ? 650 : 1000,
+      );
+  }
+  function cover() {
+    stopAnimation();
+    if (screen) screen = table.cover();
+  }
+  function submit(a: Action) {
+    if (moment || !screen || screen.covered) return;
+    const revision = screen.view.revision;
+    try {
+      screen = table.submit(a);
+      const recent = screen?.log.filter((e) => e.revision > revision) ?? [];
+      if (
+        !document.documentElement.classList.contains('still') &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+      )
+        show(recent.flatMap((e) => e.cues));
+    } catch {
+      problem = 'Décision non disponible. La partie a été protégée.';
+      cover();
+    }
+  }
+  onMount(() => {
+    screen = table.load();
+    ready = true;
+    return () => {
+      clearTimeout(timer);
+      table.cover();
+    };
+  });
+</script>
+
+<svelte:head><title>La cité · RUNE</title></svelte:head>
+<svelte:window onblur={cover} onpagehide={cover} />
+<svelte:document
+  onvisibilitychange={() => {
+    if (document.hidden) cover();
+  }}
+/>
+{#if problem}<button class="warning full" onclick={() => (problem = '')}
+    >{problem} · Fermer</button
+  >{/if}
+{#if moment}{#key moment}<Moment
+      cue={moment}
+      skip={stopAnimation}
+    />{/key}{:else if screen}
+  <div style={variables(screen.theme)}>
+    {#if screen.view.outcome}
+      <SessionEnd {screen} />
+    {:else if screen.covered}
+      <PassScreen
+        {screen}
+        reveal={() => {
+          if (screen?.view.actor !== undefined)
+            screen = table.reveal(screen.view.actor);
+        }}
+      />
+    {:else}
+      {#key screen.view.revision}<Board {screen} {submit} {cover} />{/key}
+    {/if}
+  </div>
+{:else if ready}
+  <section class="stack center">
+    <h1>RUNE</h1>
+    <p>{table.warning || 'Aucune partie en cours sur cet appareil.'}</p>
+    <a class="primary" href={resolve('/setup')}>Nouvelle partie</a><a
+      href={resolve('/')}>Accueil</a
+    >
+  </section>
+{/if}
+
+<style>
+  section {
+    margin: auto;
+    min-height: 100svh;
+    align-content: center;
+    max-width: 420px;
+    padding: 20px;
+  }
+</style>

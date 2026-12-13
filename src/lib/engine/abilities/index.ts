@@ -11,7 +11,7 @@ import { select } from './common';
 import { orcusOptions, resurrection } from './orcus';
 import { ancientWill, saturneOptions } from './saturne';
 
-function availableIds(state: GameState, actor: Seat) {
+export function availableIds(state: GameState, actor: Seat) {
   const { rune, invocations } = state.players[actor];
   const prefix = {
     Orcus: 'O',

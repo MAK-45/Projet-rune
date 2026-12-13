@@ -1,0 +1,54 @@
+import { engine, type GameState } from '../engine';
+import { assertInvariants } from '../engine/invariants';
+import type { Store } from './themes/preferences';
+
+export type Entry = {
+  turn: number;
+  revision: number;
+  lines: string[];
+  at?: number;
+  card?: string;
+  cues: Cue[];
+};
+export type Cue = {
+  at?: number;
+  card?: string;
+  kind: 'pose' | 'effect' | 'score' | 'card';
+  title: string;
+  token?: string;
+  color?: GameState['players'][number]['color'];
+  gain?: string;
+};
+export type Save = {
+  version: 1;
+  id: string;
+  names: string[];
+  state: GameState;
+  log: Entry[];
+  visited: number[];
+};
+export const key = 'rune.game.local';
+export function restore(store: Store): Save | null {
+  const raw = store.getItem(key);
+  if (!raw) return null;
+  try {
+    const save: Save = JSON.parse(raw);
+    if (
+      save.version !== 1 ||
+      !save.id ||
+      !Array.isArray(save.names) ||
+      save.names.length !== save.state.players.length ||
+      save.names.some((n) => typeof n !== 'string' || !n.trim()) ||
+      !Array.isArray(save.log) ||
+      !Array.isArray(save.visited)
+    )
+      throw new Error();
+    assertInvariants(save.state);
+    engine.getLegalActions(save.state);
+    return save;
+  } catch {
+    throw new Error(
+      'Sauvegarde incompatible ou endommagée. Aucune partie n’a été chargée.',
+    );
+  }
+}

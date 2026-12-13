@@ -17,7 +17,20 @@ export default defineConfig(
   svelte.configs.recommended,
   {
     files: ['**/*.svelte'],
-    languageOptions: { parserOptions: { parser: ts.parser } },
+    languageOptions: {
+      parserOptions: { parser: ts.parser },
+      globals: {
+        document: 'readonly',
+        window: 'readonly',
+        localStorage: 'readonly',
+        crypto: 'readonly',
+        HTMLElement: 'readonly',
+        HTMLDialogElement: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        matchMedia: 'readonly',
+      },
+    },
   },
   prettier,
   svelte.configs.prettier,

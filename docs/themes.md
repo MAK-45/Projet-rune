@@ -59,7 +59,7 @@ Le contrôleur de partie conserve l'acteur, la projection autorisée, la décisi
 
 ## Ajouter un thème au jalon 5
 
-Le futur répertoire `src/lib/ui/themes/` contient le schéma, le registre, les préférences et un sous-dossier `packs/<id>/` par thème. Garder les dispositions réutilisables dans `src/lib/ui/layouts/`. Découvrir automatiquement les fichiers `packs/*/theme.json` à la construction via le mécanisme de découverte de Vite. Déduire la liste de choix des manifestes validés, triée par ordre puis identifiant. Aucune liste de thèmes à maintenir dans le menu, les composants ou le moteur.
+Le répertoire `src/lib/ui/themes/` contient le schéma, le registre, les préférences et un sous-dossier `packs/<id>/` par thème. Garder les dispositions réutilisables dans `src/lib/ui/layouts/`. Découvrir automatiquement les fichiers `packs/*/theme.json` à la construction via le mécanisme de découverte de Vite. Déduire la liste de choix des manifestes validés, triée par ordre puis identifiant. Aucune liste de thèmes à maintenir dans le menu, les composants ou le moteur.
 
 | Champ du manifeste | Contrat |
 |---|---|
@@ -73,4 +73,4 @@ Le futur répertoire `src/lib/ui/themes/` contient le schéma, le registre, les 
 
 **Exemple de thème supplémentaire.** Pour un « Jardin de jade » en grille, copier le dossier Obsidienne dans `packs/jade/`, modifier l'identifiant, le nom, le résumé, l'ordre, la palette et la vignette. Conserver `grid`. Remplacer les illustrations souhaitées et supprimer les références inutiles. Le sélecteur doit le découvrir à la prochaine construction, sans autre modification. Ce thème fictif sert de cas de test uniquement.
 
-Pour une navigation inédite, créer une disposition réutilisable séparée qui consomme le même modèle de vue et l'enregistrer une fois dans le registre des dispositions. Tout thème pourra ensuite y faire référence. Refuser à la validation un identifiant en double, un champ requis absent, un chemin hors du dossier, une disposition inconnue ou une palette illisible. Exécuter les [tests TH](test-cases.md) sur tous les thèmes découverts. Les fichiers ci-dessus seront créés au jalon 5.
+Pour une navigation inédite, créer une disposition réutilisable séparée qui consomme le même modèle de vue et l'enregistrer une fois dans le registre des dispositions. Tout thème pourra ensuite y faire référence. Refuser à la validation un identifiant en double, un champ requis absent, un chemin hors du dossier, une disposition inconnue ou une palette illisible. Exécuter les [tests TH](test-cases.md) sur tous les thèmes découverts. La première livraison du jalon 5 utilise uniquement le manifeste Obsidienne et la disposition `grid`. Les sélecteurs entre plusieurs thèmes attendent la prochaine disposition.

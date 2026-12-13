@@ -1,5 +1,20 @@
 # RUNE · Interface mobile
 
+## Jalon 5 · Première version jouable sur appareil partagé
+
+**Livraison du 13 décembre 2026 · Thème A uniquement.** Les [neuf maquettes](maquettes/RUNE-maquettes.pdf) restent la référence graphique. L’accueil, la configuration et la partie locale utilisent **Tablettes d’obsidienne**. Les autres dispositions et le choix entre thèmes restent à réaliser thème par thème.
+
+- Depuis l’accueil, ouvrir les règles, l’atlas ou la collection de cartes sans lancer de partie. Le réglage Apparence permet de réduire les animations. Les polices Cinzel et Atkinson Hyperlegible et les illustrations WebP sont locales.
+- Dans la configuration, saisir les pseudos de deux à cinq humains, choisir les couleurs et les runes, ajuster l’ordre des sièges. Chaque pseudo est distinct et limité à 16 caractères. Un champ vide devient « Joueur 1 », « Joueur 2 », etc.
+- Sur le plateau, la grille présente les treize Lieux et les présences par pseudo, signe, couleur et influence. Toucher **La cité éternelle** pour agrandir la grille puis un pseudo pour repérer les Lieux de cette personne. La vue agrandie permet aux pseudos longs de passer à la ligne. Les cases chargées peuvent augmenter la hauteur de la grille.
+- **Tous** compare les ressources, les cartes par famille, les Prêtres prêts et les seuils provisoires. Chaque fiche détaille aussi les positions, le Patriarche et ses bonus, les aptitudes et les Privilèges publics. Une fiche permet de passer directement au repérage sur le plateau.
+- Sans Prêtre sélectionné, toucher un Lieu ouvre sa fiche. Avec un Prêtre sélectionné, choisir une cible turquoise affiche le coût et la nouvelle influence à côté de la commande de pose. Une deuxième pression sur la cible ouvre sa fiche. Seule la commande de pose envoie la décision.
+- Chaque Lieu a son illustration. Les exemplaires de cartes d’un même effet partagent une illustration ou reprennent celle du Lieu ou du personnage concerné. Le texte imprimé varie avec les valeurs, le prix ou le sceau de la carte. La main privée indique les actions proposées par le moteur.
+- Les animations publiques accompagnent la pose du jeton, les cartes jouées ou révélées, le décompte puis les effets de Lieu. Les mouvements durent 120 à 200 ms. La scène reste affichée 650 ms pour la pose et 1 s pour les autres événements. Le bouton « Passer l’animation » interrompt la séquence. La préférence système de réduction des mouvements ou le réglage de l’accueil supprime aussi cette attente.
+- La transmission, le retour après interruption et la perte de focus masquent les mains. La sauvegarde complète, y compris les décisions en cours, reste dans le stockage local de l’appareil sous `rune.game.local`. Le journal et les animations utilisent les événements publics. Le rideau suppose la confiance entre les joueurs, qui confirment leur identité à tour de rôle.
+
+**Vérification.** Les [scénarios Node](../tests/ui/) couvrent notamment la partie à deux et à cinq avec reprises, la projection du Port, la confidentialité, les images, le repérage par pseudo et l’ordre des révélations. La validation visuelle et tactile reste à faire sur téléphone. Vérifier en priorité la grille chargée à cinq, la lisibilité des pseudos longs, les commandes de pose en bas d’écran et le rythme des animations.
+
 ## Jalon 1 · Neuf thèmes au choix de chaque joueur
 
 [Ouvrir les neuf écrans en PDF, un par page](maquettes/RUNE-maquettes.pdf) · [Comparer les neuf thèmes](maquettes/comparatif-neuf.png)
