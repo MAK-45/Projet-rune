@@ -36,6 +36,8 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **3.2 · Étape validée par l’auteur le 13 décembre 2026 (`7370b52`).** D01–05 et D07 passent pour la création de partie. Les 63 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. D06 et le contrôle de D07 après une décision restent prévus en 3.4.
 
+**3.3 · Contrôles du 13 décembre 2026, étape en attente de validation.** T01–10 et INT03 passent sur les fonctions de gestion du matériel. Les 85 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. T02 suit R09, seul un Prêtre disponible peut payer un Rituel. Les tests des actions en partie restent aux étapes indiquées dans le tableau, dont T10 pour L12 en 3.10 et M6 en 3.13.
+
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
 | ☑ 3.1 Figer les données | E `types.ts`, `catalog.ts`, T `catalog.test.ts`, règles. Revoir A1–A18, B1–B10 et les valeurs manquantes avec l'auteur. Versionner le catalogue réel ou son accord explicite pour prototype-1. | 8 runes, 13 Lieux, 28/44/33 cartes, 16 PD uniques, valeurs provisoires identifiées. D03–04 sur catalogue. |

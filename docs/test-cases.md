@@ -25,7 +25,7 @@ Scénarios à implémenter, aucun résultat d'exécution revendiqué. Vitest en 
 | ID | État → action | Attendu |
 |---|---|---|
 | T01 | P ici, 2 F, bonus +1 et +2 → prendre SUP puis perdre 1 F | Force 5 → 12 → 11, recalcul sans cache périmé. |
-| T02 | P disponible ou sur place → Rituel au bon seuil, puis variantes sacrifice, amélioration, Exorcisme et construction | Rituel légal, sacrifice, hausse et Autel interdits, Exorcisme laisse P intact. |
+| T02 | P disponible ou sur place → Rituel au bon seuil, puis variantes sacrifice, amélioration, Exorcisme et construction | Rituel légal uniquement si P est disponible et atteint le seuil (R09). Sacrifice, hausse et Autel interdits, Exorcisme laisse P intact. |
 | T03 | J4 disponible → +2 avec / sans J5 mobilisable | J5 remplace J4, ancien en stock / hausse interdite et aucun débit. Hausse de J5 interdite. |
 | T04 | Seul J5 mobilisable sous H, J2 libre → améliorer J4 | H toujours au même endroit et de force 4, support substitué, J5 obtenu. Aucun cycle d'actions gratuites. |
 | T05 | Deux J2 et P sur un Lieu → convertir un J2 | Force passe de 4 + P à 6 + P. Deuxième H de même couleur interdit, H adverse permis. Ni taxe ni coût de pose. |
@@ -115,7 +115,7 @@ Appliquer à chacun des types M et I un test en Lumière a/b accepté, c/d refus
 | M6 | 4 F, 3 G → jouer | 0 F, 4 G, vérifier que le tour continue. |
 | M7 | 8 F et 0 p → choisir sur chacun des quatre exemplaires | 9 F ou 4/7/4/7 p sans cumul. À 9 F seule branche Pièces si banque alimentée. |
 | I1 | B plus riche avec 9 / 8 p → jouer | A prend 5 / 4. A seul premier → aucun transfert. Maximum partagé interdit. |
-| I2 | J1,2,3,4,5 répartis entre couleurs et P → jouer | 1,1,1,2,3 si stock permis, P intact. Si une seule couleur manque de jetons, annuler le lot entier. Sans jeton interdit. |
+| I2 | J1,2,3,4,5 répartis entre couleurs et P → jouer | 1,1,1,2,3 si stock permis, P intact. Si une seule couleur manque de jetons, annuler le lot entier. Sans jeton interdit. Un J1 seul suffit et conserve son identifiant, sa mise et son bonus. |
 | I3 | B a 3 cartes, A 2 dont I3, B a 1 G, 2 H, 1 F → jouer | B choisit un H à perdre et finit à 0 G, 1 H, 0 F. Ignorer Privilèges et SUP. Tester égalité interdite avant sortie de I3 et A unique maximum. |
 | I4 | Présents A 1 F, B 3 F via H, C absent 4 F → jouer | 0,1,4 F. Aucune présence → interdit. |
 | I5 | A 0 G, B 2 G présents, C absent 1 G → jouer | 0,1,1 G. |
