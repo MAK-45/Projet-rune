@@ -1,3 +1,5 @@
+import { mercureOptions, mercureEffect } from './mercure';
+import { uranusOptions, virtues } from './uranus';
 import type { Option } from '../actions';
 import { replaceTop, type SelectionFrame } from '../frames';
 import type { GameState, Seat } from '../types';
@@ -7,18 +9,28 @@ import { ancientWill, saturneOptions } from './saturne';
 
 function availableIds(state: GameState, actor: Seat) {
   const { rune, invocations } = state.players[actor];
-  switch (rune) {
-    case 'Orcus':
-      return invocations ? ['O3', 'O4'] : ['O1', 'O2'];
-    case 'Saturne':
-      return invocations ? ['S3', 'S4'] : ['S1', 'S2'];
-    default:
-      return [];
-  }
+  const prefix = {
+    Orcus: 'O',
+    Saturne: 'S',
+    Mercure: 'E',
+    Uranus: 'U',
+    Fortuna: 'F',
+    Mars: 'MARS',
+    Minerve: 'N',
+    Poseidon: 'PSE',
+  }[rune];
+  return (invocations ? [3, 4] : [1, 2]).map((n) => prefix + n);
 }
 
 function choices(state: GameState, frame: SelectionFrame) {
   switch (frame.id) {
+    case 'E1':
+    case 'E2':
+      return mercureOptions(state, frame);
+    case 'U1':
+    case 'U3':
+    case 'U4':
+      return uranusOptions(state, frame);
     case 'O1':
     case 'O2':
     case 'O3':
@@ -47,9 +59,22 @@ export function abilityActions(state: GameState, actor: Seat) {
   const options: Option[] = [];
   for (const id of availableIds(state, actor)) {
     const decision = { kind: 'ability', id } as const;
-    if (id === 'O4' || id === 'S4') {
-      const result =
-        id === 'O4' ? resurrection(state, actor) : ancientWill(state, actor);
+    const direct: Record<
+      string,
+      (
+        s: GameState,
+        a: Seat,
+        id: string,
+      ) => import('../types').Transition | null
+    > = {
+      O4: resurrection,
+      S4: ancientWill,
+      E3: mercureEffect,
+      E4: mercureEffect,
+      U2: virtues,
+    };
+    if (direct[id]) {
+      const result = direct[id](state, actor, id);
       if (result) options.push({ decision, apply: () => result });
     } else {
       const frame: SelectionFrame = {

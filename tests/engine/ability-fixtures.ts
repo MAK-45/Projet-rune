@@ -18,8 +18,18 @@ export const pick = (
 export const legal = (s: GameState) =>
   engine.getLegalActions(s).map((a) => a.decision);
 
-export function setup(rune: 'Orcus' | 'Saturne' | 'Uranus', dark = false) {
-  const s = createGame(config([rune, 'Mars', 'Mercure', 'Minerve']));
+export function setup(
+  rune: GameState['players'][number]['rune'],
+  dark = false,
+) {
+  const s = createGame(
+    config([
+      rune,
+      rune === 'Mars' ? 'Fortuna' : 'Mars',
+      rune === 'Mercure' ? 'Fortuna' : 'Mercure',
+      rune === 'Minerve' ? 'Fortuna' : 'Minerve',
+    ]),
+  );
   s.players[0].invocations = dark ? 1 : 0;
   s.first = 0;
   place(s, '1:P');
@@ -54,7 +64,8 @@ export function verify(s: GameState, id: string, ...params: Decision[]) {
   const opposite = structuredClone(s);
   opposite.players[0].invocations = s.players[0].invocations ? 0 : 1;
   const other = structuredClone(s);
-  other.players[0].rune = other.config.seats[0].rune = 'Uranus';
+  other.players[0].rune = other.config.seats[0].rune =
+    s.players[0].rune === 'Uranus' ? 'Orcus' : 'Uranus';
   for (const invalid of [opposite, other]) {
     expect(legal(invalid)).not.toContainEqual(ability(id));
     expect(() => act(invalid, ability(id))).toThrow(IllegalAction);

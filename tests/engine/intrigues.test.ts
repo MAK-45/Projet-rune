@@ -27,7 +27,10 @@ const carrier = (value: string): Decision => ({
   choice: { field: 'piece', value },
 });
 const legal = (state: GameState) =>
-  engine.getLegalActions(state).map((a) => a.decision);
+  engine
+    .getLegalActions(state)
+    .map((a) => a.decision)
+    .filter((d) => d.kind !== 'ability');
 function act(initial: GameState, ...decisions: Decision[]) {
   return decisions.reduce(
     (state, decision) =>
