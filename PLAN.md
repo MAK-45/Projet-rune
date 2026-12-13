@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape 3.7 validée. Reprise prévue à l’étape 3.8, Résoudre les Bas-fonds.
+**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape 3.8 validée. Reprise prévue à l’étape 3.9, Construire et progresser.
 
 ## Mode d'emploi
 
@@ -46,6 +46,8 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **3.7 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`6f9a3f1`).** Les 170 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. L1, L3–6, A09–12 et T01 couvrent les bénéfices, la Suprématie et la Célébration. Les effets adverses d’A12 sont simulés en attendant les étapes 3.14 et 3.16.
 
+**3.8 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`ac528db`).** Les 180 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. L2a–d, T07 et C04 couvrent les mises, les collisions et les priorités avec conservation des 100 Pièces. Le jeu des cartes correspondantes reste en 3.13 et 3.15.
+
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
 | ☑ 3.1 Figer les données | E `types.ts`, `catalog.ts`, T `catalog.test.ts`, règles. Revoir A1–A18, B1–B10 et les valeurs manquantes avec l'auteur. Versionner le catalogue réel ou son accord explicite pour prototype-1. | 8 runes, 13 Lieux, 28/44/33 cartes, 16 PD uniques, valeurs provisoires identifiées. D03–04 sur catalogue. |
@@ -55,7 +57,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☑ 3.5 Prêcher et prier | E `intention.ts`, `trade.ts`. Rangs, accès, Dîmes, postures, ventes et achats. | A01–08, P1–2, P4. Vérifier les paliers indépendamment de l'effet de chaque Lieu. |
 | ☑ 3.6 Résoudre une ronde | E `contest.ts`, `round.ts`. Scan dynamique, unique passage, classement, Communautés et nettoyage. | C01–10 sur états de concours préparés, T06, T09. Aucun Lieu vide ne lance de ronde. |
 | ☑ 3.7 Relier les premiers bénéfices | E `places.ts`, `supremacy.ts`. L1, L3–6, Célébration et reprise de carte. | L1, L3–6, A09–12, T01. Même effet accessible en Prière. |
-| ☐ 3.8 Résoudre les Bas-fonds | E `stakes.ts`, `pieces.ts`. Mise, collision, transfert et priorité. | L2a–d, T07, C04 sur porteur. Conservation des 100 Pièces. |
+| ☑ 3.8 Résoudre les Bas-fonds | E `stakes.ts`, `pieces.ts`. Mise, collision, transfert et priorité. | L2a–d, T07, C04 sur porteur. Conservation des 100 Pièces. |
 | ☐ 3.9 Construire et progresser | E `places.ts`, `altars.ts`. Artisans, Académie, Port. | L7–9, T03–06, construction par Prière sur un Lieu antérieur. |
 | ☐ 3.10 Résoudre les derniers Lieux | E `places.ts`, `draw.ts`. Palais, choix privé L11, Caserne, Faille. | L10–13, P3 pour chaque Lieu admissible. Tester les deux faces des huit runes. |
 | ☐ 3.11 Fermer un tour | E `endTurn.ts`, `round.ts`. Victoire, marché, Rituels, PJ et nouveau tour. | V01–05, A13, C09, exemple du premier tour de [rules.md](docs/rules.md) en entier. |
