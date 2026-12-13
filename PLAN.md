@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape 3.5 validée. Reprise prévue à l’étape 3.6, Résoudre une ronde.
+**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape 3.6 validée. Reprise prévue à l’étape 3.7, Relier les premiers bénéfices.
 
 ## Mode d'emploi
 
@@ -42,6 +42,8 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **3.5 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`e9b523b`).** Les 124 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. A01–08, P1, P2 et P4 couvrent les poses, la Prière et les transactions. Les effets des Lieux sont isolés jusqu’aux étapes 3.7 à 3.10.
 
+**3.6 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`2a08b0b`).** Les 142 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. C01–10, T06 et T09 couvrent la résolution sur des états préparés. C07 distingue la présence à zéro du seuil de Communauté en raison du bonus de P3. La libération des Rituels en fin de tour reste en 3.11.
+
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
 | ☑ 3.1 Figer les données | E `types.ts`, `catalog.ts`, T `catalog.test.ts`, règles. Revoir A1–A18, B1–B10 et les valeurs manquantes avec l'auteur. Versionner le catalogue réel ou son accord explicite pour prototype-1. | 8 runes, 13 Lieux, 28/44/33 cartes, 16 PD uniques, valeurs provisoires identifiées. D03–04 sur catalogue. |
@@ -49,7 +51,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☑ 3.3 Gérer pièces et ressources | E `pieces.ts`, `resources.ts`, `influence.ts`. Disponibilité, support des Autels, Patriarche, plafonds, échanges atomiques. | Conservation et calcul en temps réel. T01–10 sur primitives, INT03 sur échanges. |
 | ☑ 3.4 Définir les décisions | E `actions.ts`, `frames.ts`, `transition.ts`, `index.ts`. Files, options, révisions, sélection, journal et reprise. | Aucune mutation sur erreur. D06, D07, contrôles génériques et INT04 sur sélections synthétiques. |
 | ☑ 3.5 Prêcher et prier | E `intention.ts`, `trade.ts`. Rangs, accès, Dîmes, postures, ventes et achats. | A01–08, P1–2, P4. Vérifier les paliers indépendamment de l'effet de chaque Lieu. |
-| ☐ 3.6 Résoudre une ronde | E `contest.ts`, `round.ts`. Scan dynamique, unique passage, classement, Communautés et nettoyage. | C01–10 sur états de concours préparés, T06, T09. Aucun Lieu vide ne lance de ronde. |
+| ☑ 3.6 Résoudre une ronde | E `contest.ts`, `round.ts`. Scan dynamique, unique passage, classement, Communautés et nettoyage. | C01–10 sur états de concours préparés, T06, T09. Aucun Lieu vide ne lance de ronde. |
 | ☐ 3.7 Relier les premiers bénéfices | E `places.ts`, `supremacy.ts`. L1, L3–6, Célébration et reprise de carte. | L1, L3–6, A09–12, T01. Même effet accessible en Prière. |
 | ☐ 3.8 Résoudre les Bas-fonds | E `stakes.ts`, `pieces.ts`. Mise, collision, transfert et priorité. | L2a–d, T07, C04 sur porteur. Conservation des 100 Pièces. |
 | ☐ 3.9 Construire et progresser | E `places.ts`, `altars.ts`. Artisans, Académie, Port. | L7–9, T03–06, construction par Prière sur un Lieu antérieur. |
