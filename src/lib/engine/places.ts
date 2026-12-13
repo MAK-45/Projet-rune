@@ -1,3 +1,5 @@
+import { intrigueActions, intrigueOptions } from './intrigues';
+import { handGiftOptions, lossOptions } from './responses';
 import { miracleActions, miracleOptions } from './miracles';
 import type { Option } from './actions';
 import { altarOptions } from './altars';
@@ -237,8 +239,13 @@ export const placeEffect: PlaceEffect = (state, actor, at) => {
     : null;
 };
 
+const roundActions: RoundActions = (state, actor) => [
+  ...miracleActions(state, actor),
+  ...intrigueActions(state, actor),
+];
+
 export function placeRules(
-  actions: RoundActions = miracleActions,
+  actions: RoundActions = roundActions,
   next?: Rules,
 ): Rules {
   const rules = intentionRules(
@@ -247,9 +254,13 @@ export function placeRules(
   );
   return {
     options(state, frame, actor) {
+      if (frame.kind === 'give' && frame.handOnly)
+        return handGiftOptions(state, frame);
+      if (frame.kind === 'loseAltar') return lossOptions(state, actor);
       if (frame.kind === 'keep') return keepOptions(frame);
       if (frame.kind === 'celebration') return celebrationOptions(state, actor);
       if (frame.kind === 'select') {
+        if (frame.id === 'intrigue') return intrigueOptions(state, frame);
         if (frame.id === 'miracle') return miracleOptions(state, frame);
         const selections = selectionFor(frame.id);
         if (selections) return selections(state, frame);

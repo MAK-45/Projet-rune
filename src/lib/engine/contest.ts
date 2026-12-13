@@ -4,10 +4,13 @@ import { divinePower, localInfluence } from './influence';
 import { distributeCoins } from './resources';
 import type { Contest, GameState, Place, Seat } from './types';
 
+export function clockwiseSeats(state: GameState) {
+  return state.players.map(
+    (_, i) => ((state.first + i) % state.players.length) as Seat,
+  );
+}
 export function activeSeats(state: GameState) {
-  return state.players
-    .map((_, i) => ((state.first + i) % state.players.length) as Seat)
-    .filter((s) => s !== state.celebrating);
+  return clockwiseSeats(state).filter((s) => s !== state.celebrating);
 }
 
 export function nextPlace(state: GameState, start: number) {

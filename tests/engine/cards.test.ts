@@ -64,27 +64,8 @@ it('Sauvegarde pendant une réponse · une seule remise sous la pile et un seul 
   grant(s, 0, 'P5');
   deal(s, 0, 'I3a');
   s.pieces['1:2:a'].zone = { kind: 'altar', at: 7 };
-  const actions = cardActions(() => (state) => ({
-    state: {
-      ...state,
-      stack: [...state.stack, { kind: 'loseAltar', actor: 1 }],
-    },
-    events: [],
-  }));
-  // Réponse synthétique, la destruction réelle par I3 sera traitée en 3.14.
-  const engine = createDecisionEngine(
-    placeRules(actions, {
-      options: () => [
-        {
-          decision: { kind: 'loseAltar', piece: '1:2:a' },
-          apply: (state) => ({ state: replaceTop(state), events: [] }),
-        },
-      ],
-      advance() {
-        throw new Error('Cadre inattendu');
-      },
-    }),
-  );
+  deal(s, 1, 'M1a', 'M1b');
+  const engine = createDecisionEngine(placeRules());
   const before = engine.applyAction(frozen(s), {
     actor: 0,
     revision: 0,
@@ -99,7 +80,8 @@ it('Sauvegarde pendant une réponse · une seule remise sous la pile et un seul 
   );
   expect(result.state.players[0].followers).toBe(3);
   expect(result.state.piles.intrigue).toEqual([...s.piles.intrigue, 'I3a']);
-  expect(result.events.map((e) => e.code)).toEqual(['passive']);
+  expect(result.events.map((e) => e.code)).toEqual(['loseAltar', 'passive']);
+  expect(result.state.pieces['1:2:a'].zone.kind).toBe('stock');
   expect(result.state.stack.at(-1)).toEqual({ kind: 'round', queue: [1] });
 });
 

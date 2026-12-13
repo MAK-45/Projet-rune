@@ -129,7 +129,7 @@ it('A12 · le célébrant reste présent pour les pertes et les réponses impos�
   s.players[0].crowds = 1;
   s.pieces['0:1:a'].zone = { kind: 'altar', at: 3 };
   place(s, '1:1:a', 3);
-  // Doubles des effets adverses, en attendant les étapes 3.14 et 3.16.
+  // Double de la réponse à S4, en attendant l’étape 3.16.
   const r = scenario(
     s,
     (state, actor) =>
