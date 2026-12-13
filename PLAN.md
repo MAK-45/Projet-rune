@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape 3.9 validée. Reprise prévue à l’étape 3.10, Résoudre les derniers Lieux.
+**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape 3.10 validée. Reprise prévue à l’étape 3.11, Fermer un tour.
 
 ## Mode d'emploi
 
@@ -50,6 +50,8 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **3.9 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`c0e132e`).** Les 201 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. L7–9 et T03–06 couvrent la construction, les hausses et les gains de Fidèles, y compris la construction par Prière sur un Lieu antérieur.
 
+**3.10 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`ec4961a`).** Les 264 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. L10–13, P3 et T10 couvrent les derniers Lieux, les douze Communautés, la pioche privée et les seuils des deux faces des huit runes.
+
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
 | ☑ 3.1 Figer les données | E `types.ts`, `catalog.ts`, T `catalog.test.ts`, règles. Revoir A1–A18, B1–B10 et les valeurs manquantes avec l'auteur. Versionner le catalogue réel ou son accord explicite pour prototype-1. | 8 runes, 13 Lieux, 28/44/33 cartes, 16 PD uniques, valeurs provisoires identifiées. D03–04 sur catalogue. |
@@ -61,7 +63,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☑ 3.7 Relier les premiers bénéfices | E `places.ts`, `supremacy.ts`. L1, L3–6, Célébration et reprise de carte. | L1, L3–6, A09–12, T01. Même effet accessible en Prière. |
 | ☑ 3.8 Résoudre les Bas-fonds | E `stakes.ts`, `pieces.ts`. Mise, collision, transfert et priorité. | L2a–d, T07, C04 sur porteur. Conservation des 100 Pièces. |
 | ☑ 3.9 Construire et progresser | E `places.ts`, `altars.ts`. Artisans, Académie, Port. | L7–9, T03–06, construction par Prière sur un Lieu antérieur. |
-| ☐ 3.10 Résoudre les derniers Lieux | E `places.ts`, `draw.ts`. Palais, choix privé L11, Caserne, Faille. | L10–13, P3 pour chaque Lieu admissible. Tester les deux faces des huit runes. |
+| ☑ 3.10 Résoudre les derniers Lieux | E `places.ts`, `draw.ts`. Palais, choix privé L11, Caserne, Faille. | L10–13, P3 pour chaque Lieu admissible. Tester les deux faces des huit runes. |
 | ☐ 3.11 Fermer un tour | E `endTurn.ts`, `round.ts`. Victoire, marché, Rituels, PJ et nouveau tour. | V01–05, A13, C09, exemple du premier tour de [rules.md](docs/rules.md) en entier. |
 | ☐ 3.12 Unifier les cartes | E `cards.ts`, `costs.ts`, `privileges.ts`. Sceaux, piles, passifs, bonus et coûts mixtes. | P1–7, SUP et D04. Défausser, vendre ou révéler ne déclenche pas un passif. |
 | ☐ 3.13 Jouer les Miracles | E `miracles.ts`. Sept types, variantes imprimées, ciblage et durée. | M1–7 sur les quatre copies, T07, L2d et A14 des règles. |
