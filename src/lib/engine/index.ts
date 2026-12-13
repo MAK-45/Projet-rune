@@ -9,3 +9,8 @@ export type {
   GameState,
   Transition,
 } from './types';
+export {
+  intentionRules,
+  isPatriarchLying,
+  type PrayerEffect,
+} from './intention';

@@ -76,7 +76,7 @@ type GameState = {
 
 ## Protocole de décision
 
-À l’étape 3.4, [createDecisionEngine](../src/lib/engine/transition.ts) reçoit deux fonctions pures. `options` associe chaque décision possible à son exécution. `advance` traite un cadre automatique ou une file épuisée. Les tests injectent des scénarios synthétiques. Le branchement des règles d’Intention commence en 3.5.
+À l’étape 3.4, [createDecisionEngine](../src/lib/engine/transition.ts) reçoit deux fonctions pures. `options` associe chaque décision possible à son exécution. `advance` traite un cadre automatique ou une file épuisée. Les tests injectent des scénarios synthétiques. En 3.5, `createDecisionEngine(intentionRules(effect, next))` relie [l’Intention et la Prière](../src/lib/engine/intention.ts) aux [transactions](../src/lib/engine/trade.ts). Pour chaque Lieu accessible par les Foules, `effect` reçoit l’état avec les transactions au sommet, le siège et le Lieu. Il renvoie `null` si le bénéfice est irréalisable, sinon une fonction pure exécutée uniquement après le choix. Les autres cadres, dont `scan(1)` après la dernière transaction, sont délégués à `next`. Les tests isolent ces deux dépendances en attendant les étapes 3.6 à 3.10.
 
 L’instance fournit les méthodes ci-dessous, ainsi que `replay({ config, actions })` depuis la distribution et `resume(state, actions)` depuis une sauvegarde. Dans ce dernier cas, fournir uniquement les actions restantes, à partir de la révision sauvegardée. Les deux méthodes retournent l’état final et les événements de la séquence parcourue. Le contrôleur conserve le journal privé en ajoutant chaque action après acceptation, y compris les choix intermédiaires. Les fonctions d’exécution restent hors du journal et de l’état.
 
