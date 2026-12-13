@@ -72,3 +72,11 @@ it('PSE4 exige un jeton et aucun Autel', () => {
   );
   expect(n.pieces['0:2:a'].zone.kind).toBe('altar');
 });
+it('B09 PSE3 exige un donneur Lumière', () => {
+  const s = setup('Poseidon', true);
+  s.players[0].followers = 8;
+  s.supremacy = { owner: 0, sinceTurn: 1, spent: false };
+  expect(legal(s)).not.toContainEqual(ability('PSE3'));
+  deal(s, 1, 'I1a');
+  expect(legal(s)).toContainEqual(ability('PSE3'));
+});

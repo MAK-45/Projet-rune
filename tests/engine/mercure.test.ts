@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { setup, verify, pick, ability, legal, act } from './ability-fixtures';
-import { place } from './fixtures';
+import { grant, place } from './fixtures';
 import { deal } from './card-fixtures';
 
 it('E1 améliore en avançant et libère la mise', () => {
@@ -39,4 +39,19 @@ it('E4 exige quinze Pièces', () => {
     coins: 0,
     hand: s.piles.miracle.slice(0, 2),
   });
+});
+it('E2 révèle sans jouer, sans déclencher Exilés ni Complot', () => {
+  const s = setup('Mercure');
+  s.players[0].coins = 2;
+  grant(s, 0, 'P5');
+  deal(s, 0, 'M1a');
+  s.piles.intrigue = ['I3a', ...s.piles.intrigue.filter((c) => c !== 'I3a')];
+  const n = verify(s, 'E2', pick('M1a', 'card'));
+  expect(n.players[0]).toMatchObject({ followers: 2, coins: 15 });
+  expect(n.piles.intrigue.at(-1)).toBe('I3a');
+});
+it('B09 Raid exige un adversaire Lumière solvable', () => {
+  const s = setup('Mercure', true);
+  s.players.slice(1).forEach((p) => (p.coins = 0));
+  expect(legal(s)).not.toContainEqual(ability('E3'));
 });

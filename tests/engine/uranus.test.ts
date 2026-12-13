@@ -44,3 +44,10 @@ it('U4 INT04 exige neuf cartes et détruit uniquement ici', () => {
     'altar',
   ]);
 });
+it.each(['U2', 'U3'])('B09 %s exige une pile non vide', (id) => {
+  const s = setup('Uranus', id === 'U3');
+  s.players[0].coins = 7;
+  expect(legal(s)).toContainEqual(ability(id));
+  deal(s, 1, ...s.piles[id === 'U3' ? 'intrigue' : 'miracle']);
+  expect(legal(s)).not.toContainEqual(ability(id));
+});

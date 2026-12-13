@@ -61,3 +61,15 @@ it('BOT02 donne la carte la moins chère et refuse une Communauté déficitaire'
   };
   expect(choose(s).action.decision.kind).toBe('declineEffect');
 });
+it('Seed 10 · ne dépense pas le dernier Fidèle pour déclencher la prime de reprise', () => {
+  const s = game();
+  s.players[0].followers = 1;
+  s.players[0].placements = 3;
+  s.players[0].coins = 1;
+  place(s, '0:P', 3);
+  place(s, '0:1:a', 3);
+  place(s, '0:2:a', 3);
+  place(s, '1:3:a', 3);
+  place(s, '1:2:a', 3);
+  expect(choose(s).action.decision.kind).toBe('pray');
+});

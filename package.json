@@ -14,7 +14,9 @@
     "lint": "eslint . && prettier --check .",
     "test": "vitest run",
     "simulate": "node --import tsx scripts/simulate.ts",
-    "replay": "node --import tsx scripts/replay.ts"
+    "replay": "node --import tsx scripts/replay.ts",
+    "campaign": "node --import tsx scripts/campaign.ts",
+    "report": "node --import tsx scripts/report.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

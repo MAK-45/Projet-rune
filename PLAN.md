@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape 3.16 validée. Projet en pause. Prochaine étape à la reprise, 3.17 Mercure et Uranus.
+**Jalons 1 à 4 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). Prochaine étape, 5.1 Préparer les thèmes.
 
 ## Mode d'emploi
 
@@ -64,6 +64,14 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **3.16 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`20f1bc6`).** Les 503 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. O1–4, S1–4 et SUP couvrent les aptitudes d’Orcus et de Saturne. Si la pile de Miracles est vide, Momification exige une Foule à retirer en Lumière.
 
+**3.17 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 512 tests, typage, lint et build réussis. Résoudre les aptitudes de Mercure et Uranus.
+
+**3.18 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 524 tests, typage, lint et build réussis. Résoudre Fortuna et Mars avec reprise des cartes imbriquées.
+
+**3.19 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 537 tests, typage, lint et build réussis. Gérer les sélections de Minerve et les dons de Poseidon.
+
+**3.20 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 542 tests, typage, lint et build réussis. Isoler les vues privées et rejouer les trois voies de victoire.
+
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
 | ☑ 3.1 Figer les données | E `types.ts`, `catalog.ts`, T `catalog.test.ts`, règles. Revoir A1–A18, B1–B10 et les valeurs manquantes avec l'auteur. Versionner le catalogue réel ou son accord explicite pour prototype-1. | 8 runes, 13 Lieux, 28/44/33 cartes, 16 PD uniques, valeurs provisoires identifiées. D03–04 sur catalogue. |
@@ -89,11 +97,17 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 ## 4 · Simulation sans interface
 
+**4.1 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 549 tests, typage, lint et build réussis. Choisir les actions des quatre profils sur vue privée.
+
+**4.2 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 556 tests, typage, lint et build réussis. Simuler avec budgets et rejouer les traces privées sans IA.
+
+**4.3 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 569 tests, typage, lint et build réussis. SIM01 et rejeux 100/100, SIM03 158/160, dont 56/56 duels standard. Deux diagnostics aléatoires atteignent le plafond de 200 tours. Voir [résultats et limites](docs/ai.md).
+
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
 | ☑ 4.1 Créer les décideurs | B `policy.ts`, `score.ts`, `tests/ai/policy.test.ts`. Implémenter [les profils](docs/ai.md), générateurs indépendants et réponses. | BOT01–02. Toujours un choix autorisé sur chaque type de fenêtre. |
 | ☑ 4.2 Exécuter et rejouer | `scripts/simulate.ts`, `scripts/replay.ts`, `package.json`, `.gitignore`, `tests/ai/simulation.test.ts`. Boucle Node, traces et budgets. | SIM01 sur 4 parties, SIM02, D06. Un échec est reproductible sans IA. |
-| ☐ 4.3 Qualifier les parties | `scripts/report.ts`, `tests/ai/campaign.test.ts`, docs/ai.md. Lancer les lots, analyser les blocages et les voies. | SIM01 sur 100 parties et SIM03. N fins pour N départs, rapport par seed et par effectif. Distinguer bilan technique et équilibre provisoire. |
+| ☑ 4.3 Qualifier les parties | `scripts/report.ts`, `tests/ai/campaign.test.ts`, docs/ai.md. Lancer les lots, analyser les blocages et les voies. | SIM01 sur 100 parties et SIM03. N fins pour N départs, rapport par seed et par effectif. Distinguer bilan technique et équilibre provisoire. |
 
 ## 5 · Humains sur le même appareil
 
@@ -119,15 +133,3 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☐ 7.1 Ouvrir un salon | `server/index.ts`, `server/RuneRoom.ts`, `src/lib/net/protocol.ts`, `tests/net/lobby.test.ts`. Installer Colyseus, versions, sièges et démarrage. | NET04 et début de NET01 avec clients Node. |
 | ☐ 7.2 Synchroniser les choix | `server/projection.ts`, `server/RuneRoom.ts`, `src/lib/net/client.ts`, `src/routes/room/[id]/+page.svelte`, `tests/net/sync.test.ts`. Autorité serveur, IA et projections privées. | NET01–02 et UI01. Replay identique au local, aucune information privée dans le schéma commun. |
 | ☐ 7.3 Reconnecter et terminer | `server/persistence.ts`, U `ConnectionBanner.svelte`, `tests/net/resume.test.ts`. Pause, reprise, expiration et résultat selon [multiplayer.md](docs/multiplayer.md). | NET03–05 et TH11, puis suite intégrale et campagne de régression. Partie distante de bout en bout avec deux clients Node et une IA. |
-
-**3.17 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 512 tests, typage, lint et build réussis. Résoudre les aptitudes de Mercure et Uranus.
-
-**3.18 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 524 tests, typage, lint et build réussis. Résoudre Fortuna et Mars avec reprise des cartes imbriquées.
-
-**3.19 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 537 tests, typage, lint et build réussis. Gérer les sélections de Minerve et les dons de Poseidon.
-
-**3.20 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 542 tests, typage, lint et build réussis. Isoler les vues privées et rejouer les trois voies de victoire.
-
-**4.1 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 549 tests, typage, lint et build réussis. Choisir les actions des quatre profils sur vue privée.
-
-**4.2 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 556 tests, typage, lint et build réussis. Simuler avec budgets et rejouer les traces privées sans IA.

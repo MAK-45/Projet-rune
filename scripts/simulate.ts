@@ -1,3 +1,4 @@
+import { writeReport } from './report';
 import { mkdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import {
@@ -61,7 +62,7 @@ export function simulate(
   const trace: Trace = {
     config,
     version,
-    policy: level + '-v1',
+    policy: level + '-v2',
     limits,
     streams: [...streams],
     actions: [],
@@ -111,11 +112,11 @@ export function simulate(
       trace.state = next;
       delete trace.pending;
       if (action.decision.kind === 'pass') passes++;
-      next.players.forEach((p, i) => {
+      for (const [i, p] of next.players.entries()) {
         if (p.crowds && !firstCrowd) firstCrowd = { turn: state.turn, seat: i };
         if (p.invocations && !state.players[i].invocations)
           flips.push({ turn: state.turn, seat: i });
-      });
+      }
       if (next.outcome || next.turn !== state.turn) {
         turns++;
         const values = progress(next);
@@ -186,6 +187,7 @@ export function run(games: { config: Config; level: Level }[]) {
     return result;
   });
   writeFileSync(dir + '/results.json', JSON.stringify(results, null, 2));
+  writeReport(dir, results);
   console.log(dir);
   return { dir, results };
 }

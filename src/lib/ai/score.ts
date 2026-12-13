@@ -88,7 +88,7 @@ function benefit(
       return best;
     }
     case 3:
-      return f < 9 ? 5 + (f === 0 ? 30 : 0) : 0;
+      return f < 9 ? 5 : 0;
     case 4:
       return s.supremacy?.owner === a ? 0 : s.supremacy ? 24 : 16;
     case 5:
@@ -207,6 +207,8 @@ export function scores(
         ? benefit(s, a, at, r.influence[a])
         : Math.min(bank(s), catalog.places[at].alms);
     let score = delta(s) + gain - baseline.get(at)! - strength / 4;
+    if (at === 3 && !p.followers && r.winner === a && !baseline.get(at))
+      score += 30;
     if (expert) {
       if (gain >= 1000) score += 20;
       if (

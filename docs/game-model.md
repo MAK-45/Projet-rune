@@ -227,6 +227,14 @@ La [ronde](../src/lib/engine/abilities/index.ts) propose les aptitudes de la fac
 
 [Saturne](../src/lib/engine/abilities/saturne.ts) paie la Volonté de l’Ancien avant les pertes et les [dons obligatoires](../src/lib/engine/responses.ts). La file part du Premier Joueur et inclut le célébrant admissible. Seuls les détenteurs de cartes répondent. Les transferts de Privilèges et de Suprématie sont publics, les dons de main restent privés entre les deux sièges.
 
+### Aptitudes et projections (3.17 à 3.20)
+
+Mercure vérifie la pile après défausse avant de révéler une Intrigue. Uranus applique le Calice de clarté au classement et garde le gain de Fidèle même si un porteur ou une Prise de contrôle l’emporte. Le Calice de la folie sélectionne neuf cartes une par une.
+
+Les [jeux imbriqués](../src/lib/engine/abilities/nested.ts) de Mars et Poseidon recalculent les paramètres sur le coût projeté avant de l’engager. Fortuna consomme au plus trois révélations. Le cadre parent reprend après les réponses, la remise sous la pile et les passifs de la carte courante. Une Intrigue impossible rejoint directement le dessous. Minerve clôt son ensemble ordonné de quatre Prêtres ou plus avec `finishSelection`.
+
+La [vue par siège](../src/lib/engine/view.ts) et les [événements filtrés](../src/lib/engine/events.ts) acceptent aussi `null` pour le public. Le moteur de décision complet est exporté sous le nom `engine`. Les [projections de choix](../src/lib/engine/preview.ts) utilisent uniquement la vue du décideur et anonymisent les pioches.
+
 ## Déterminisme et conservation
 
 - Seed entière non signée 32 bits. Générateur xorshift32, zéro initial remplacé par 1. Pour chaque tirage appliquer en ordre XOR avec décalage gauche 13, XOR avec décalage droit logique 17, XOR avec décalage gauche 5, ramener en uint32. Seed 1 donne 270369, 67634689, 2647435461. Pour une borne b, rejeter x supérieur à b × partie entière de (4294967295 / b), prendre (x − 1) modulo b.

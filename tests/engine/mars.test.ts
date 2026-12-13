@@ -58,3 +58,11 @@ it('MARS4 diffère le Rituel et pioche après le Miracle', () => {
   expect(n.players[0].hand).toEqual(s.piles.miracle.slice(0, 2));
   expect(n.players[0].coins).toBe(12);
 });
+it('B09 MARS3 exige une présence même sans Foule', () => {
+  const s = setup('Mars', true);
+  deal(s, 0, ...s.piles.miracle.slice(0, 3));
+  place(s, '1:P', 7);
+  expect(legal(s)).not.toContainEqual(ability('MARS3'));
+  place(s, '1:P');
+  expect(legal(s)).toContainEqual(ability('MARS3'));
+});

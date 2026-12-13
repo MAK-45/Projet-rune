@@ -74,3 +74,9 @@ it('F4 exige seize et déploie un 5', () => {
   expect(n.players[0].crowds).toBe(1);
   expect(n.pieces['0:5:a'].zone.kind).toBe('board');
 });
+it.each(['F1', 'F3'])('B09 %s exige une pile non vide', (id) => {
+  const s = setup('Fortuna', id === 'F3');
+  expect(legal(s)).toContainEqual(ability(id));
+  deal(s, 1, ...s.piles[id === 'F3' ? 'intrigue' : 'miracle']);
+  expect(legal(s)).not.toContainEqual(ability(id));
+});
