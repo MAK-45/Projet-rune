@@ -76,6 +76,10 @@ type GameState = {
 
 ## Protocole de décision
 
+À l’étape 3.4, [createDecisionEngine](../src/lib/engine/transition.ts) reçoit deux fonctions pures. `options` associe chaque décision possible à son exécution. `advance` traite un cadre automatique ou une file épuisée. Les tests injectent des scénarios synthétiques. Le branchement des règles d’Intention commence en 3.5.
+
+L’instance fournit les méthodes ci-dessous, ainsi que `replay({ config, actions })` depuis la distribution et `resume(state, actions)` depuis une sauvegarde. Dans ce dernier cas, fournir uniquement les actions restantes, à partir de la révision sauvegardée. Les deux méthodes retournent l’état final et les événements de la séquence parcourue. Le contrôleur conserve le journal privé en ajoutant chaque action après acceptation, y compris les choix intermédiaires. Les fonctions d’exécution restent hors du journal et de l’état.
+
 ```ts
 type EffectId = string
 type Choice = { field: 'piece' | 'card' | 'place' | 'variant' | 'amount' | 'slot' | 'altar',

@@ -166,3 +166,18 @@ export type Frame =
     }
   | { kind: 'scan'; next: number }
   | { kind: 'cleanup' | 'endTurn' };
+
+export type Decision =
+  | Start
+  | { kind: 'pick'; choice: Choice }
+  | { kind: 'finishSelection' }
+  | { kind: 'give' | 'keep'; card: CardId }
+  | { kind: 'loseAltar'; piece: PieceId };
+
+export type Action = { actor: Seat; revision: number; decision: Decision };
+export type EventRecord = {
+  code: string;
+  values: (number | string)[];
+  audience: 'public' | Seat[];
+};
+export type Transition = { state: GameState; events: EventRecord[] };

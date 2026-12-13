@@ -34,9 +34,11 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **3.1 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`a68f8bb`).** L’auteur a accepté le catalogue provisoire `prototype-1` et les arbitrages A1–A18 et B1–B10. Les 14 tests du catalogue et le test de rendu passent, ainsi que `check`, `lint` et `build`. D03 suit R01 à quatre joueurs (Saturne, 21 en Lumière). La création effective des parties de D03 et la distribution de D04 avec trois cartes visibles sont testées en 3.2.
 
-**3.2 · Étape validée par l’auteur le 13 décembre 2026 (`7370b52`).** D01–05 et D07 passent pour la création de partie. Les 63 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. D06 et le contrôle de D07 après une décision restent prévus en 3.4.
+**3.2 · Étape validée par l’auteur le 13 décembre 2026 (`7370b52`).** D01–05 et D07 passent pour la création de partie. Les 63 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. D06 et le contrôle de D07 après une décision sont traités en 3.4.
 
 **3.3 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`37df31b`).** T01–10 et INT03 passent sur les fonctions de gestion du matériel. Les 85 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. T02 suit R09, seul un Prêtre disponible peut payer un Rituel. Les tests des actions en partie restent aux étapes indiquées dans le tableau, dont T10 pour L12 en 3.10 et M6 en 3.13.
+
+**3.4 · Contrôles du 13 décembre 2026, étape en attente de validation.** Les 104 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. D06 et D07 couvrent le protocole, le journal privé et la reprise sur des scénarios synthétiques. INT04 vérifie les sélections et l’absence de préfixes sans suite. Les cas sur les aptitudes réelles restent en 3.17–3.19 et le rejeu de parties complètes en 4.2.
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|

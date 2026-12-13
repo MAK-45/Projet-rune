@@ -1,0 +1,11 @@
+export { createGame } from './setup';
+export { IllegalAction } from './actions';
+export { createDecisionEngine, type Journal, type Rules } from './transition';
+export type {
+  Action,
+  Config,
+  Decision,
+  EventRecord,
+  GameState,
+  Transition,
+} from './types';
