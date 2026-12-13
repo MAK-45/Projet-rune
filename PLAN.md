@@ -18,7 +18,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 [Comparer les neuf maquettes](docs/maquettes/comparatif-neuf.png) · [Voir les ajouts G à I](docs/maquettes/comparatif-GHI.png) · [Feuilleter sur mobile](docs/maquettes/RUNE-maquettes.pdf)
 
-**Validation du 13 décembre 2026.** L'auteur retient les trois thèmes initiaux et le choix individuel. À sa demande, le catalogue est étendu aux propositions D à F puis G à I. Le [contrat des thèmes](docs/themes.md) précise comment les intégrer au jalon 5. Contrôles documentaires réussis sur les neuf écrans, le PDF, les liens locaux et les contrastes des palettes de base. La vérification des composants et des interactions relève des tests TH01 à TH17 aux jalons 5 à 7.
+**Validation du 13 décembre 2026.** L'auteur valide les neuf thèmes A à I et le choix individuel par joueur. Le [contrat des thèmes](docs/themes.md) précise comment les intégrer au jalon 5. Contrôles documentaires réussis sur les neuf écrans, le PDF, les liens locaux et les contrastes des palettes de base. La vérification des composants et des interactions relève des tests TH01 à TH17 aux jalons 5 à 7.
 
 ## 2 · Socle technique
 

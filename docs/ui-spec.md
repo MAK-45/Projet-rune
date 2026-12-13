@@ -12,7 +12,7 @@
 
 **Même décision au tour 2.** Mars a 3 Fidèles et a posé un Prêtre de 1 au Port. Mercure, avec 3 Fidèles et 5 Pièces, sélectionne son Prêtre de 2. La pose est gratuite. Elle porterait son Influence locale de 0 à 2, devant Mars à 1. Les deux tarifs du Port s'appliquent seulement si Mercure bénéficie ensuite de son effet.
 
-Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Les six maquettes A à F sont conservées et les propositions G à I complètent le catalogue.** Chaque humain choisit son affichage, y compris sur un appareil partagé. Voir [choix, stockage et ajout d’un thème](themes.md).
+Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Les neuf thèmes A à I sont validés.** Chaque humain choisit son affichage, y compris sur un appareil partagé. Voir [choix, stockage et ajout d’un thème](themes.md).
 
 ### A · Les tablettes d'obsidienne
 

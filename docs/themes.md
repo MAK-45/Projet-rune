@@ -1,6 +1,6 @@
 # RUNE · Thèmes par joueur
 
-**Catalogue du 13 décembre 2026.** [Comparer les neuf vues](maquettes/comparatif-neuf.png) ou les consulter par série ([A à C](maquettes/comparatif.png), [D à F](maquettes/comparatif-DEF.png), [G à I](maquettes/comparatif-GHI.png)). Le choix appartient à la personne qui regarde l'écran. Il couvre tout ce qu'elle voit, y compris les éléments des adversaires. Deux joueurs peuvent choisir le même thème. Une rune, une couleur ou une place à table ne détermine jamais le thème.
+**Neuf thèmes validés le 13 décembre 2026.** [Comparer les neuf vues](maquettes/comparatif-neuf.png) ou les consulter par série ([A à C](maquettes/comparatif.png), [D à F](maquettes/comparatif-DEF.png), [G à I](maquettes/comparatif-GHI.png)). Le choix appartient à la personne qui regarde l'écran. Il couvre tout ce qu'elle voit, y compris les éléments des adversaires. Deux joueurs peuvent choisir le même thème. Une rune, une couleur ou une place à table ne détermine jamais le thème.
 
 | Identifiant stable | Nom affiché | Disposition du plateau | Accès aux treize Lieux |
 |---|---|---|---|
