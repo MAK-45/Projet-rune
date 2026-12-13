@@ -1,3 +1,4 @@
+import { altarStrength, patriarchBonus } from './privileges';
 import { getCatalog } from './catalog';
 import type { GameState, Seat, Place } from './types';
 
@@ -8,16 +9,7 @@ export function divinePower(state: GameState, seat: Seat) {
 }
 
 export function patriarchStrength(state: GameState, seat: Seat) {
-  const player = state.players[seat];
-  const catalog = getCatalog(state.config.catalog);
-  let strength = player.followers;
-  for (const id of player.privileges) {
-    const card = catalog.privileges.find((c) => c.id === id);
-    if (!card) throw new Error('Privilège inconnu');
-    strength += card.bonus;
-  }
-  if (state.supremacy?.owner === seat) strength += catalog.supremacy.bonus;
-  return strength;
+  return state.players[seat].followers + patriarchBonus(state, seat);
 }
 
 // Un Patriarche de force nulle suffit à établir une présence.
@@ -30,7 +22,7 @@ export function localInfluence(state: GameState, seat: Seat, at: Place) {
     if (piece.seat !== seat || !('at' in zone) || zone.at !== at) continue;
     if (zone.kind === 'altar') {
       altars++;
-      influence += state.players[seat].privileges.includes('P6') ? 5 : 4;
+      influence += altarStrength(state, seat);
     } else {
       priests++;
       influence +=

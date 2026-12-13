@@ -1,3 +1,4 @@
+import { finishPlay } from './cards';
 import type { Option } from './actions';
 import {
   activeSeats,
@@ -192,6 +193,8 @@ export function roundRules(
         case 'cleanup':
           return cleanup(state);
         default:
+          if (frame.kind === 'resolve' && frame.id === 'playedCard')
+            return finishPlay(state, frame);
           if (next) return next.advance(state, frame);
           if (frame.kind === 'endTurn') return endTurn(state);
           throw new Error('Cadre automatique inconnu : ' + frame.kind);

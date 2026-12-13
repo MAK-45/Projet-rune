@@ -1,8 +1,9 @@
 import type { Option } from './actions';
 import { altarOptions } from './altars';
 import { meetsInvocationThreshold } from './contest';
+import { payCost } from './costs';
 import { drawIntrigues, keepOptions } from './draw';
-import { takePrivilege } from './trade';
+import { takePrivilege } from './privileges';
 import { replaceTop, selectionOptions, type SelectionFrame } from './frames';
 import { intentionRules } from './intention';
 import { gainToken, upgrade } from './pieces';
@@ -221,7 +222,7 @@ export const placeEffect: PlaceEffect = (state, actor, at) => {
       case 6:
         return gain(current, actor, 'coins', 6);
       case 12: {
-        const paid = pay(current, actor, 'followers', 2);
+        const paid = payCost(current, actor, { followers: 2 });
         return paid && gain(paid, actor, 'crowds', 1);
       }
       case 13:

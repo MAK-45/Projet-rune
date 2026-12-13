@@ -1,3 +1,4 @@
+import { ownedPrivileges } from './privileges';
 import { getCatalog } from './catalog';
 import { divinePower, localInfluence } from './influence';
 import { distributeCoins } from './resources';
@@ -78,16 +79,12 @@ export function meetsInvocationThreshold(state: GameState, actor: Seat) {
 export function communitySeats(state: GameState) {
   const contest = currentContest(state);
   const { winner, eligible, influence } = resultOf(contest);
-  const { privileges } = getCatalog(state.config.catalog);
   return eligible.filter(
     (seat) =>
       seat !== winner &&
       influence[seat] >= 1 &&
-      privileges.some(
-        (c) =>
-          c.effect === 'P3' &&
-          c.place === contest.at &&
-          state.players[seat].privileges.includes(c.id),
+      ownedPrivileges(state, seat).some(
+        (c) => c.effect === 'P3' && c.place === contest.at,
       ),
   );
 }

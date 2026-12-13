@@ -92,18 +92,22 @@ export function drawCards(
   seat: Seat,
   family: 'miracle' | 'intrigue',
   count: number,
+  from: 'top' | 'bottom' = 'top',
 ) {
   const pile = state.piles[family];
   if (!valid(count) || !pile.length) return null;
+  const drawn =
+    from === 'top' ? pile.slice(0, count) : pile.slice(-count).reverse();
+  const remaining = from === 'top' ? pile.slice(count) : pile.slice(0, -count);
   const players = state.players.slice();
   const player = players[seat];
   players[seat] = {
     ...player,
-    hand: [...player.hand, ...pile.slice(0, count)],
+    hand: [...player.hand, ...drawn],
   };
   return {
     ...state,
     players,
-    piles: { ...state.piles, [family]: pile.slice(count) },
+    piles: { ...state.piles, [family]: remaining },
   };
 }

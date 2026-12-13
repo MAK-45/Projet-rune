@@ -1,23 +1,10 @@
+import { takePrivilege } from './privileges';
+import { discardCards } from './cards';
 import type { Option } from './actions';
 import { getCatalog } from './catalog';
 import { replaceTop } from './frames';
-import { bank, pay } from './resources';
+import { bank, gain, pay } from './resources';
 import type { GameState, Seat } from './types';
-
-export function takePrivilege(
-  state: GameState,
-  actor: Seat,
-  slot: 0 | 1 | 2,
-): GameState {
-  const market: GameState['market'] = [...state.market];
-  const card = market[slot];
-  if (!card) throw new Error('Emplacement vide');
-  market[slot] = null;
-  const players = state.players.slice();
-  const player = players[actor];
-  players[actor] = { ...player, privileges: [...player.privileges, card] };
-  return { ...state, players, market };
-}
 
 export function tradeOptions(state: GameState, actor: Seat): Option[] {
   const catalog = getCatalog(state.config.catalog);
@@ -42,18 +29,11 @@ export function tradeOptions(state: GameState, actor: Seat): Option[] {
       options.push({
         decision: { kind: 'sell', card },
         apply(state) {
-          const players = state.players.slice();
-          players[actor] = {
-            ...player,
-            coins: player.coins + amount,
-            hand: player.hand.filter((id) => id !== card),
-          };
-          const piles = {
-            ...state.piles,
-            intrigue: [...state.piles.intrigue, card],
-          };
+          const discarded = discardCards(state, actor, [card]);
+          const sold = discarded && gain(discarded, actor, 'coins', amount);
+          if (!sold) throw new Error('Vente impossible');
           return {
-            state: { ...state, players, piles },
+            state: sold,
             events: [
               { code: 'sell', values: [actor, amount], audience: 'public' },
             ],

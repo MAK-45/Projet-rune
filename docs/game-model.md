@@ -193,6 +193,14 @@ La [fin de tour](../src/lib/engine/endTurn.ts) examine tous les sièges, céléb
 
 Sans victoire, un marché incomplet rend les cartes visibles sous la pile de gauche à droite avant de remplir jusqu’à trois emplacements. Les Prêtres en Rituel redeviennent disponibles. Le dernier vainqueur prend la main, ou le PJ précédent la conserve. Le moteur efface `lastWinner`, les compteurs de poses, les prières et le siège célébrant, puis ouvre le tour suivant avec une éventuelle Célébration. L’événement `turnStarted` indique le numéro de tour et le PJ. La clôture ne consomme ni décision supplémentaire ni tirage aléatoire.
 
+### Cartes et coûts (3.12)
+
+`createDecisionEngine(placeRules(cardActions(effect)))` relie le [jeu des cartes](../src/lib/engine/cards.ts) à la ronde. Le moteur vérifie l’origine et le sceau. La fonction `effect` examine les conditions et les cibles avant la sortie de main, puis renvoie un exécuteur ou `null`. Les effets des Miracles et des Intrigues seront fournis aux étapes 3.13 à 3.15. Duplicité réserve une autre carte scellée après paiement. Une révélation sans jeu remet directement l’Intrigue sous la pile.
+
+À l’engagement, le cadre automatique `resolve` identifié par `playedCard` détient la carte pendant les réponses. À la reprise, la carte rejoint le dessous de sa pile puis le moteur consulte les [Privilèges](../src/lib/engine/privileges.ts) que détient alors l’auteur du jeu. Exilés et Magus aulique interviennent avant la suite d’une aptitude. Ni une vente, ni une défausse, ni une simple révélation ne passent par cette résolution.
+
+Pour un [coût mixte](../src/lib/engine/costs.ts), `discardPlan` prépare les choix ordonnés. `payCost` renvoie un état projeté ou `null` si le paiement intégral échoue. L’appelant vérifie sur cette projection la suite du choix et ne conserve le paiement qu’à la dernière sélection préalable. Chaque famille conserve son ordre de défausse. La Suprématie revient en réserve.
+
 ## Déterminisme et conservation
 
 - Seed entière non signée 32 bits. Générateur xorshift32, zéro initial remplacé par 1. Pour chaque tirage appliquer en ordre XOR avec décalage gauche 13, XOR avec décalage droit logique 17, XOR avec décalage gauche 5, ramener en uint32. Seed 1 donne 270369, 67634689, 2647435461. Pour une borne b, rejeter x supérieur à b × partie entière de (4294967295 / b), prendre (x − 1) modulo b.

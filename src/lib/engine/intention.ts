@@ -1,3 +1,4 @@
+import { ownedPrivileges } from './privileges';
 import type { Option } from './actions';
 import { getCatalog } from './catalog';
 import { advanceQueue, replaceTop } from './frames';
@@ -74,10 +75,10 @@ function collectTithes(
 }
 
 function preachOptions(state: GameState, actor: Seat): Option[] {
-  const { places, privileges } = getCatalog(state.config.catalog);
+  const { places } = getCatalog(state.config.catalog);
   const player = state.players[actor];
   const rank = player.placements + 1;
-  const owned = privileges.filter((c) => player.privileges.includes(c.id));
+  const owned = ownedPrivileges(state, actor);
   const free =
     rank <= 3 || owned.some((c) => c.effect === 'P2' && c.rank === rank);
   const followers = player.followers - (free ? 0 : 1);
