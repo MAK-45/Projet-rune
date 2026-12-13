@@ -17,6 +17,17 @@ function setZone(state: GameState, id: PieceId, zone: Zone): GameState {
   };
 }
 
+export function placePriest(
+  state: GameState,
+  seat: Seat,
+  id: PieceId,
+  at: Place,
+) {
+  const piece = state.pieces[id];
+  if (piece?.seat !== seat || piece.zone.kind !== 'ready') return null;
+  return setZone(state, id, { kind: 'board', at, stake: 0, boost: 0 });
+}
+
 export function sacrifice(state: GameState, seat: Seat, id: PieceId) {
   const piece = state.pieces[id];
   if (

@@ -1,3 +1,4 @@
+import { miracleActions, miracleOptions } from './miracles';
 import type { Option } from './actions';
 import { altarOptions } from './altars';
 import { meetsInvocationThreshold } from './contest';
@@ -237,7 +238,7 @@ export const placeEffect: PlaceEffect = (state, actor, at) => {
 };
 
 export function placeRules(
-  actions: RoundActions = () => [],
+  actions: RoundActions = miracleActions,
   next?: Rules,
 ): Rules {
   const rules = intentionRules(
@@ -249,6 +250,7 @@ export function placeRules(
       if (frame.kind === 'keep') return keepOptions(frame);
       if (frame.kind === 'celebration') return celebrationOptions(state, actor);
       if (frame.kind === 'select') {
+        if (frame.id === 'miracle') return miracleOptions(state, frame);
         const selections = selectionFor(frame.id);
         if (selections) return selections(state, frame);
       }

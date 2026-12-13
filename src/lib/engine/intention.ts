@@ -2,7 +2,7 @@ import { ownedPrivileges } from './privileges';
 import type { Option } from './actions';
 import { getCatalog } from './catalog';
 import { advanceQueue, replaceTop } from './frames';
-import { readyPriests } from './pieces';
+import { placePriest, readyPriests } from './pieces';
 import { tradeOptions } from './trade';
 import type { Rules } from './transition';
 import type { EventRecord, GameState, Place, Seat, Player } from './types';
@@ -105,15 +105,10 @@ function preachOptions(state: GameState, actor: Seat): Option[] {
             },
           ];
           collectTithes(state, players, actor, at, events);
-          const pieces: GameState['pieces'] = {
-            ...state.pieces,
-            [piece]: {
-              ...state.pieces[piece],
-              zone: { kind: 'board', at, stake: 0, boost: 0 },
-            },
-          };
+          const placed = placePriest({ ...state, players }, actor, piece, at);
+          if (!placed) throw new Error('Prêtre indisponible');
           return {
-            state: advanceQueue({ ...state, players, pieces }, true),
+            state: advanceQueue(placed, true),
             events,
           };
         },
