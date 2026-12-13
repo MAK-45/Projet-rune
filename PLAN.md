@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalon 1 validé.** Chaque joueur pourra choisir parmi les neuf thèmes. Le socle SvelteKit de l’étape 2.1 attend la validation de l’auteur.
+**Jalons 1 et 2 validés.** Chaque joueur pourra choisir parmi les neuf thèmes. Étape courante 3.1, catalogue du moteur.
 
 ## Mode d'emploi
 
@@ -24,9 +24,9 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
-| ☐ 2.1 Installer SvelteKit | `package.json`, verrou npm, configs SvelteKit, TS, Vite, Vitest, ESLint, Prettier, `src/routes/+page.svelte`, `tests/setup.test.ts`, [AGENTS.md](AGENTS.md). Installer Svelte 5, TS strict, Vitest Node et scripts. Conserver les documents. | Installation propre par `npm ci`, page minimale compilée, test de chargement en Node sans DOM. Vérifier dev, check, lint, test, build et autofixer. Aucun jeu. |
+| ☑ 2.1 Installer SvelteKit | `package.json`, verrou npm, configs SvelteKit, TS, Vite, Vitest, ESLint, Prettier, `src/routes/+page.svelte`, `tests/setup.test.ts`, [AGENTS.md](AGENTS.md). Installer Svelte 5, TS strict, Vitest Node et scripts. Conserver les documents. | Installation propre par `npm ci`, page minimale compilée, test de chargement en Node sans DOM. Vérifier dev, check, lint, test, build et autofixer. Aucun jeu. |
 
-**Contrôles du 13 décembre 2026 · 2.1 en attente de validation.** Installation propre avec `npm ci --offline` sous Node 24. Page servie en développement (HTTP 200), types, lint, test de rendu Node sans DOM et build réussis. L’analyseur local `svelteAutofixer` de `@sveltejs/mcp@0.1.30` ne signale aucun problème ni suggestion. L’accès du CLI à la documentation sur svelte.dev est bloqué par le proxy (HTTP 403).
+**Étape 2.1 validée explicitement par l’auteur le 13 décembre 2026 · `638745f`.** Installation propre avec `npm ci --offline` sous Node 24. Page servie en développement (HTTP 200), types, lint, test de rendu Node sans DOM et build réussis. Accès à la documentation rétabli et vérifié par `list-sections`. Le CLI `svelte-autofixer` ne signale aucun problème ni suggestion.
 
 ## 3 · Moteur TypeScript pur
 
