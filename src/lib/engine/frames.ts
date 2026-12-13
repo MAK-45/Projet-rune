@@ -4,7 +4,7 @@ import type { Choice, Frame, GameState, Seat, Transition } from './types';
 export type SelectionFrame = Extract<Frame, { kind: 'select' }>;
 
 export function currentActor(frame: Frame): Seat | undefined {
-  if (frame.kind === 'resolve') return undefined;
+  if (frame.kind === 'resolve' || frame.kind === 'offer') return undefined;
   if ('actor' in frame) return frame.actor;
   if ('queue' in frame) return frame.queue[0];
   return undefined;

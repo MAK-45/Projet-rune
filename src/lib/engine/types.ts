@@ -164,6 +164,7 @@ export type Frame =
       step: number;
       remaining: number;
     }
+  | { kind: 'offer'; role: 'winner' | 'community'; actor: Seat }
   | { kind: 'scan'; next: number }
   | { kind: 'cleanup' | 'endTurn' };
 

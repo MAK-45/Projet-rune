@@ -107,6 +107,7 @@ type Frame =
   | { kind: 'keep', actor: Seat, drawn: CardId[] }
   | { kind: 'resolve', actor: Seat, id: EffectId, held: CardId[],
       picked: Choice[], step: number, remaining: number }
+  | { kind: 'offer', role: 'winner' | 'community', actor: Seat }
   | { kind: 'scan', next: number }
   | { kind: 'cleanup' | 'endTurn' }
 type EventRecord = { code: string, values: (number | string)[], audience: 'public' | Seat[] }
@@ -153,6 +154,12 @@ Aucun choix libre de montant hors tableau. Les différences de coût et de cible
 3. `resolve` conserve le programme par ID, l'étape, les cartes en cours et les paramètres. Une carte quitte sa main à l'engagement, après évaluation du maximum de I3. Pour un don, figer la file des victimes, ignorer celles sans carte admissible, dépiler au dernier transfert. Un effet suspendu ne redémarre jamais. Pour L11, les cartes en attente ne sont dans aucune main. Ne jamais exposer les options d'un autre siège.
 4. Exemple — Poseidon lance PSE2 avec I6. Après paiement, I6 attend les dons en ordre PJ. Le dernier don remet I6 sous la pile, déclenche éventuellement Exilés, puis Poseidon pioche et gagne 3. La ronde reprend au siège suivant, même si ce siège vient de donner.
 5. `scan(14)` exécute R06. En cas de victoire, pile vide, résultat permanent et `getLegalActions` vide. Sinon nouvelle ouverture. La normalisation automatique ne traverse jamais une décision volontaire de Prier ou de passer une ronde. L'adaptateur peut soumettre une unique option forcée et doit alors la journaliser.
+
+### Résolution à l’étape 3.6
+
+Dans `intentionRules(effect, roundRules(actions, effect, next))`, la [ronde](../src/lib/engine/round.ts) fournit le passage et demande à `actions` les cartes et aptitudes du siège. Le siège est déjà retiré de la file transmise à cette fonction. Une sélection ou une réponse peut ainsi suspendre la ronde sans permettre un second passage.
+
+Le [décompte](../src/lib/engine/contest.ts) fige les présences et les Influences et libère les mises. Le cadre automatique `offer` vérifie chaque bénéfice à son arrivée au sommet de la pile. Son champ `actor` désigne le bénéficiaire potentiel. Seuls les cadres `winner` et `community` ouvrent le choix d’accepter ou de refuser. L’exécuteur applique l’effet à l’état reçu lors de l’acceptation, où la Communauté éventuelle est déjà marquée comme utilisée. Après le dernier Lieu occupé, le moteur délègue `endTurn` à `next` (3.11).
 
 ## Déterminisme et conservation
 

@@ -68,6 +68,8 @@ Scénarios à implémenter, aucun résultat d'exécution revendiqué. Vitest en 
 | C09 | J3 sur L1 → nettoyer puis payer un Rituel L3 | Disponible dès L1 nettoyé, ensuite sur fiche, inutilisable à L4, libéré après tour non gagnant. |
 | C10 | B joue I10, C contrôle en étant absent → résoudre | C vainqueur enregistré, aucun effet, aucune Communauté, aucune Aumône. |
 
+**Précision de test pour C07.** Dans le catalogue prototype-1, chaque Communauté ajoute 1 à la force du Patriarche. Tester la présence, la victoire et l’Aumône à zéro sans cette carte. Vérifier séparément le seuil de Communauté sur un décompte préparé à zéro, puis à un.
+
 ## R05 · Treize Lieux
 
 Pour chaque ligne, vérifier aussi le refus, l'Aumône exacte R05 pour chaque autre présent, et le même effet sans Aumône par Prière quand accessible. Tester le droit indépendant de chacune des 12 Communautés.
