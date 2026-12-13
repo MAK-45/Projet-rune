@@ -85,7 +85,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☑ 3.17 Mercure et Uranus | E `abilities/mercure.ts`, `abilities/uranus.ts`. Déplacements, révélations et Calices. | E1–4, U1–4, C04 et INT04 pour U4. |
 | ☑ 3.18 Fortuna et Mars | E `abilities/fortuna.ts`, `abilities/mars.ts`. Cartes imbriquées, révélation et Rituels. | F1–4, MARS1–4, INT02 et INT05. |
 | ☑ 3.19 Minerve et Poseidon | E `abilities/minerve.ts`, `abilities/poseidon.ts`. Choix multiples et dons. | N1–4, PSE1–4, INT01, INT04. |
-| ☐ 3.20 Auditer le moteur | E `view.ts`, `events.ts`, T `integration.test.ts`. Projections et replays de parties préparées pour les trois voies. | Tous les cas D à INT, dont B08–12, et UI01 avec règles branchées. Aucun effet factice, état non terminal bloqué ou fuite privée. |
+| ☑ 3.20 Auditer le moteur | E `view.ts`, `events.ts`, T `integration.test.ts`. Projections et replays de parties préparées pour les trois voies. | Tous les cas D à INT, dont B08–12, et UI01 avec règles branchées. Aucun effet factice, état non terminal bloqué ou fuite privée. |
 
 ## 4 · Simulation sans interface
 
@@ -125,3 +125,5 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 **3.18 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 524 tests, typage, lint et build réussis. Résoudre Fortuna et Mars avec reprise des cartes imbriquées.
 
 **3.19 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 537 tests, typage, lint et build réussis. Gérer les sélections de Minerve et les dons de Poseidon.
+
+**3.20 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 542 tests, typage, lint et build réussis. Isoler les vues privées et rejouer les trois voies de victoire.

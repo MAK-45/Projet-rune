@@ -1,3 +1,4 @@
+import { assertInvariants } from './invariants';
 import { selectionDecisions, type Option, type Selection } from './actions';
 import type { Choice, Frame, GameState, Seat, Transition } from './types';
 
@@ -63,14 +64,18 @@ export function settle(
 ): Transition {
   let { state } = result;
   const events = [...result.events];
+  let automatic = 0;
   while (!state.outcome) {
     const frame = state.stack.at(-1);
     if (!frame) throw new Error('Partie sans décideur');
     if (currentActor(frame) !== undefined) break;
+    if (++automatic > 10000)
+      throw new Error('Budget de transitions automatiques dépassé');
     const next = advance(state, frame);
     if (next.state === state)
       throw new Error('Transition automatique sans progression');
     state = next.state;
+    assertInvariants(state);
     events.push(...next.events);
   }
   if (state.outcome && state.stack.length)
