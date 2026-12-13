@@ -1,0 +1,84 @@
+# RUNE · Plan d'implémentation
+
+**Point d'arrêt actuel — 1.1, choix graphique.** Les spécifications sont prêtes à examiner. Aucune étape d'implémentation n'est validée. Les chemins ci-dessous désignent de futurs fichiers.
+
+## Mode d'emploi
+
+☐ à faire ou en attente de validation · ☑ terminé. Chaque ligne est une étape distincte, y compris au sein d'un jalon. Respecter l'ordre du tableau. Pour cocher, consigner sous la ligne la date, le résultat des contrôles et la validation explicite de l'auteur. **Aucune étape suivante avant les tests verts et cette validation.** Un retour impose de corriger et de revérifier la même étape.
+
+Les IDs de tests viennent du [cahier Vitest](docs/test-cases.md). À partir de 2.1, chaque ligne exige aussi `npm run check`, `npm run lint`, `npm test` et `npm run build` verts, avec toutes les suites déjà livrées. Ajouter les cas au fur et à mesure que leurs dépendances existent. Toute variante reportée est explicitement rattachée à une étape ultérieure. Les tests de simulation ne remplacent pas les tests unitaires.
+
+Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests/engine/`, U = `src/lib/ui/`, B = `src/lib/ai/`. Chaque module E mentionné a sa suite T de même nom en `.test.ts`.
+
+## 1 · Direction graphique
+
+| Étape et objectif | Fichiers et tâches | Acceptation et contrôles |
+|---|---|---|
+| ☐ 1.1 Choisir la table mobile | [docs/ui-spec.md](docs/ui-spec.md), ce plan. Comparer **A** tablettes d'obsidienne, **B** registre de la cité, **C** procession astrale. Consigner le choix et les ajustements demandés. | Trois palettes, typographies, ambiances et croquis comparables. Contrôle documentaire des 13 Lieux, lisibilité, main et accès aux rivaux. Choix explicite obligatoire. Aucun code. |
+
+**Choix de l'auteur** — en attente. La proposition B facilite la comparaison des Lieux.
+
+## 2 · Socle technique
+
+| Étape et objectif | Fichiers et tâches | Acceptation et tests |
+|---|---|---|
+| ☐ 2.1 Installer SvelteKit | `package.json`, verrou npm, configs SvelteKit, TS, Vite, Vitest, ESLint, Prettier, `src/routes/+page.svelte`, `tests/setup.test.ts`, [AGENTS.md](AGENTS.md). Installer Svelte 5, TS strict, Vitest Node et scripts. Conserver les documents. | Installation propre par `npm ci`, page minimale compilée, test de chargement en Node sans DOM. Vérifier dev, check, lint, test, build et autofixer. Aucun jeu. |
+
+## 3 · Moteur TypeScript pur
+
+[Référence des règles](docs/rules.md) · [Contrat du moteur](docs/game-model.md). Tester les effets en isolation sur des états construits avant de brancher leurs dépendances. Aucun module de simulation, d'UI de jeu ou de réseau à ce jalon.
+
+| Étape et objectif | Fichiers et tâches | Acceptation et tests |
+|---|---|---|
+| ☐ 3.1 Figer les données | E `types.ts`, `catalog.ts`, T `catalog.test.ts`, règles. Revoir A1–A18, B1–B10 et les valeurs manquantes avec l'auteur. Versionner le catalogue réel ou son accord explicite pour prototype-1. | 8 runes, 13 Lieux, 28/44/33 cartes, 16 PD uniques, valeurs provisoires identifiées. D03–04 sur catalogue. |
+| ☐ 3.2 Créer une partie | E `rng.ts`, `setup.ts`, `invariants.ts`, T `fixtures.ts`. Tirages, stocks, sièges et marché. | Distribution déterministe et refus des configurations impossibles. D01–05, D07. |
+| ☐ 3.3 Gérer pièces et ressources | E `pieces.ts`, `resources.ts`, `influence.ts`. Disponibilité, support des Autels, Patriarche, plafonds, échanges atomiques. | Conservation et calcul en temps réel. T01–10 sur primitives, INT03 sur échanges. |
+| ☐ 3.4 Définir les décisions | E `actions.ts`, `frames.ts`, `transition.ts`, `index.ts`. Files, options, révisions, sélection, journal et reprise. | Aucune mutation sur erreur. D06, D07, contrôles génériques et INT04 sur sélections synthétiques. |
+| ☐ 3.5 Prêcher et prier | E `intention.ts`, `trade.ts`. Rangs, accès, Dîmes, postures, ventes et achats. | A01–08, P1–2, P4. Vérifier les paliers indépendamment de l'effet de chaque Lieu. |
+| ☐ 3.6 Résoudre une ronde | E `contest.ts`, `round.ts`. Scan dynamique, unique passage, classement, Communautés et nettoyage. | C01–10 sur états de concours préparés, T06, T09. Aucun Lieu vide ne lance de ronde. |
+| ☐ 3.7 Relier les premiers bénéfices | E `places.ts`, `supremacy.ts`. L1, L3–6, Célébration et reprise de carte. | L1, L3–6, A09–12, T01. Même effet accessible en Prière. |
+| ☐ 3.8 Résoudre les Bas-fonds | E `stakes.ts`, `pieces.ts`. Mise, collision, transfert et priorité. | L2a–d, T07, C04 sur porteur. Conservation des 100 Pièces. |
+| ☐ 3.9 Construire et progresser | E `places.ts`, `altars.ts`. Artisans, Académie, Port. | L7–9, T03–06, construction par Prière sur un Lieu antérieur. |
+| ☐ 3.10 Résoudre les derniers Lieux | E `places.ts`, `draw.ts`. Palais, choix privé L11, Caserne, Faille. | L10–13, P3 pour chaque Lieu admissible. Tester les deux faces des huit runes. |
+| ☐ 3.11 Fermer un tour | E `endTurn.ts`, `round.ts`. Victoire, marché, Rituels, PJ et nouveau tour. | V01–05, A13, C09, exemple du premier tour de [rules.md](docs/rules.md) en entier. |
+| ☐ 3.12 Unifier les cartes | E `cards.ts`, `costs.ts`, `privileges.ts`. Sceaux, piles, passifs, bonus et coûts mixtes. | P1–7, SUP et D04. Défausser, vendre ou révéler ne déclenche pas un passif. |
+| ☐ 3.13 Jouer les Miracles | E `miracles.ts`. Sept types, variantes imprimées, ciblage et durée. | M1–7 sur les quatre copies, T07, L2d et A14 des règles. |
+| ☐ 3.14 Résoudre les Intrigues de ressources | E `intrigues.ts`, `responses.ts`. I1–7, maxima, dons et destruction choisie. | I1–7, INT03, A12. Sérialiser pendant une réponse. |
+| ☐ 3.15 Résoudre les Intrigues de contrôle | E `intrigues.ts`, `contest.ts`. I8–11, priorités et blocage. | I8–11, L2d, C04–05, C10, V02 et V05 par jeu réel de cartes. |
+| ☐ 3.16 Orcus et Saturne | E `abilities/orcus.ts`, `abilities/saturne.ts`. Sacrifices, retours, gains et réponses. | O1–4, S1–4, SUP. |
+| ☐ 3.17 Mercure et Uranus | E `abilities/mercure.ts`, `abilities/uranus.ts`. Déplacements, révélations et Calices. | E1–4, U1–4, C04 et INT04 pour U4. |
+| ☐ 3.18 Fortuna et Mars | E `abilities/fortuna.ts`, `abilities/mars.ts`. Cartes imbriquées, révélation et Rituels. | F1–4, MARS1–4, INT02 et INT05. |
+| ☐ 3.19 Minerve et Poseidon | E `abilities/minerve.ts`, `abilities/poseidon.ts`. Choix multiples et dons. | N1–4, PSE1–4, INT01, INT04. |
+| ☐ 3.20 Auditer le moteur | E `view.ts`, `events.ts`, T `integration.test.ts`. Projections et replays de parties préparées pour les trois voies. | Tous les cas D à INT, dont B08–12, et UI01 avec règles branchées. Aucun effet factice, état non terminal bloqué ou fuite privée. |
+
+## 4 · Simulation sans interface
+
+| Étape et objectif | Fichiers et tâches | Acceptation et tests |
+|---|---|---|
+| ☐ 4.1 Créer les décideurs | B `policy.ts`, `score.ts`, `tests/ai/policy.test.ts`. Implémenter [les profils](docs/ai.md), générateurs indépendants et réponses. | BOT01–02. Toujours un choix autorisé sur chaque type de fenêtre. |
+| ☐ 4.2 Exécuter et rejouer | `scripts/simulate.ts`, `scripts/replay.ts`, `package.json`, `.gitignore`, `tests/ai/simulation.test.ts`. Boucle Node, traces et budgets. | SIM01 sur 4 parties, SIM02, D06. Un échec est reproductible sans IA. |
+| ☐ 4.3 Qualifier les parties | `scripts/report.ts`, `tests/ai/campaign.test.ts`, docs/ai.md. Lancer les lots, analyser les blocages et les voies. | SIM01 sur 100 parties et SIM03. N fins pour N départs, rapport par seed et par effectif. Distinguer bilan technique et équilibre provisoire. |
+
+## 5 · Humains sur le même appareil
+
+| Étape et objectif | Fichiers et tâches | Acceptation et tests |
+|---|---|---|
+| ☐ 5.1 Configurer la partie | `src/routes/` accueil et setup, U `SeatEditor.svelte`, `theme.css`, `tests/ui/setup.test.ts`. Appliquer le style validé. | UI04 configuration de 2–5 humains, symboles et refus des doublons. |
+| ☐ 5.2 Lire le plateau | `src/routes/game/+page.svelte`, U `Board.svelte`, `PlaceTile.svelte`, `PlayerRail.svelte`, panneaux et `tests/ui/view.test.ts`. | UI01–02, toutes les données publiques accessibles, contraintes tactiles et contraste documentés. |
+| ☐ 5.3 Jouer localement | U `controller.ts`, `PassScreen.svelte`, `ActionDock.svelte`, `HandSheet.svelte`, `tests/ui/controller.test.ts`. Rendre chaque fenêtre et réponse privée. | UI01–03 et INT01 depuis le contrôleur. Actions légales seules, aucun affichage d'une main précédente. |
+| ☐ 5.4 Reprendre et conclure | U `storage.ts`, `EventLog.svelte`, `ResultSheet.svelte`, `tests/ui/session.test.ts`. Persistance locale et écran final. | UI03–04 version humaine. Partie intégrale à deux puis cinq via contrôleur Node, reprise après interruption. |
+
+## 6 · IA dans l'interface
+
+| Étape et objectif | Fichiers et tâches | Acceptation et tests |
+|---|---|---|
+| ☐ 6.1 Composer une table mixte | U `SeatEditor.svelte`, `session.ts`, `tests/ui/seats.test.ts`. Choisir les profils par siège. | UI04, de 1 à 4 IA, au moins un humain, accès à tous les effectifs. |
+| ☐ 6.2 Enchaîner les décisions | U `botController.ts`, `TurnBar.svelte`, `tests/ui/mixed.test.ts`. Attendre les réponses humaines, masquer les mains IA et reprendre les flux sauvegardés. | BOT01–02, UI03–04. Duel solo complet et table mixte avec don croisé, sans double envoi. |
+
+## 7 · Colyseus, dernier jalon
+
+| Étape et objectif | Fichiers et tâches | Acceptation et tests |
+|---|---|---|
+| ☐ 7.1 Ouvrir un salon | `server/index.ts`, `server/RuneRoom.ts`, `src/lib/net/protocol.ts`, `tests/net/lobby.test.ts`. Installer Colyseus, versions, sièges et démarrage. | NET04 et début de NET01 avec clients Node. |
+| ☐ 7.2 Synchroniser les choix | `server/projection.ts`, `server/RuneRoom.ts`, `src/lib/net/client.ts`, `src/routes/room/[id]/+page.svelte`, `tests/net/sync.test.ts`. Autorité serveur, IA et projections privées. | NET01–02 et UI01. Replay identique au local, aucune information privée dans le schéma commun. |
+| ☐ 7.3 Reconnecter et terminer | `server/persistence.ts`, U `ConnectionBanner.svelte`, `tests/net/resume.test.ts`. Pause, reprise, expiration et résultat selon [multiplayer.md](docs/multiplayer.md). | NET03–05, puis suite intégrale et campagne de régression. Partie distante de bout en bout avec deux clients Node et une IA. |

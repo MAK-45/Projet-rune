@@ -1,0 +1,111 @@
+# RUNE · Interface mobile
+
+## Jalon 1 · Trois directions à départager
+
+Même situation dans les trois croquis — tour 2, Mercure dispose de 3 Fidèles et sélectionne son jeton de 2. Le Port est accessible. Les nombres sont les Lieux. Les crochets indiquent une cible légale et le cadenas un seuil manquant. Les croquis représentent la structure défilante, pas les tailles réelles. **Aucune direction n'est validée.**
+
+### A · Les tablettes d'obsidienne
+
+Basalte `#151724`, ivoire `#FFF1D0`, or `#F5C45A`, cible turquoise `#70E3D0`. Titres Cinzel, texte et chiffres Atkinson Hyperlegible. Tuiles gravées à bords nets, icônes de temple en traits, sceau lumineux autour du Lieu actif. La grille rend l'ordre des Lieux visible d'un coup d'œil.
+
+```text
+┌───────────────────────────────┐
+│ II   INTENTION     ☀ Mercure  │
+│ Mars • 16    2 fid.   6 pièces│
+│ [01]      [02]       [03]     │
+│ [04]      [05]       [06]     │
+│ [07]      [08]     ⟦09 Port⟧   │
+│  10 🔒     11 🔒      12 🔒    │
+│       13  Faille 🔒           │
+│ Port  5 pièces → 2 Fidèles    │
+│ 3 fid.  5 pièces   0 foule    │
+│  1  (2)  3  P3     [Prier]    │
+│       [Poser au Port]         │
+└───────────────────────────────┘
+```
+
+### B · Le registre de la cité
+
+Papier `#FAF3E2`, encre `#26231F`, terre cuite `#923B2B`, cible vert pin `#006452`. Titres Fraunces, texte Source Sans 3. Gravures légères dans les marges, lignes numérotées comme un registre. Chaque ligne affiche le gain et les forces rivales. Plus de défilement, davantage d'informations lisibles.
+
+```text
+┌───────────────────────────────┐
+│ Mercure   Tour 2   Intention  │
+│ Mars   16 PD   2 fid.  6 p.   │
+│ 1–3    4–6   [7–9]    10–13   │
+│ [7  Artisans   Autel pour 5]  │
+│ [8  Académie   +2 ou +4    ]  │
+│ [9  Port       +2 ou +4 fid.] │
+│     Mars 1 • vous 0 → 2       │
+│ 10  Palais     🔒 5 Fidèles   │
+│ 3 fid.   5 pièces   0 foule   │
+│ 1  (2)  3  P3      [Prier]    │
+│        [Poser au Port]        │
+└───────────────────────────────┘
+```
+
+### C · La procession astrale
+
+Bleu nuit `#081E30`, brume `#EFFAFF`, lilas `#D8BCFF`, cible citron `#E3FA74`. Titres Space Grotesk, texte et chiffres IBM Plex Sans. Les Lieux forment une constellation verticale. Le Lieu choisi occupe la scène centrale et sa fiche explique les conséquences. Prévoir une liste directe des treize Lieux pour éviter les balayages répétés.
+
+```text
+┌───────────────────────────────┐
+│ 02  Mercure      [Tous lieux] │
+│ Mars • PD16 • 2 fid. • 6 p.   │
+│       [07]──[08]              │
+│                ╲              │
+│          ◇ 09 PORT ◇          │
+│         Mars 1   Vous 2       │
+│     5 → 2 fid.   11 → 4 fid.  │
+│                ╲              │
+│               10 🔒──11 🔒    │
+│ 3 fid.   5 pièces   0 foule   │
+│ 1  (2)  3  P3       [Prier]   │
+│ [Préc.] [Poser ici] [Suiv.]   │
+└───────────────────────────────┘
+```
+
+**Recommandation à discuter — B.** Les treize effets et les forces concurrentes se comparent sans ouvrir chaque tuile. A privilégie la vision globale et C l'immersion. Le choix de l'auteur fixe palette, polices, iconographie, densité et navigation avant le setup. Prévoir polices locales avec licences et repli système.
+
+## Écrans et composants
+
+| Écran prévu | Composants et comportement |
+|---|---|
+| Accueil `/` | Nouvelle partie locale, reprendre la sauvegarde compatible, règles. Ajouter les IA au jalon 6 et la salle en ligne au 7. Ne montrer que les modes livrés. |
+| Configuration `/setup` | `SeatEditor` de 2–5 sièges ordonnés. Nom, couleur et symbole distincts, rune libre ou aléatoire, suggestion R01, seed optionnelle générée une fois au démarrage. Humains par défaut, puis IA par siège. Refuser les doublons, avertir à 5. Au moins un humain dans l'interface locale. |
+| Plateau `/game` | `TurnBar` indique tour, phase, PJ, décideur, priorité éventuelle et progression 1–13. `PlayerRail` reste accessible. `Board` rend 13 `PlaceTile`. `ActionDock` fixe la décision en bas. `EventLog` donne le dernier effet et le détail public. |
+| Détails | `PlayerSheet`, `PlaceSheet`, `HandSheet` et `MarketSheet` en panneaux refermables. Conserver sélection, position de défilement et focus. Un toucher ouvre une explication, aucune action de jeu par simple consultation. |
+| Transmission locale | `PassScreen` couvre intégralement le jeu, nomme le prochain humain et attend « Je suis … ». Pas de retour vers la main précédente. |
+| Résultat | `ResultSheet` montre vainqueur, toutes ses voies, seuils et PD des prétendants, classement des critères sans inventer de score, historique public et nouvelle partie. Export complet local uniquement avec avertissement sur les mains. |
+| En ligne | `/room/[id]` et `ConnectionBanner` selon [le protocole](multiplayer.md). La simulation reste hors UI. |
+
+## Lecture du plateau
+
+- Chaque Lieu montre numéro, nom, seuil, effet abrégé, Aumône et influence par rune présente. Afficher figurines, Autels, mise et bonus au détail. Distinguer « résolu », « à venir », « actif » et « ignoré ». Le Palais montre les trois emplacements et les trous. Les pioches indiquent leurs tailles.
+- Pour chaque rival, bandeau compact avec symbole et nom de rune, face et PD, Fidèles, Pièces, Foules, Autels, Invocations. À 5, deux lignes ou rail avec indicateur de débordement et bouton toujours visible « Tous ». Un toucher montre le dieu, ses deux aptitudes, ses Prêtres par valeur et position, Patriarche et décomposition de sa force, nombre de cartes par famille, Privilèges complets, Suprématie, Prière et Célébration. Montrer les seuils 5/4/2 et signaler une condition provisoire.
+- Main propre dans un panneau privé avec sceau, coût, effet, vente et raison d'indisponibilité. Valeur et quantité sur les piles de jetons identiques. Les copies avec mise ou bonus sont distinctes. Ne jamais montrer les faces secrètes adverses, même grisées.
+
+## Une décision à la fois
+
+Le contrôleur traduit les options du [moteur](game-model.md) en boutons, cibles et résumés. Il ne recalcule ni vainqueur ni légalité. Les informations de coût, motifs publics et effets prévisibles viennent de sélecteurs du moteur. Une option absente ne peut pas être envoyée.
+
+| Moment | Surbrillance et interaction |
+|---|---|
+| Ouverture | Détenteur éligible, récompenses disponibles et « Continuer sans célébrer ». Prévenir de la perte de tout le tour avant confirmation. |
+| Prêcher | Souligner les Prêtres ayant une destination puis encercler les seuls Lieux accessibles au Prêtre choisi. Afficher seuil, Fidèles après paiement, Dîmes et influence prévue. Confirmer « Poser … ». Désélection libre avant envoi. |
+| Prier | Afficher ce qui devient indisponible, puis uniquement les Lieux d'effet autorisés et « Sans bénéfice ». L2 montre les destinations avec prix et collision. L7 indique les jetons retournables. |
+| Transactions | Valoriser les Intrigues vendables, y compris scellées, et les Privilèges achetables. Recalcul après chaque achat ou vente. « Terminer » reste accessible. |
+| Résolution | Cadrer le Lieu actif, annoncer le décideur même absent. Mettre en avant cartes, aptitudes et « Passer ». Montrer pourquoi une priorité (mise, Calice, contrôle, Inquisition) change le résultat. |
+| Choix successifs | Afficher source, coût, choix déjà faits, compteur et prochain champ. Cibles valides seules entourées, sélection cochée. Pour une réponse imposée, masquer la main précédente et indiquer le destinataire. Une carte révélée par Fortuna apparaît seule. |
+| Effet et clôture | Afficher vainqueur, calcul et éventuel départage, accepter ou renoncer. Communauté montre explicitement « Effet à la place de N Pièces » ou « Garder l'Aumône ». Journaliser gains réels, pertes, retours, nouveau PJ et contrôle des victoires. |
+
+Confirmer avant d'envoyer un début d'action impliquant paiement, révélation ou fin de participation. Permettre l'annulation de toute sélection purement locale. Expliquer qu'une première décision déjà envoyée engage sa suite. Aucun double envoi pendant la transition. Avancer automatiquement les transitions internes, les passes seules et les choix forcés sans alternative, avec trace lisible. Ne pas interrompre un humain pour une passe automatique. Une perte de focus recouvre immédiatement les informations privées.
+
+## Mobile, accessibilité et confidentialité
+
+- Portrait dès 320 px CSS, références 360 × 800 et 390 × 844. Pas de défilement horizontal de page. Respecter les zones sûres en haut et en bas, clavier virtuel, mode paysage et zoom 200 %. Le dernier contrôle doit rester atteignable au-dessus du bandeau fixe.
+- Toucher minimum 48 × 48 px, espace 8 px, corps 16 px, chiffres tabulaires. Contraste texte 4,5:1 et contrôles 3:1. Rouge, jaune, vert, bleu et noir doublés de formes distinctes (triangle, soleil, feuille, vague, losange bordé). Jamais la couleur seule.
+- Boutons natifs, focus apparent et restitué, navigation clavier, annonces courtes de changement de phase, noms explicites des icônes. Pas de survol, de glisser obligatoire ni de délai de réaction. Animations facultatives de 120–200 ms, supprimables via préférence de mouvement réduit.
+- Changer d'humain, rouvrir l'application ou reprendre après interruption impose le rideau avant d'afficher toute main. Retirer les cartes privées précédentes du DOM et des annonces, purger la sélection. IA sans écran de main. Une partie solo n'exige pas de transmission entre réponses de la machine.
+- Sauvegarde locale versionnée après chaque action acceptée, y compris pile de réponses. Échec de stockage signalé, partie en mémoire conservée. Une version incompatible ne doit jamais être ouverte silencieusement. La protection sur appareil partagé repose sur la confiance, la sauvegarde complète contient les secrets.
+- Vérification fonctionnelle par Vitest sur projections, contrôleurs et modèles de vue. Les maquettes servent à la validation de style. Aucune suite de tests navigateur.

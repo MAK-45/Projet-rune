@@ -1,0 +1,4 @@
+[mcp_servers.svelte]
+command = "npx"
+args = ["--yes", "@sveltejs/mcp@0.1.30"]
+env = { NODE_USE_ENV_PROXY = "1" }

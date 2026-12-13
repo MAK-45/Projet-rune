@@ -1,0 +1,157 @@
+# Contrat du moteur RUNE
+
+Le répertoire futur `src/lib/engine/` est un module TypeScript strict, indépendant de Svelte, Node, du réseau, de l'IA et du stockage. [Règles et catalogue](rules.md) font partie du contrat. Les identifiants L, M, I, P et ceux des aptitudes y sont stables. Les blocs suivants spécifient des types, sans fournir d'implémentation.
+
+## État canonique sérialisable
+
+```ts
+type Seat = 0 | 1 | 2 | 3 | 4
+type Color = 'red' | 'yellow' | 'green' | 'blue' | 'black'
+type Rune = 'Orcus' | 'Saturne' | 'Mercure' | 'Uranus' | 'Fortuna' | 'Mars' | 'Minerve' | 'Poseidon'
+type Place = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
+type Rank = 1 | 2 | 3 | 4 | 5
+type CardId = string
+type PieceId = string
+type Family = 'miracle' | 'intrigue' | 'privilege'
+type Config = {
+  seed: number
+  rules: string
+  catalog: string
+  seats: { color: Color, rune: Rune | 'random' }[]
+}
+type Player = {
+  rune: Rune
+  color: Color
+  followers: number
+  crowds: number
+  coins: number
+  invocations: 0 | 1 | 2
+  hand: CardId[]
+  privileges: CardId[]
+  placements: number
+  prayed: boolean
+}
+type Zone = { kind: 'stock' | 'ready' | 'ritual' }
+  | { kind: 'altar', at: Place }
+  | { kind: 'board', at: Place, stake: number, boost: number }
+type Piece = { seat: Seat, value: Rank | 'patriarch', zone: Zone }
+type Crown = { owner: Seat, sinceTurn: number, spent: boolean } | null
+type Contest = {
+  at: Place
+  control: Seat | null
+  invert: boolean
+  blocked: boolean
+  result: null | {
+    eligible: Seat[]
+    influence: number[]
+    winner: Seat | null
+    usedCommunity: Seat[]
+  }
+}
+type GameState = {
+  config: Config
+  revision: number
+  rng: number
+  turn: number
+  first: Seat
+  lastWinner: Seat | null
+  celebrating: Seat | null
+  players: Player[]
+  pieces: Record<PieceId, Piece>
+  piles: Record<Family, CardId[]>
+  market: [CardId | null, CardId | null, CardId | null]
+  supremacy: Crown
+  contest: Contest | null
+  stack: Frame[]
+  outcome: null | { winner: Seat, ways: ('altars' | 'crowds' | 'invocations')[] }
+}
+```
+
+- Sièges contigus dès 0. Un identifiant de pièce est immuable, par exemple `0:3:b` (copie a/b/c) ou `1:P`. La figurine ne peut être ni en stock ni en Autel. Aucune duplication de listes de pièces. Une mise vaut 0 ou le numéro de destination (3–13).
+- Catalogue immuable chargé par version. ID de carte M1a…M7d, I1a…I11d, P1-07…P1-13, P2-04…06, P3-01…13 sauf 04, P4-01…08 dans l'ordre du tableau, P5, P6, P7. Suprématie utilise l'ID spécial SUP. Le catalogue porte famille, type d'effet, sceau, valeur de vente, paramètres de gain, prix, bonus, lieux ou rang selon le type. Sommet = index 0. Le tableau des cartes révélées en attente appartient à la pile de résolution, hors pioches.
+- Dériver face de `invocations > 0`, PD de la table, posture couchée de `prayed` avant Résolution, force et présence des zones. Banque = 100 moins soldes et mises, Foules libres = 16 moins possessions, Fidèles libres = 9 moins solde par couleur. Noms, humains, difficulté, heure et connexion vivent hors moteur.
+- `turn` démarre à 1, `revision` à 0. Un historique extérieur conserve config complète et chaque action acceptée, y compris les réponses privées. Événements ordonnés dérivés à chaque transition, exclus du calcul des actions.
+
+## Protocole de décision
+
+```ts
+type EffectId = string
+type Choice = { field: 'piece' | 'card' | 'place' | 'variant' | 'amount' | 'slot' | 'altar',
+                value: string | number }
+type Start =
+  | { kind: 'celebrate', reward: 'miracles' | 'followers' | 'intrigues' | 'priest' | 'coins', rank?: Rank }
+  | { kind: 'declineCelebration' | 'pray' | 'skipPrayer' | 'endTrade' | 'pass' | 'declineEffect' }
+  | { kind: 'preach', piece: PieceId, at: Place }
+  | { kind: 'prayerEffect' | 'takeEffect', at: Place }
+  | { kind: 'sell' | 'play', card: CardId }
+  | { kind: 'buy', slot: 0 | 1 | 2 }
+  | { kind: 'ability', id: EffectId }
+type Decision = Start
+  | { kind: 'pick', choice: Choice }
+  | { kind: 'finishSelection' }
+  | { kind: 'give' | 'keep', card: CardId }
+  | { kind: 'loseAltar', piece: PieceId }
+type Action = { actor: Seat, revision: number, decision: Decision }
+type Frame =
+  | { kind: 'celebration' | 'intention' | 'prayer' | 'trade' | 'round' | 'winner' | 'community',
+      queue: Seat[] }
+  | { kind: 'select', actor: Seat, source: Start | 'revealed', id: EffectId, picked: Choice[] }
+  | { kind: 'give', queue: Seat[], to: Seat, handOnly: boolean }
+  | { kind: 'loseAltar', actor: Seat }
+  | { kind: 'keep', actor: Seat, drawn: CardId[] }
+  | { kind: 'resolve', actor: Seat, id: EffectId, held: CardId[],
+      picked: Choice[], step: number, remaining: number }
+  | { kind: 'scan', next: number }
+  | { kind: 'cleanup' | 'endTurn' }
+type EventRecord = { code: string, values: (number | string)[], audience: 'public' | Seat[] }
+declare function createGame(config: Config): GameState
+declare function getLegalActions(state: GameState): readonly Action[]
+declare function applyAction(state: GameState, action: Action): GameState
+declare function transition(state: GameState, action: Action):
+  { state: GameState, events: EventRecord[] }
+```
+
+`applyAction` retourne exactement l'état de `transition`. Ni mutation d'entrée, ni lecture de l'heure ou de valeurs globales. Au sommet de la pile (dernier élément) le décideur est `actor` ou le premier siège de `queue`. Un état exposé est terminal ou attend exactement un décideur avec au moins une option. Le siège, la révision, le type, les champs autorisés et les valeurs doivent correspondre à une option légale. Sinon lever `IllegalAction` sans mutation, événement, débit, avance de seed ni révision. Incrémenter une fois par décision acceptée, jamais pour les transitions internes.
+
+| Fenêtre | Décisions et suite |
+|---|---|
+| Ouverture | `celebrate` avec un gain disponible (rang uniquement pour le jeton) ou `declineCelebration`. Sans détenteur éligible, avancer. |
+| Intention | `preach` applique R03 et replace ce siège en queue. `pray` marque la prière, retire définitivement le siège de la ronde, empile transactions puis bénéfice. |
+| Prière | `prayerEffect` pour chaque L1–9 accessible ayant une réalisation, ou `skipPrayer`. Un bénéfice, aucun décompte. Sans choix d'effet aller aux transactions. |
+| Transactions | `sell` et `buy` appliquent R03 et rouvrent cette fenêtre. `endTrade` reprend la file d'Intention. |
+| Ronde | `play` pour M1–7 ou I1–11, `ability` pour l'une des deux aptitudes R09 courantes, ou `pass`. Retirer le décideur de la file une seule fois. Tout effet imbriqué se termine avant la reprise. |
+| Vainqueur et Communauté | `takeEffect` du seul Lieu courant avec une réalisation ou `declineEffect`. Marquer l'usage de Communauté en cas d'acceptation. Sans réalisation, refus automatique, annoncer l'échec de seuil à L13. |
+| Paramètres | `pick` ajoute une valeur à une sélection privée. `finishSelection` clôt uniquement le choix variable N3 dès 4. Quand tous les champs sont connus, engager l'effet. |
+| Réponse obligatoire | `give` transfère la carte du répondant. `loseAltar` choisit le support à détruire pour I3. `keep` garde une des deux cartes de L11 et repose l'autre dessus. Aucun droit de passer. |
+
+### Paramètres d'effets
+
+Les choix sont séquentiels pour éviter d'énumérer toutes les combinaisons de 9 cartes. Ne proposer un préfixe que s'il existe une suite légale. Tester sur une projection temporaire des coûts avant de proposer une cible. Aucun débit avant la dernière sélection préalable. L'interface peut préparer ses choix hors ligne sur une copie de la vue des options autorisées ou demander les choix un à un. Une décision acceptée est irrévocable. Les réponses et révélations postérieures au paiement sont obligatoires.
+
+| Source | Champs ordonnés à demander, les autres effets sont directs |
+|---|---|
+| L2, L5, L7, L8, L9, L10 | L2 pièce puis destination (prix implicite). L5 variante gain ou hausse, puis jeton si hausse. L7 jeton sur plateau. L8 coût 5 ou 11 puis jeton. L9 coût 5 ou 11. L10 emplacement 0–2. |
+| M1–M7 | M1, M3, M4, M5 pièce. M2 pièce puis destination. M7 variante Fidèles ou Pièces. M6 direct. |
+| I1–I11 | I7 Privilège adverse si transfert, I9 porteur. I3 et I6 créent des réponses après engagement. Aucune autre cible discrétionnaire. |
+| Coûts R09 | Sélectionner la pièce du Rituel ou sacrifice individuel, ou les cartes distinctes à défausser dans l'ordre désiré. N1 montant 1–5. Les montants fixes, S2 et les critères de propriétaire sont automatiques. |
+| R09 après choix du coût | O2, S1, S2, E1, N2, PSE4 jeton ou figurine selon R09. F2 emplacement. MARS2 jetons restitués. N3 Prêtres distincts. Pour les ensembles sans ordre, IDs croissants et assez de choix restants. |
+| MARS1, MARS4, PSE2 | Carte distincte encore en main, puis ses paramètres selon M/I. Tester après coût, y compris baisse de force ou de Fidèles. Carte résolue avec ses passifs avant la suite de l'aptitude. |
+| F3 | Après sacrifice, révéler une seule carte. Si jouable, imposer ses paramètres puis réponses. Sinon remettre dessous. Décrémenter le compteur après remise, continuer jusqu'à zéro. |
+
+Aucun choix libre de montant hors tableau. Les différences de coût et de cible s'évaluent selon [R05 à R09](rules.md). Pour une défausse multiple utiliser un compteur par famille et tester la faisabilité des contraintes restantes, sans construire toutes les permutations. L'ordre des cartes au sein d'une même pile peut influencer F1. Préserver cet ordre.
+
+### Pile de résolution
+
+1. Initialiser une file horaire de sièges actifs pour l'Intention, puis empiler l'ouverture éventuelle. Vider les cadres terminés. À la fin des transactions du dernier siège, passer à `scan(1)`.
+2. `scan(n)` saute les Lieux non activés. Pour un Lieu actif, créer le concours et empiler au-dessus de `scan(n+1)` le nettoyage puis la ronde. Une ronde vidée fige le résultat R04 et empile les Communautés puis le vainqueur si non bloqué. Chaque effet consomme son entrée avant de suspendre la file. Le nettoyage verse les Aumônes et libère les pièces.
+3. `resolve` conserve le programme par ID, l'étape, les cartes en cours et les paramètres. Une carte quitte sa main à l'engagement, après évaluation du maximum de I3. Pour un don, figer la file des victimes, ignorer celles sans carte admissible, dépiler au dernier transfert. Un effet suspendu ne redémarre jamais. Pour L11, les cartes en attente ne sont dans aucune main. Ne jamais exposer les options d'un autre siège.
+4. Exemple — Poseidon lance PSE2 avec I6. Après paiement, I6 attend les dons en ordre PJ. Le dernier don remet I6 sous la pile, déclenche éventuellement Exilés, puis Poseidon pioche et gagne 3. La ronde reprend au siège suivant, même si ce siège vient de donner.
+5. `scan(14)` exécute R06. En cas de victoire, pile vide, résultat permanent et `getLegalActions` vide. Sinon nouvelle ouverture. La normalisation automatique ne traverse jamais une décision volontaire de Prier ou de passer une ronde. L'adaptateur peut soumettre une unique option forcée et doit alors la journaliser.
+
+## Déterminisme et conservation
+
+- Seed entière non signée 32 bits. Générateur xorshift32, zéro initial remplacé par 1. Pour chaque tirage appliquer en ordre XOR avec décalage gauche 13, XOR avec décalage droit logique 17, XOR avec décalage gauche 5, ramener en uint32. Seed 1 donne 270369, 67634689, 2647435461. Pour une borne b, rejeter x supérieur à b × partie entière de (4294967295 / b), prendre (x − 1) modulo b.
+- Runes libres dans l'ordre du tableau de PD après retrait des choix fixes. Si choix aléatoires, mélanger les libres et attribuer depuis le début par siège. Puis mélanger M, P et I dans cet ordre, IDs triés en ASCII, Fisher–Yates de la fin vers 1 avec tirage de 0 à i inclus. Distribuer le marché. Nulle autre consommation implicite. Ordre des actions par représentation JSON à clés triées récursivement, comparaison UTF-16 sans locale. Rejouer sans appeler l'IA.
+- Échange B3 — pour chaque couleur, traiter ensemble stock et supports d'Autels comme une réserve mobilisable. À chaque besoin, utiliser d'abord le stock libre de la valeur voulue. S'il manque des exemplaires, libérer les supports nécessaires par Lieu croissant et les remplacer par le plus petit jeton libre non requis. Préserver les supports non concernés. Pour un lot, déduire d'abord toutes les demandes et vérifier assez de jetons résiduels pour couvrir les Autels. Départager les copies par ID. Ne pas prendre de Prêtre disponible pour un support. Les substitutions sans impact de jeu sont ainsi équivalentes. En cas d'échec, aucune mutation partielle.
+- Vérifier après chaque transition que chaque support, figurine et carte est dans une seule zone, que les quantités R01 sont conservées (inclus cartes en attente), qu'aucun solde n'est négatif et qu'aucune mise ne voyage. Pas de JSON non fini, de fonction ni de référence circulaire.
+- Projection `viewFor(state, seat)` commune à l'IA, l'UI et au réseau. Public — plateau, ressources, supports et disponibilités par valeur, impacts, marché, tailles par famille, piles en nombres, actions déjà révélées et décideur. Privé — main et sélections du seul siège, options si décideur, cartes de L11 pour lui seul. Aucun ordre des piles, seed, historique privé adverse ni choix encore secret. Un don de main est visible en détail par les deux parties seulement.
