@@ -1,14 +1,16 @@
 # RUNE · Interface mobile
 
-## Jalon 1 · Trois thèmes au choix de chaque joueur
+## Jalon 1 · Six thèmes au choix de chaque joueur
 
-[Ouvrir les trois écrans en PDF, un par page](maquettes/RUNE-maquettes.pdf) · [Voir le comparatif en grand](maquettes/comparatif.png)
+[Ouvrir les six écrans en PDF, un par page](maquettes/RUNE-maquettes.pdf) · [Comparer les six thèmes](maquettes/comparatif-six.png)
 
 ![A, plateau complet en or et turquoise. B, registre de parchemin avec les effets des Lieux. C, constellation et vue illustrée du Port.](maquettes/comparatif.png)
 
+![D, carte miniature de l’archipel. E, console rétro et pavé numéroté. F, éventail d’estampes japonaises.](maquettes/comparatif-DEF.png)
+
 **Même décision au tour 2.** Mars a 3 Fidèles et a posé un Prêtre de 1 au Port. Mercure, avec 3 Fidèles et 5 Pièces, sélectionne son Prêtre de 2. La pose est gratuite. Elle porterait son Influence locale de 0 à 2, devant Mars à 1. Les deux tarifs du Port s'appliquent seulement si Mercure bénéficie ensuite de son effet.
 
-Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Les trois thèmes sont retenus.** Chaque humain choisit son affichage, y compris sur un appareil partagé. Voir [choix, stockage et ajout d’un thème](themes.md).
+Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Les trois thèmes initiaux sont conservés et trois nouveaux sont proposés.** Chaque humain choisit son affichage, y compris sur un appareil partagé. Voir [choix, stockage et ajout d’un thème](themes.md).
 
 ### A · Les tablettes d'obsidienne
 
@@ -28,7 +30,25 @@ Bleu nuit `#081E30`, brume `#EFFAFF`, lilas `#D8BCFF`, cible citron `#E3FA74`. T
 
 [C · Agrandir la constellation du Port](maquettes/C-astrale.png)
 
-**Présentation commune.** La grille favorise la vue d'ensemble, le registre la comparaison des effets et la constellation l'illustration du Lieu. Les trois donnent accès aux mêmes informations et aux mêmes décisions. Un seul contrôleur conserve la sélection lors d'un changement d'affichage.
+### D · Archipel d'écume
+
+Menthe `#EDFBF6`, encre marine `#093D45`, vert lagon `#006A55`, cible jaune `#FFE75B` avec texte marine. Titres Baloo 2 et texte Nunito. Une cité miniature en relief sert de carte. Les repères ronds des Artisans, de l'Académie et du Port se détachent des bâtiments. Le panneau sous la carte donne l'Influence et sépare les deux tarifs en encadrés. Ces tarifs illustrent un gain futur, sans déclencher de paiement pendant l'Intention.
+
+[D · Agrandir la carte de l'archipel](maquettes/D-archipel.png)
+
+### E · Arcade du couchant
+
+Prune `#201527`, crème `#FFF1D2`, orange `#FFAB60`, touche sélectionnée jaune `#FFDC56` à texte sombre. Titre Press Start 2P, libellés courts Pixelify Sans, détails IBM Plex Sans. Le décor en pixel art surplombe un pavé de treize touches numérotées et une touche de liste. La sélection met à jour le décor et les deux lignes de comparaison. Un cadenas distingue un seuil inaccessible. Ne pas animer les lignes de balayage.
+
+[E · Agrandir la console rétro](maquettes/E-arcade.png)
+
+### F · Estampes du levant
+
+Ivoire `#FFF8E9`, indigo `#132F4C`, vermillon `#AB291D`, sélection `#AD3022` à texte ivoire. Titres Spectral et texte Source Sans 3. Les Lieux forment un éventail de cartes illustrées sur un fond de vagues. La carte centrale déploie son nom et son seuil. Les dos latéraux révèlent les numéros voisins. Les flèches permettent de feuilleter, « Voir les 13 » ouvre l'index. Le cadre d'Influence reste au même emplacement pendant la consultation.
+
+[F · Agrandir l'éventail d'estampes](maquettes/F-estampes.png)
+
+**Présentation commune.** Les six dispositions donnent accès aux mêmes informations et aux mêmes décisions. Un seul contrôleur conserve la sélection lors d'un changement d'affichage.
 
 ## Écrans et composants
 
@@ -45,7 +65,7 @@ Bleu nuit `#081E30`, brume `#EFFAFF`, lilas `#D8BCFF`, cible citron `#E3FA74`. T
 
 ## Lecture du plateau
 
-- Chaque Lieu affiche son numéro et permet d’ouvrir en un toucher une fiche commune avec nom, seuil, effet, Aumône et influence par rune présente. Depuis la constellation, « Tous les lieux » donne accès aux mêmes fiches. Afficher figurines, Autels, mise et bonus au détail. Distinguer « résolu », « à venir », « actif » et « ignoré ». Le Palais montre les trois emplacements et les trous. Les pioches indiquent leurs tailles.
+- Chaque Lieu affiche son numéro et permet d’ouvrir en un toucher une fiche commune avec nom, seuil, effet, Aumône et influence par rune présente. L’index des Lieux ouvre les mêmes fiches dans les vues à navigation partielle. L’ordre visuel n’ajoute aucune condition de déplacement ou de voisinage. Afficher figurines, Autels, mise et bonus au détail. Distinguer « résolu », « à venir », « actif » et « ignoré ». Le Palais montre les trois emplacements et les trous. Les pioches indiquent leurs tailles.
 - Pour chaque rival, bandeau compact avec symbole et nom de rune, face et PD, Fidèles, Pièces, Foules, Autels, Invocations. À 5, deux lignes ou rail avec indicateur de débordement et bouton toujours visible « Tous ». Un toucher montre le dieu, ses deux aptitudes, ses Prêtres par valeur et position, Patriarche et décomposition de sa force, nombre de cartes par famille, Privilèges complets, Suprématie, Prière et Célébration. Montrer les seuils 5/4/2 et signaler une condition provisoire.
 - Main propre dans un panneau privé avec sceau, coût, effet, vente et raison d'indisponibilité. Valeur et quantité sur les piles de jetons identiques. Les copies avec mise ou bonus sont distinctes. Ne jamais montrer les faces secrètes adverses, même grisées.
 

@@ -218,7 +218,7 @@ Tester en Node avec Vitest, stockage simulé et projections contrôlées. Pour c
 
 | ID | État → action | Attendu |
 |---|---|---|
-| TH01 | Installation vierge → ouvrir Apparence, prévisualiser Registre, annuler puis le définir comme défaut | Les trois thèmes initiaux figurent au catalogue. Obsidienne reste actif jusqu'à validation. Le défaut persiste après rechargement. Aucun démarrage de partie. |
+| TH01 | Installation vierge → ouvrir Apparence, prévisualiser Registre, annuler puis le définir comme défaut | Les six thèmes prévus figurent au catalogue. Les trois identifiants d'origine restent valides. Obsidienne reste actif jusqu'à validation. Le défaut persiste après rechargement. Aucun démarrage de partie. |
 | TH02 | Défaut Registre, A choisit Astrale, B hérite, C choisit Astrale → réordonner les humains avant départ | Les choix suivent les personnes, doublons autorisés. Réinitialiser A rend le défaut à A sans changer C. |
 | TH03 | Ajouter un dossier de test Jade avec la disposition grille et sans illustration de L9 → découvrir les manifestes | Jade apparaît automatiquement dans le bon ordre et hérite du pictogramme du Port. Aucune inscription dans le sélecteur. |
 | TH04 | Injecter un doublon, une disposition inconnue, un champ obligatoire absent, un chemin hors dossier ou un contraste insuffisant → valider séparément | Échec explicite avec dossier et champ. Vérifier texte à 4,5:1 et contrôles à 3:1 sur les couples de couleurs réellement employés. |
@@ -229,3 +229,6 @@ Tester en Node avec Vitest, stockage simulé et projections contrôlées. Pour c
 | TH09 | Sauvegarder puis reprendre, changer de partie, retirer un thème, simuler un stockage indisponible → résoudre les préférences | Choix par siège restauré seulement pour la même sauvegarde. Repli vers le défaut puis Obsidienne. Mode mémoire signalé, partie intacte. |
 | TH10 | Un humain en Astrale et trois IA → enchaîner des décisions automatiques puis reprendre | Thème humain stable, aucune préférence IA. Les traces de simulation et les flux aléatoires restent identiques. |
 | TH11 | Deux clients en salle avec thèmes différents → changer de thème au salon, pendant une commande puis se reconnecter | Aucun message de thème, aucune perte de confirmation, aucun double envoi. Le rival conserve son affichage, chacun retrouve sa préférence locale. |
+| TH12 | Archipel, secteur 7–9 → consulter chaque Lieu via l'index puis un repère local, avec et sans illustration | Les cinq secteurs couvrent une fois chacun des 13 numéros. Le repère choisi correspond à la fiche, le secteur suit la sélection. Aucun coût de déplacement fictif. |
+| TH13 | Arcade → calculer les rangées du pavé à 320 et 412 px, consulter L10 avec 3 Fidèles sans Mentor | Treize numéros et l'index restent accessibles dans l'ordre avec cibles de 48 px et intervalles de 8 px. Le Palais explique le seuil, la pose reste impossible. |
+| TH14 | Estampes → atteindre L1 et L13, feuilleter puis ouvrir L9 par l'index avec J2 sélectionné | Aucune carte hors limites, flèches bornées, L9 centré, sélection conservée. Aucun envoi de commande ni modification de la main avant confirmation. |

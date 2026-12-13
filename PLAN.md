@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalon 1 validé.** Chaque joueur pourra choisir parmi les trois thèmes. L'étape 2.1 prévoit l'installation de SvelteKit. Le développement n'a pas commencé.
+**Jalon 1 validé.** Chaque joueur pourra choisir parmi les six thèmes. L'étape 2.1 prévoit l'installation de SvelteKit. Le développement n'a pas commencé.
 
 ## Mode d'emploi
 
@@ -14,11 +14,11 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 | Étape et objectif | Fichiers et tâches | Acceptation et contrôles |
 |---|---|---|
-| ☑ 1.1 Définir les présentations mobiles | [docs/ui-spec.md](docs/ui-spec.md), ce plan. Comparer **A** tablettes d'obsidienne, **B** registre de la cité, **C** procession astrale. Consigner le choix et les ajustements demandés. | Trois palettes, typographies, ambiances et maquettes comparables. Contrôle documentaire des 13 Lieux, lisibilité, main et accès aux rivaux. Choix explicite obligatoire. Aucun code. |
+| ☑ 1.1 Définir les présentations mobiles | [docs/ui-spec.md](docs/ui-spec.md), ce plan. Comparer **A** tablettes d'obsidienne, **B** registre de la cité, **C** procession astrale, **D** archipel d'écume, **E** arcade du couchant et **F** estampes du levant. Consigner le choix et les ajustements demandés. | Six palettes, typographies, ambiances et maquettes comparables. Contrôle documentaire des 13 Lieux, lisibilité, main et accès aux rivaux. Choix explicite obligatoire. Aucun code. |
 
-[Comparer les trois maquettes](docs/maquettes/comparatif.png) · [Feuilleter sur mobile](docs/maquettes/RUNE-maquettes.pdf)
+[Comparer les six maquettes](docs/maquettes/comparatif-six.png) · [Voir les ajouts D à F](docs/maquettes/comparatif-DEF.png) · [Feuilleter sur mobile](docs/maquettes/RUNE-maquettes.pdf)
 
-**Validation du 13 décembre 2026.** L'auteur retient les trois thèmes et souhaite un choix individuel et un ajout facile de nouveaux thèmes. Le [contrat des thèmes](docs/themes.md) précise comment les intégrer au jalon 5. Contrôles documentaires réussis sur les trois écrans, le PDF, les liens locaux et les contrastes des palettes de base. La vérification des composants et des interactions relève des tests TH01 à TH11 aux jalons 5 à 7.
+**Validation du 13 décembre 2026.** L'auteur retient les trois thèmes initiaux et le choix individuel. À sa demande, le catalogue est étendu aux trois propositions D à F. Le [contrat des thèmes](docs/themes.md) précise comment les intégrer au jalon 5. Contrôles documentaires réussis sur les six écrans, le PDF, les liens locaux et les contrastes des palettes de base. La vérification des composants et des interactions relève des tests TH01 à TH14 aux jalons 5 à 7.
 
 ## 2 · Socle technique
 
@@ -65,9 +65,9 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
-| ☐ 5.1 Préparer les thèmes | U `themes/registry.ts`, `themes/schema.ts`, `themes/packs/`, `tests/ui/themes.test.ts`. Définir les trois manifestes, polices, vignettes et couleurs. Découvrir les dossiers et valider le contrat. | TH03–04. Un quatrième thème de test réutilise une disposition sans modification du sélecteur. |
+| ☐ 5.1 Préparer les thèmes | U `themes/registry.ts`, `themes/schema.ts`, `themes/packs/`, `tests/ui/themes.test.ts`. Définir les six manifestes, polices, vignettes et couleurs. Découvrir les dossiers et valider le contrat. | TH03–04. Un thème de test supplémentaire réutilise une disposition sans modification du sélecteur. |
 | ☐ 5.2 Configurer la partie et les préférences | `src/routes/` accueil et setup, U `SeatEditor.svelte`, `ThemePicker.svelte`, `themes/preferences.ts`, `tests/ui/setup.test.ts`. Prévisualiser, choisir par appareil ou par humain et réinitialiser. | TH01–02, UI04 configuration de 2–5 humains, couleurs et runes distinctes, thèmes libres. |
-| ☐ 5.3 Présenter le même plateau de trois façons | `src/routes/game/+page.svelte`, U `Board.svelte`, `layouts/`, `PlaceTile.svelte`, `PlayerRail.svelte`, panneaux et `tests/ui/view.test.ts`. Réaliser grille, registre et constellation sur un modèle de vue commun. | UI01–02 et TH05. Accès aux 13 Lieux, mêmes données publiques, mêmes cibles, contraintes tactiles et contraste documentés. |
+| ☐ 5.3 Présenter le même plateau de six façons | `src/routes/game/+page.svelte`, U `Board.svelte`, `layouts/`, `PlaceTile.svelte`, `PlayerRail.svelte`, panneaux et `tests/ui/view.test.ts`. Réaliser grille, registre, constellation, carte, pavé et éventail sur un modèle de vue commun. | UI01–02, TH05 et TH12–14. Accès aux 13 Lieux, mêmes données publiques, mêmes cibles, contraintes tactiles et contraste documentés. |
 | ☐ 5.4 Jouer localement | U `controller.ts`, `PassScreen.svelte`, `ActionDock.svelte`, `HandSheet.svelte`, `tests/ui/controller.test.ts`. Rendre chaque décision et basculer le thème sous le rideau lors des transmissions. | UI01–03, INT01, TH06–08. Toutes les fenêtres dans chaque thème, aucune fuite de main ni perte d'une décision engagée. |
 | ☐ 5.5 Reprendre et conclure | U `storage.ts`, `EventLog.svelte`, `ResultSheet.svelte`, `tests/ui/session.test.ts`. Séparer préférences locales, sauvegarde et résultat. | UI03–04 version humaine et TH09. Partie intégrale à deux puis cinq via contrôleur Node, reprise après interruption même si un thème manque. |
 

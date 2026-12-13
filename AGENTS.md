@@ -4,7 +4,7 @@ Projet francophone. Lire [PLAN.md](PLAN.md) et le document du jalon avant toute 
 
 ## Avancer avec l'auteur
 
-- Travailler sur la branche demandée, actuellement `new`. Préserver les modifications existantes. Ne traiter que la première étape non validée. L'auteur a retenu les trois thèmes par joueur au jalon 1.
+- Travailler sur la branche demandée, actuellement `new`. Préserver les modifications existantes. Ne traiter que la première étape non validée. Le jalon 1 prévoit six thèmes au choix par joueur. Conserver les préférences et les identifiants existants.
 - Pour chaque étape, fournir les fichiers modifiés, vérifications réellement exécutées, résultats et points à valider. **Passer de ☐ à ☑ uniquement après tests verts et validation explicite de l'auteur.** Ne jamais commencer l'étape suivante avant ces deux conditions. Au jalon graphique, les contrôles documentaires remplacent les scripts encore absents.
 - [Règles](docs/rules.md) et [modèle](docs/game-model.md) forment la référence. Préserver la distinction entre matériel connu, hypothèses prototype-1 et arbitrages A/B. Consigner tout changement validé dans les documents, le catalogue versionné et les [cas de test](docs/test-cases.md). Ne jamais modifier les règles pour faire passer une simulation.
 - Livrer de petits changements vérifiables. Utiliser le français pour l'UI, les explications et les scénarios, l'anglais pour les identifiants TypeScript. Ne pas publier de journal contenant des mains secrètes.

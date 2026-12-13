@@ -1,16 +1,27 @@
 # RUNE · Thèmes par joueur
 
-**Décision validée le 13 décembre 2026.** Les trois [maquettes](maquettes/comparatif.png) deviennent des thèmes proposés à tous les joueurs. Le choix appartient à la personne qui regarde l'écran. Il couvre tout ce qu'elle voit, y compris les éléments des adversaires. Deux joueurs peuvent choisir le même thème. Une rune, une couleur ou une place à table ne détermine jamais le thème.
+**Catalogue du 13 décembre 2026.** Les [trois thèmes retenus](maquettes/comparatif.png) sont complétés par [trois nouvelles maquettes](maquettes/comparatif-DEF.png). [Comparer les six vues](maquettes/comparatif-six.png). Le choix appartient à la personne qui regarde l'écran. Il couvre tout ce qu'elle voit, y compris les éléments des adversaires. Deux joueurs peuvent choisir le même thème. Une rune, une couleur ou une place à table ne détermine jamais le thème.
 
 | Identifiant stable | Nom affiché | Disposition du plateau | Accès aux treize Lieux |
 |---|---|---|---|
 | `obsidienne` | [Tablettes d'obsidienne](maquettes/A-obsidienne.png) | `grid` | Grille numérotée, détail sous la grille, Faille sur toute la largeur. |
 | `registre` | [Registre de la cité](maquettes/B-registre.png) | `list` | Liste continue avec raccourcis 1–3, 4–6, 7–9 et 10–13. Déplier le Lieu ciblé. |
 | `astrale` | [Procession astrale](maquettes/C-astrale.png) | `constellation` | Scène centrée sur un Lieu, précédent, suivant et bouton permanent « Tous les lieux ». |
+| `archipel` | [Archipel d'écume](maquettes/D-archipel.png) | `map` | Carte par secteurs, repères numérotés et index « Tous les lieux ». |
+| `arcade` | [Arcade du couchant](maquettes/E-arcade.png) | `keypad` | Pavé des treize numéros et touche d’index. |
+| `estampes` | [Estampes du levant](maquettes/F-estampes.png) | `fan` | Éventail de cartes, flèches et index « Voir les 13 ». |
+
+## Navigation des trois nouveaux thèmes
+
+- **Archipel.** La carte propose cinq secteurs ordonnés (1–3, 4–6, 7–9, 10–11, 12–13). « Tous les lieux » ouvre l'index complet. Le choix d'une entrée centre son secteur et active son repère. Une illustration par secteur suffit. Conserver des positions fixes par identifiant de Lieu dans chaque secteur, contrôlées par la disposition. En l'absence de décor, poser les repères sur fond uni. Les distances et les ponts sont décoratifs.
+- **Arcade.** De gauche à droite, touches 01–07 puis 08–13 et index. Passer automatiquement à davantage de rangées si la largeur ne permet pas de garder 48 px par touche et 8 px d'écart. Conserver l'ordre numérique. Une touche verrouillée reste consultable et explique le seuil, sans autoriser la pose.
+- **Estampes.** Flèches ou cartes voisines pour feuilleter un Lieu à la fois. Masquer le voisin absent et désactiver la flèche correspondante aux extrémités 1 et 13. Le balayage est facultatif. « Voir les 13 » propose un accès direct. Ces cartes représentent le plateau et restent distinctes de la main secrète.
+
+Dans les trois cas, consulter un autre Lieu conserve le Prêtre choisi et ne valide aucune action. Une nouvelle fenêtre de Résolution recentre le Lieu actif. Garder les gestes tactiles facultatifs et les commandes explicites.
 
 ## Choisir et changer d'avis
 
-- **Accueil → Apparence.** Proposer un thème par défaut pour cet appareil. Montrer les vignettes dans la même situation publique du Port, avec nom, description de la navigation et coche sur le choix actuel. À la première visite, proposer les trois sans imposer de décision. En l'absence de préférence, utiliser la grille Obsidienne qui montre toute la cité.
+- **Accueil → Apparence.** Proposer un thème par défaut pour cet appareil. Montrer les vignettes dans la même situation publique du Port, avec nom, description de la navigation et coche sur le choix actuel. À la première visite, proposer tous les thèmes découverts sans imposer de décision. En l'absence de préférence, utiliser la grille Obsidienne qui montre toute la cité.
 - **Configuration locale.** Chaque ligne humaine propose « Thème de l'appareil » ou un thème précis. Les réglages suivent la personne lors d'une réorganisation des sièges. Une fois la partie démarrée, les sièges restent fixes. Une IA ne possède aucun réglage visuel.
 - **En cours de partie → Menu → Mon thème.** « Aperçu » utilise la scène d'exemple, hors session. « Appliquer » change uniquement la préférence de la personne concernée. « Annuler » la laisse intacte. « Thème de l'appareil » supprime la personnalisation. Ne modifier le défaut de l'appareil que sur demande explicite dans Apparence.
 - **Même décideur.** Si Mercure a sélectionné son Prêtre 2 puis le Port, passer de la grille à la constellation centre la scène sur L9. Le coût, la sélection, la confirmation en attente, le panneau ouvert et la révision restent identiques. Replacer le focus sur le même contrôle logique. Ne rien soumettre. Si une nouvelle décision arrive pendant l'aperçu, fermer celui-ci et respecter la nouvelle projection.
@@ -34,7 +45,7 @@ Aucune clé de thème dans la configuration du moteur, son état, ses actions, s
 
 Le contrôleur de partie conserve l'acteur, la projection autorisée, la décision en cours et les sélections par identifiants. Il transforme les options du moteur en un modèle de vue commun. Le thème reçoit uniquement les données déjà filtrées nécessaires à l'affichage et les mêmes commandes du contrôleur. Aucun accès aux mains brutes, aux piles cachées ou à la génération d'actions.
 
-- Partager les panneaux, le bandeau des joueurs, le rideau, la main, la barre d'actions, les effets de carte et les confirmations. Seule la disposition du plateau organise différemment les Lieux. Un clic sur L9 désigne toujours le même identifiant dans les trois vues.
+- Partager les panneaux, le bandeau des joueurs, le rideau, la main, la barre d'actions, les effets de carte et les confirmations. Seule la disposition du plateau organise différemment les Lieux. Un clic sur L9 désigne toujours le même identifiant dans toutes les vues.
 - Partager tous les libellés, montants, icônes fonctionnelles avec leur sens, signes des joueurs, motifs de blocage et annonces accessibles. Appliquer les contraintes de [l'interface](ui-spec.md) dans chaque disposition. L'art peut changer, la disponibilité d'une action et l'accès à une information restent identiques.
 - Résoudre le thème au niveau de la vue Svelte, dans un contexte propre à la session. Dériver les variables CSS de la préférence, les appliquer à la racine de l'interface et aux panneaux. Conserver le contrôleur au-dessus du composant de plateau remplaçable. Ne pas recréer une partie, ses abonnements ou ses minuteries lors d'une bascule.
 - Rendre les ressources facultatives. Charger les vignettes du sélecteur, puis uniquement les illustrations du thème actif utiles à la vue. Si un fichier manque, afficher le pictogramme commun et le libellé. Utiliser une police système de secours. Une image lente du thème précédent ne doit jamais recouvrir le nouveau thème ou le rideau.
@@ -45,13 +56,14 @@ Le futur répertoire `src/lib/ui/themes/` contient le schéma, le registre, les 
 
 | Champ du manifeste | Contrat |
 |---|---|
-| `id`, `name`, `description`, `order` | Identifiant ASCII stable en minuscules avec chiffres et tirets, identique au dossier et unique. Nom et résumé en français, ordre entier. Les lettres A, B et C sont des repères de maquette. |
-| `layout` | Identifiant d'une disposition existante. Les trois premières sont décrites en tête du document. |
+| `id`, `name`, `description`, `order` | Identifiant ASCII stable en minuscules avec chiffres et tirets, identique au dossier et unique. Nom et résumé en français, ordre entier. Les lettres A à F sont des repères de maquette. |
+| `layout` | Identifiant d'une disposition existante. Les six premières sont décrites en tête du document. |
 | `preview` | Chemin relatif vers une vignette publique de la scène du Port. |
 | `colors` | Valeurs hexadécimales pour fond, surface, texte, texte secondaire, accent, cible, texte sur cible, bordure de contrôle et focus. Hériter des signes distinctifs des joueurs. |
 | `fonts` | Familles titre et texte, replis système obligatoires. Pour une police locale supplémentaire, inclure fichiers et licence. |
 | `art` | Dictionnaire facultatif de chemins relatifs par numéro de Lieu 1–13. Tout numéro absent utilise le pictogramme commun. |
+| `sectors` | Pour la carte, illustrations facultatives indexées par le premier Lieu du secteur (1, 4, 7, 10, 12). Elles ne contiennent ni numéro, ni Prêtre, ni donnée de partie. |
 
-**Exemple de quatrième thème.** Pour un « Jardin de jade » en grille, copier le dossier Obsidienne dans `packs/jade/`, modifier l'identifiant, le nom, le résumé, l'ordre, la palette et la vignette. Conserver `grid`. Remplacer les illustrations souhaitées et supprimer les références inutiles. Le sélecteur doit le découvrir à la prochaine construction, sans autre modification. Ce thème fictif sert de cas de test uniquement.
+**Exemple de thème supplémentaire.** Pour un « Jardin de jade » en grille, copier le dossier Obsidienne dans `packs/jade/`, modifier l'identifiant, le nom, le résumé, l'ordre, la palette et la vignette. Conserver `grid`. Remplacer les illustrations souhaitées et supprimer les références inutiles. Le sélecteur doit le découvrir à la prochaine construction, sans autre modification. Ce thème fictif sert de cas de test uniquement.
 
 Pour une navigation inédite, créer une disposition réutilisable séparée qui consomme le même modèle de vue et l'enregistrer une fois dans le registre des dispositions. Tout thème pourra ensuite y faire référence. Refuser à la validation un identifiant en double, un champ requis absent, un chemin hors du dossier, une disposition inconnue ou une palette illisible. Exécuter les [tests TH](test-cases.md) sur tous les thèmes découverts. Les fichiers ci-dessus seront créés au jalon 5.
