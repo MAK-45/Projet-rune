@@ -235,7 +235,10 @@ export const placeEffect: PlaceEffect = (state, actor, at) => {
     : null;
 };
 
-export function placeRules(actions: RoundActions, next: Rules): Rules {
+export function placeRules(
+  actions: RoundActions = () => [],
+  next?: Rules,
+): Rules {
   const rules = intentionRules(
     placeEffect,
     roundRules(actions, placeEffect, next),

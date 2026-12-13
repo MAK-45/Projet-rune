@@ -159,7 +159,7 @@ Aucun choix libre de montant hors tableau. Les différences de coût et de cible
 
 Dans `intentionRules(effect, roundRules(actions, effect, next))`, la [ronde](../src/lib/engine/round.ts) fournit le passage et demande à `actions` les cartes et aptitudes du siège. Le siège est déjà retiré de la file transmise à cette fonction. Une sélection ou une réponse peut ainsi suspendre la ronde sans permettre un second passage.
 
-Le [décompte](../src/lib/engine/contest.ts) fige les présences et les Influences et libère les mises. Le cadre automatique `offer` vérifie chaque bénéfice à son arrivée au sommet de la pile. Son champ `actor` désigne le bénéficiaire potentiel. Seuls les cadres `winner` et `community` ouvrent le choix d’accepter ou de refuser. L’exécuteur applique l’effet à l’état reçu lors de l’acceptation, où la Communauté éventuelle est déjà marquée comme utilisée. Après le dernier Lieu occupé, le moteur délègue `endTurn` à `next` (3.11).
+Le [décompte](../src/lib/engine/contest.ts) fige les présences et les Influences et libère les mises. Le cadre automatique `offer` vérifie chaque bénéfice à son arrivée au sommet de la pile. Son champ `actor` désigne le bénéficiaire potentiel. Seuls les cadres `winner` et `community` ouvrent le choix d’accepter ou de refuser. L’exécuteur applique l’effet à l’état reçu lors de l’acceptation, où la Communauté éventuelle est déjà marquée comme utilisée. Après le dernier Lieu occupé, le moteur passe au cadre automatique `endTurn`.
 
 ### Premiers bénéfices et Célébration (3.7)
 
@@ -184,6 +184,14 @@ Aux [Artisans](../src/lib/engine/altars.ts), le choix `piece` désigne le jeton 
 Le [Palais](../src/lib/engine/places.ts) propose uniquement les emplacements occupés. Le choix `slot` transfère immédiatement le Privilège sans paiement ni remplacement. Le [Quartier noble](../src/lib/engine/draw.ts) met les deux premières Intrigues en attente dans le cadre privé `keep`. Les identifiants tirés et la carte gardée figurent uniquement dans les événements adressés au bénéficiaire. La carte écartée revient au sommet avant le choix de la Communauté. Une carte unique rejoint directement la main. Une pile vide exclut le bénéfice.
 
 La Caserne vérifie les 2 Fidèles et la disponibilité d’une Foule à chaque offre. La Faille compare l’Influence figée du bénéficiaire à la PD de sa propre face, y compris pour un contrôleur ou une Communauté. Une Invocation acceptée incrémente le compteur immédiatement. Le contrôle de la victoire reste à la clôture du tour (3.11).
+
+### Clôture et reprise (3.11)
+
+`createDecisionEngine(placeRules())` permet d’enchaîner les tours et de rejouer le journal depuis la distribution. Pour l’instant, seule l’action de passer est disponible pendant la ronde par défaut. Les tests peuvent injecter des actions de ronde et isoler la clôture via le paramètre `next`.
+
+La [fin de tour](../src/lib/engine/endTurn.ts) examine tous les sièges, célébrant compris, après le dernier nettoyage. Si plusieurs joueurs remplissent au moins une condition, celui dont la PD actuelle est la plus élevée gagne. Le moteur consigne toutes ses voies dans `outcome`, vide la pile et émet `victory`. Le marché et les Rituels restent dans leur état final.
+
+Sans victoire, un marché incomplet rend les cartes visibles sous la pile de gauche à droite avant de remplir jusqu’à trois emplacements. Les Prêtres en Rituel redeviennent disponibles. Le dernier vainqueur prend la main, ou le PJ précédent la conserve. Le moteur efface `lastWinner`, les compteurs de poses, les prières et le siège célébrant, puis ouvre le tour suivant avec une éventuelle Célébration. L’événement `turnStarted` indique le numéro de tour et le PJ. La clôture ne consomme ni décision supplémentaire ni tirage aléatoire.
 
 ## Déterminisme et conservation
 

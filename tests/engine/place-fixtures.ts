@@ -10,7 +10,7 @@ import {
 import { replaceTop } from '../../src/lib/engine/frames';
 import { frozen } from './fixtures';
 
-// La clôture du tour est isolée jusqu’en 3.11.
+// Isoler les effets de Lieu avant la réfection du marché et la remise à zéro.
 export function scenario(
   initial: GameState,
   actions: RoundActions = () => [],

@@ -9,6 +9,7 @@ import {
   resultOf,
   scoreContest,
 } from './contest';
+import { endTurn } from './endTurn';
 import { advanceQueue, replaceTop } from './frames';
 import type { Rules } from './transition';
 import type {
@@ -151,7 +152,7 @@ function cleanup(state: GameState): Transition {
 export function roundRules(
   actions: RoundActions,
   effect: PlaceEffect,
-  next: Rules,
+  next?: Rules,
 ): Rules {
   return {
     options(state, frame, actor) {
@@ -177,7 +178,7 @@ export function roundRules(
         case 'community':
           return benefits(state, actor, frame.kind === 'community', effect);
         default:
-          return next.options(state, frame, actor);
+          return next?.options(state, frame, actor) ?? [];
       }
     },
     advance(state, frame) {
@@ -191,7 +192,9 @@ export function roundRules(
         case 'cleanup':
           return cleanup(state);
         default:
-          return next.advance(state, frame);
+          if (next) return next.advance(state, frame);
+          if (frame.kind === 'endTurn') return endTurn(state);
+          throw new Error('Cadre automatique inconnu : ' + frame.kind);
       }
     },
   };
