@@ -12,7 +12,7 @@ import { game, place, grant, checked } from './fixtures';
 import { scenario, pray, end, pass } from './place-fixtures';
 
 function start(s: GameState, at: Place, prayer: boolean) {
-  if (prayer) s.players[0].crowds = 2;
+  if (prayer) s.players[0].crowds = at >= 7 ? 3 : 2;
   else {
     place(s, '0:P', at);
     place(s, '1:1:a', at);
@@ -176,3 +176,135 @@ it('L1 · la dernière carte va au vainqueur et le détenteur de P3 reçoit son 
   expect(r.state.players[1].coins).toBe(6);
   expect(r.state.players[1].hand).toEqual([]);
 });
+
+const price = (value: number): Decision => ({
+  kind: 'pick',
+  choice: { field: 'amount', value },
+});
+const target = (value: string): Decision => ({
+  kind: 'pick',
+  choice: { field: 'piece', value },
+});
+
+for (const cost of [5, 11]) {
+  for (const prayer of [true, false]) {
+    const mode = prayer ? 'Prière' : 'victoire';
+    it(
+      'L8 · ' + mode + ' à ' + cost + ' Pièces, reprise avant le paiement',
+      () => {
+        const s = game();
+        s.players[0].coins = 11;
+        if (!prayer) place(s, '0:1:a', 8);
+        const r = start(s, 8, prayer);
+        const events = r.play(price(cost));
+        expect(events[0].audience).toEqual([0]);
+        expect(r.state.players[0].coins).toBe(11);
+        const resumed = scenario(JSON.parse(JSON.stringify(r.state)));
+        resumed.play(target('0:1:a'));
+        expect(resumed.state.players[0].coins).toBe(11 - cost);
+        expect(resumed.state.pieces['0:1:a'].zone.kind).toBe('stock');
+        expect(
+          resumed.state.pieces[cost === 5 ? '0:3:b' : '0:5:a'].zone.kind,
+        ).toBe('ready');
+        expect(resumed.state.players[1].coins).toBe(prayer ? 5 : 7);
+      },
+    );
+    it(
+      'L9 · ' + mode + ' à ' + cost + ' Pièces, plafond de neuf Fidèles',
+      () => {
+        const s = game();
+        Object.assign(s.players[0], { coins: 11, followers: 6 });
+        const r = start(s, 9, prayer);
+        r.play(price(cost));
+        expect(r.state.players[0]).toMatchObject({
+          coins: 11 - cost,
+          followers: cost === 5 ? 8 : 9,
+        });
+        expect(r.state.players[1].coins).toBe(prayer ? 5 : 7);
+      },
+    );
+  }
+}
+
+it('L8 et T03 · seules les hausses réalisables sont proposées', () => {
+  const s = game();
+  s.players[0].coins = 11;
+  place(s, '0:2:a', 9);
+  s.pieces['0:3:a'].zone = { kind: 'ritual' };
+  place(s, '1:2:a', 8);
+  for (const id of ['0:5:a', '0:5:b', '0:5:c'])
+    s.pieces[id].zone = { kind: 'ready' };
+  const r = start(s, 8, true);
+  expect(r.legal().map((a) => a.decision)).toEqual([price(5)]);
+  expect(() => r.play(price(11))).toThrow(IllegalAction);
+  r.play(price(5));
+  expect(r.legal().map((a) => a.decision)).toEqual([target('0:1:a')]);
+  for (const id of ['0:P', '0:5:a', '0:2:a', '0:3:a', '1:2:a'])
+    expect(() => r.play(target(id))).toThrow(IllegalAction);
+  expect(r.state.players[0].coins).toBe(11);
+  expect(r.state.pieces).toEqual(s.pieces);
+  const blocked = structuredClone(s);
+  place(blocked, '0:1:a', 9);
+  blocked.pieces['0:4:a'].zone = { kind: 'ready' };
+  expect(placeEffect(blocked, 0, 8)).toBeNull();
+});
+
+it('L8 et T04 · hausse plafonnée et remplacement automatique du support d’Autel', () => {
+  const s = game();
+  s.pieces['0:5:a'].zone = { kind: 'altar', at: 6 };
+  place(s, '0:5:b', 10);
+  place(s, '0:5:c', 11);
+  place(s, '0:4:a', 8, 8);
+  const r = start(s, 8, true);
+  r.play(price(5), target('0:4:a'));
+  expect(r.state.pieces['0:5:a'].zone).toEqual({
+    kind: 'board',
+    at: 8,
+    stake: 8,
+    boost: 0,
+  });
+  expect(r.state.pieces['0:1:b'].zone).toEqual({ kind: 'altar', at: 6 });
+  expect(r.state.players[0].coins).toBe(0);
+});
+
+it.each([8, 9] as const)(
+  'L%i · aucun bénéfice sous cinq Pièces, seul le tarif abordable à dix',
+  (at) => {
+    const s = game();
+    s.players[0].coins = 4;
+    expect(placeEffect(s, 0, at)).toBeNull();
+    s.players[0].coins = 10;
+    const r = start(s, at, true);
+    expect(r.legal().map((a) => a.decision)).toEqual([price(5)]);
+    expect(() => r.play(price(11))).toThrow(IllegalAction);
+  },
+);
+it('L9 · impossible de payer sans gain', () => {
+  const s = game();
+  s.players[0].followers = 9;
+  expect(placeEffect(s, 0, 9)).toBeNull();
+});
+it.each([8, 9] as const)(
+  'L%i · le paiement par Communauté remplace l’Aumône',
+  (at) => {
+    const s = game();
+    grant(s, 1, 'P3-0' + at);
+    place(s, '0:3:a', at);
+    place(s, '1:1:a', at);
+    const r = scenario(s);
+    r.play(
+      pray,
+      end,
+      pray,
+      end,
+      pass,
+      pass,
+      { kind: 'declineEffect' },
+      { kind: 'takeEffect', at },
+      price(5),
+    );
+    if (at === 8) r.play(target('1:1:a'));
+    expect(r.state.players[1].coins).toBe(0);
+    expect(r.state.players[1].followers).toBe(at === 9 ? 4 : 2);
+  },
+);

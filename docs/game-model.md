@@ -173,6 +173,12 @@ En Prière, après une victoire ou par Communauté, les [Bas-fonds](../src/lib/e
 
 La mise est portée uniquement par la zone du Prêtre. Un échange sur place la préserve. Un déplacement ordinaire, un retrait ou une conversion en Autel la libère. Pour Traquenard, `claimStake` retire le porteur du Lieu actif et transfère exactement sa mise. Le décompte existant départage le contrôle, le porteur et le Calice avant de libérer la mise restante.
 
+### Construction et progression (3.9)
+
+Aux [Artisans](../src/lib/engine/altars.ts), le choix `piece` désigne le jeton à retourner. La Prière autorise les treize Lieux. En résolution, le Lieu actif et les suivants restent accessibles. Le paiement de 5 Pièces et la conversion en Autel sont simultanés.
+
+À [l’Académie et au Port](../src/lib/engine/places.ts), le champ `amount` indique le prix en Pièces (5 ou 11). Le Port accorde immédiatement 2 ou 4 Fidèles dans la limite de neuf. À l’Académie, seuls les tarifs ayant au moins une cible réalisable sont proposés. Le prix choisi reste dans la sélection privée jusqu’au choix `piece`, qui engage le paiement et la hausse de 2 ou 4 ensemble. Les Temples et l’Académie partagent le contrôle des cibles et du stock.
+
 ## Déterminisme et conservation
 
 - Seed entière non signée 32 bits. Générateur xorshift32, zéro initial remplacé par 1. Pour chaque tirage appliquer en ordre XOR avec décalage gauche 13, XOR avec décalage droit logique 17, XOR avec décalage gauche 5, ramener en uint32. Seed 1 donne 270369, 67634689, 2647435461. Pour une borne b, rejeter x supérieur à b × partie entière de (4294967295 / b), prendre (x − 1) modulo b.

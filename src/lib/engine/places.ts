@@ -1,25 +1,29 @@
 import type { Option } from './actions';
+import { altarOptions } from './altars';
 import { replaceTop, selectionOptions, type SelectionFrame } from './frames';
 import { intentionRules } from './intention';
 import { gainToken, upgrade } from './pieces';
-import { drawCards, gain } from './resources';
+import { available, drawCards, gain, pay } from './resources';
 import { roundRules, type RoundActions, type PlaceEffect } from './round';
-import { stakeOptions, stakePriests } from './stakes';
+import { stakeOptions } from './stakes';
 import { celebrationOptions, takeSupremacy } from './supremacy';
 import type { Rules } from './transition';
 import type { GameState, Seat, Transition } from './types';
 
-function templeChoices(state: GameState, actor: Seat) {
-  const canGain = !!gainToken(state, actor, 1);
-  const targets = Object.keys(state.pieces).filter((id) => {
+function upgradeTargets(
+  state: GameState,
+  actor: Seat,
+  at: 5 | 8,
+  amount: number,
+) {
+  return Object.keys(state.pieces).filter((id) => {
     const { zone, seat } = state.pieces[id];
     return (
       seat === actor &&
-      (zone.kind === 'ready' || (zone.kind === 'board' && zone.at === 5)) &&
-      upgrade(state, actor, id, 1) !== null
+      (zone.kind === 'ready' || (zone.kind === 'board' && zone.at === at)) &&
+      upgrade(state, actor, id, amount) !== null
     );
   });
-  return { canGain, targets };
 }
 
 function benefit(state: GameState | null, actor: Seat, at: number): Transition {
@@ -32,7 +36,8 @@ function benefit(state: GameState | null, actor: Seat, at: number): Transition {
 
 function temples(state: GameState, frame: SelectionFrame): Option[] {
   const { actor, picked } = frame;
-  const { canGain, targets } = templeChoices(state, actor);
+  const canGain = !!gainToken(state, actor, 1);
+  const targets = upgradeTargets(state, actor, 5, 1);
   if (
     picked.length === 1 &&
     picked[0].field === 'variant' &&
@@ -66,27 +71,101 @@ function temples(state: GameState, frame: SelectionFrame): Option[] {
   return options;
 }
 
-export const placeEffect: PlaceEffect = (state, actor, at) => {
-  if (at === 2 || at === 5) {
-    if (at === 2) {
-      if (!stakePriests(state, actor).length) return null;
-    } else {
-      const { canGain, targets } = templeChoices(state, actor);
-      if (!canGain && !targets.length) return null;
+const prices = [
+  { cost: 5, amount: 2 },
+  { cost: 11, amount: 4 },
+] as const;
+
+function port(state: GameState, frame: SelectionFrame): Option[] {
+  const { actor, picked } = frame;
+  if (picked.length || !available(state, actor, 'followers')) return [];
+  return prices
+    .filter(({ cost }) => state.players[actor].coins >= cost)
+    .map(({ cost, amount }) => ({
+      decision: { kind: 'pick', choice: { field: 'amount', value: cost } },
+      apply(current) {
+        const paid = pay(replaceTop(current), actor, 'coins', cost);
+        return benefit(
+          paid && gain(paid, actor, 'followers', amount),
+          actor,
+          9,
+        );
+      },
+    }));
+}
+
+function academy(state: GameState, frame: SelectionFrame): Option[] {
+  const { actor, picked } = frame;
+  const options: Option[] = [];
+  for (const { cost, amount } of prices) {
+    if (state.players[actor].coins < cost) continue;
+    if (
+      picked.length &&
+      (picked.length !== 1 ||
+        picked[0].field !== 'amount' ||
+        picked[0].value !== cost)
+    )
+      continue;
+    const ids = upgradeTargets(state, actor, 8, amount);
+    if (!ids.length) continue;
+    if (picked.length) {
+      return selectionOptions(
+        { ...frame, picked: [] },
+        { field: 'piece', ids, minimum: 1, ordered: false },
+        (rest, [target]) => {
+          const paid = pay(rest, actor, 'coins', cost);
+          return benefit(
+            paid && upgrade(paid, actor, String(target.value), amount),
+            actor,
+            8,
+          );
+        },
+      );
     }
-    return (current) => {
-      const frame: SelectionFrame = {
-        kind: 'select',
-        id: 'L' + at,
-        actor,
-        source: { kind: current.contest ? 'takeEffect' : 'prayerEffect', at },
-        picked: [],
-      };
-      return {
-        state: { ...current, stack: [...current.stack, frame] },
-        events: [],
-      };
+    const choice = { field: 'amount', value: cost } as const;
+    options.push({
+      decision: { kind: 'pick', choice },
+      apply: (current) => ({
+        state: replaceTop(current, { ...frame, picked: [choice] }),
+        events: [{ code: 'selection', values: [1], audience: [actor] }],
+      }),
+    });
+  }
+  return options;
+}
+
+function selectionFor(id: string) {
+  switch (id) {
+    case 'L2':
+      return stakeOptions;
+    case 'L5':
+      return temples;
+    case 'L7':
+      return altarOptions;
+    case 'L8':
+      return academy;
+    case 'L9':
+      return port;
+  }
+}
+
+export const placeEffect: PlaceEffect = (state, actor, at) => {
+  const id = 'L' + at;
+  const selections = selectionFor(id);
+  if (selections) {
+    const frame: SelectionFrame = {
+      kind: 'select',
+      id,
+      actor,
+      source: { kind: state.contest ? 'takeEffect' : 'prayerEffect', at },
+      picked: [],
     };
+    // La même liste décide de la disponibilité et des choix après acceptation.
+    if (!selections(state, frame).length) return null;
+    return (current) => ({
+      state: { ...current, stack: [...current.stack, frame] },
+      events: [],
+    });
   }
   // L'acceptation d'une Communauté modifie le décompte avant l'exécution.
   function resolve(current: GameState) {
@@ -116,10 +195,10 @@ export function placeRules(actions: RoundActions, next: Rules): Rules {
   return {
     options(state, frame, actor) {
       if (frame.kind === 'celebration') return celebrationOptions(state, actor);
-      if (frame.kind === 'select' && frame.id === 'L2')
-        return stakeOptions(state, frame);
-      if (frame.kind === 'select' && frame.id === 'L5')
-        return temples(state, frame);
+      if (frame.kind === 'select') {
+        const selections = selectionFor(frame.id);
+        if (selections) return selections(state, frame);
+      }
       return rules.options(state, frame, actor);
     },
     advance: rules.advance,
