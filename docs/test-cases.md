@@ -211,3 +211,21 @@ Pour les 32 lignes, tester face opposée, mauvais propriétaire, coût incomplet
 | NET03 | Déconnexion au milieu d'un don → reconnecter avant 120 s / laisser expirer | Pause, reprise exacte au même siège / interruption sans vainqueur. |
 | NET04 | Version incompatible, salle pleine, doublon de couleur, client non prêt → tenter départ | Admission ou démarrage refusé selon le cas. |
 | NET05 | Projection privée en retard, redémarrage depuis instantané, panne d'écriture → synchroniser | Désactiver l'envoi jusqu'à révisions égales. Replay et déduplication préservés, aucune confirmation de transition non durable. |
+
+## TH · Thèmes individuels et extensibilité
+
+Tester en Node avec Vitest, stockage simulé et projections contrôlées. Pour chaque thème découvert, comparer les identifiants des Lieux accessibles, des informations disponibles, des cibles et des commandes au modèle de vue commun. Les différences de mise en page sont attendues. Voir [le contrat des thèmes](themes.md).
+
+| ID | État → action | Attendu |
+|---|---|---|
+| TH01 | Installation vierge → ouvrir Apparence, prévisualiser Registre, annuler puis le définir comme défaut | Les trois thèmes initiaux figurent au catalogue. Obsidienne reste actif jusqu'à validation. Le défaut persiste après rechargement. Aucun démarrage de partie. |
+| TH02 | Défaut Registre, A choisit Astrale, B hérite, C choisit Astrale → réordonner les humains avant départ | Les choix suivent les personnes, doublons autorisés. Réinitialiser A rend le défaut à A sans changer C. |
+| TH03 | Ajouter un dossier de test Jade avec la disposition grille et sans illustration de L9 → découvrir les manifestes | Jade apparaît automatiquement dans le bon ordre et hérite du pictogramme du Port. Aucune inscription dans le sélecteur. |
+| TH04 | Injecter un doublon, une disposition inconnue, un champ obligatoire absent, un chemin hors dossier ou un contraste insuffisant → valider séparément | Échec explicite avec dossier et champ. Vérifier texte à 4,5:1 et contrôles à 3:1 sur les couples de couleurs réellement employés. |
+| TH05 | Tour 2 des maquettes, J2 sélectionné, L9 ciblé → parcourir toutes les dispositions | Même accès aux 13 Lieux, mêmes cibles légales et verrouillées, projection 2 contre 1, même coût, fiche du Port et confirmation disponibles. Aucun débit, événement, changement de révision ni consommation de seed. |
+| TH06 | Pour chaque fenêtre du moteur et chaque thème → présenter la même projection puis soumettre le même choix | Même ensemble de commandes, mêmes états et événements après action, même replay. Vérifier L11, les dons, les Communautés et le refus. Aucune main adverse dans les aperçus. |
+| TH07 | A en grille, B en registre → don imposé à B, puis retour à A | Rideau avant chaque nouvelle vue, suppression de la main précédente, bon thème après confirmation. A retrouve la décision engagée, aucun second paiement. |
+| TH08 | Ouvrir un aperçu puis changer de révision ou de siège, retarder une ressource du thème précédent → terminer son chargement | Nouvelle projection prioritaire. Ni réapparition d'une sélection obsolète, ni levée du rideau, ni envoi automatique par l'aperçu. |
+| TH09 | Sauvegarder puis reprendre, changer de partie, retirer un thème, simuler un stockage indisponible → résoudre les préférences | Choix par siège restauré seulement pour la même sauvegarde. Repli vers le défaut puis Obsidienne. Mode mémoire signalé, partie intacte. |
+| TH10 | Un humain en Astrale et trois IA → enchaîner des décisions automatiques puis reprendre | Thème humain stable, aucune préférence IA. Les traces de simulation et les flux aléatoires restent identiques. |
+| TH11 | Deux clients en salle avec thèmes différents → changer de thème au salon, pendant une commande puis se reconnecter | Aucun message de thème, aucune perte de confirmation, aucun double envoi. Le rival conserve son affichage, chacun retrouve sa préférence locale. |

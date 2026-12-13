@@ -69,7 +69,7 @@ type GameState = {
 
 - Sièges contigus dès 0. Un identifiant de pièce est immuable, par exemple `0:3:b` (copie a/b/c) ou `1:P`. La figurine ne peut être ni en stock ni en Autel. Aucune duplication de listes de pièces. Une mise vaut 0 ou le numéro de destination (3–13).
 - Catalogue immuable chargé par version. ID de carte M1a…M7d, I1a…I11d, P1-07…P1-13, P2-04…06, P3-01…13 sauf 04, P4-01…08 dans l'ordre du tableau, P5, P6, P7. Suprématie utilise l'ID spécial SUP. Le catalogue porte famille, type d'effet, sceau, valeur de vente, paramètres de gain, prix, bonus, lieux ou rang selon le type. Sommet = index 0. Le tableau des cartes révélées en attente appartient à la pile de résolution, hors pioches.
-- Dériver face de `invocations > 0`, PD de la table, posture couchée de `prayed` avant Résolution, force et présence des zones. Banque = 100 moins soldes et mises, Foules libres = 16 moins possessions, Fidèles libres = 9 moins solde par couleur. Noms, humains, difficulté, heure et connexion vivent hors moteur.
+- Dériver face de `invocations > 0`, PD de la table, posture couchée de `prayed` avant Résolution, force et présence des zones. Banque = 100 moins soldes et mises, Foules libres = 16 moins possessions, Fidèles libres = 9 moins solde par couleur. Noms, humains, difficulté, heure, connexion et [thèmes par joueur](themes.md) vivent hors moteur. Changer de thème n’émet aucune action ou événement de jeu et ne modifie ni la projection autorisée, ni la révision, ni les générateurs aléatoires.
 - `turn` démarre à 1, `revision` à 0. Un historique extérieur conserve config complète et chaque action acceptée, y compris les réponses privées. Événements ordonnés dérivés à chaque transition, exclus du calcul des actions.
 
 ## Protocole de décision

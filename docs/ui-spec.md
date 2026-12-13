@@ -1,6 +1,6 @@
 # RUNE · Interface mobile
 
-## Jalon 1 · Trois directions à départager
+## Jalon 1 · Trois thèmes au choix de chaque joueur
 
 [Ouvrir les trois écrans en PDF, un par page](maquettes/RUNE-maquettes.pdf) · [Voir le comparatif en grand](maquettes/comparatif.png)
 
@@ -8,7 +8,7 @@
 
 **Même décision au tour 2.** Mars a 3 Fidèles et a posé un Prêtre de 1 au Port. Mercure, avec 3 Fidèles et 5 Pièces, sélectionne son Prêtre de 2. La pose est gratuite. Elle porterait son Influence locale de 0 à 2, devant Mars à 1. Les deux tarifs du Port s'appliquent seulement si Mercure bénéficie ensuite de son effet.
 
-Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Aucune direction n'est validée.**
+Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Les trois thèmes sont retenus.** Chaque humain choisit son affichage, y compris sur un appareil partagé. Voir [choix, stockage et ajout d’un thème](themes.md).
 
 ### A · Les tablettes d'obsidienne
 
@@ -28,23 +28,24 @@ Bleu nuit `#081E30`, brume `#EFFAFF`, lilas `#D8BCFF`, cible citron `#E3FA74`. T
 
 [C · Agrandir la constellation du Port](maquettes/C-astrale.png)
 
-**Recommandation à discuter — B.** Les treize effets et les forces concurrentes se comparent sans ouvrir chaque tuile. A privilégie la vision globale et C l'immersion. Le choix de l'auteur fixe palette, polices, iconographie, densité et navigation avant le setup. Prévoir polices locales avec licences et repli système.
+**Présentation commune.** La grille favorise la vue d'ensemble, le registre la comparaison des effets et la constellation l'illustration du Lieu. Les trois donnent accès aux mêmes informations et aux mêmes décisions. Un seul contrôleur conserve la sélection lors d'un changement d'affichage.
 
 ## Écrans et composants
 
 | Écran prévu | Composants et comportement |
 |---|---|
-| Accueil `/` | Nouvelle partie locale, reprendre la sauvegarde compatible, règles. Ajouter les IA au jalon 6 et la salle en ligne au 7. Ne montrer que les modes livrés. |
-| Configuration `/setup` | `SeatEditor` de 2–5 sièges ordonnés. Nom, couleur et symbole distincts, rune libre ou aléatoire, suggestion R01, seed optionnelle générée une fois au démarrage. Humains par défaut, puis IA par siège. Refuser les doublons, avertir à 5. Au moins un humain dans l'interface locale. |
-| Plateau `/game` | `TurnBar` indique tour, phase, PJ, décideur, priorité éventuelle et progression 1–13. `PlayerRail` reste accessible. `Board` rend 13 `PlaceTile`. `ActionDock` fixe la décision en bas. `EventLog` donne le dernier effet et le détail public. |
+| Accueil `/` | Nouvelle partie locale, reprendre la sauvegarde compatible, règles, Apparence et choix par défaut. Ajouter les IA au jalon 6 et la salle en ligne au 7. Ne montrer que les modes livrés. |
+| Configuration `/setup` | `SeatEditor` de 2–5 sièges ordonnés. Nom, couleur et symbole distincts, rune libre ou aléatoire, suggestion R01, seed optionnelle générée une fois au démarrage. Humains par défaut, puis IA par siège. Refuser les doublons de couleur ou de rune. Permettre un thème par humain, y compris le même pour plusieurs sièges. Avertir à 5. Au moins un humain dans l'interface locale. |
+| Plateau `/game` | `TurnBar` indique tour, phase, PJ, décideur, priorité éventuelle et progression 1–13. `PlayerRail` reste accessible. `Board` présente les 13 Lieux selon la disposition du thème. « Mon thème » reste accessible depuis le menu. `ActionDock` fixe la décision en bas. `EventLog` donne le dernier effet et le détail public. |
+| Apparence | `ThemePicker` présente les thèmes découverts, avec vignette, résumé, aperçu et choix actuel. Afficher la portée « Cet appareil » ou « Mon thème ». |
 | Détails | `PlayerSheet`, `PlaceSheet`, `HandSheet` et `MarketSheet` en panneaux refermables. Conserver sélection, position de défilement et focus. Un toucher ouvre une explication, aucune action de jeu par simple consultation. |
-| Transmission locale | `PassScreen` couvre intégralement le jeu, nomme le prochain humain et attend « Je suis … ». Pas de retour vers la main précédente. |
+| Transmission locale | `PassScreen` couvre intégralement le jeu, nomme le prochain humain, propose son réglage de thème et attend « Je suis … » avant de charger sa vue. Pas de retour vers la main précédente. |
 | Résultat | `ResultSheet` montre vainqueur, toutes ses voies, seuils et PD des prétendants, classement des critères sans inventer de score, historique public et nouvelle partie. Export complet local uniquement avec avertissement sur les mains. |
 | En ligne | `/room/[id]` et `ConnectionBanner` selon [le protocole](multiplayer.md). La simulation reste hors UI. |
 
 ## Lecture du plateau
 
-- Chaque Lieu montre numéro, nom, seuil, effet abrégé, Aumône et influence par rune présente. Afficher figurines, Autels, mise et bonus au détail. Distinguer « résolu », « à venir », « actif » et « ignoré ». Le Palais montre les trois emplacements et les trous. Les pioches indiquent leurs tailles.
+- Chaque Lieu affiche son numéro et permet d’ouvrir en un toucher une fiche commune avec nom, seuil, effet, Aumône et influence par rune présente. Depuis la constellation, « Tous les lieux » donne accès aux mêmes fiches. Afficher figurines, Autels, mise et bonus au détail. Distinguer « résolu », « à venir », « actif » et « ignoré ». Le Palais montre les trois emplacements et les trous. Les pioches indiquent leurs tailles.
 - Pour chaque rival, bandeau compact avec symbole et nom de rune, face et PD, Fidèles, Pièces, Foules, Autels, Invocations. À 5, deux lignes ou rail avec indicateur de débordement et bouton toujours visible « Tous ». Un toucher montre le dieu, ses deux aptitudes, ses Prêtres par valeur et position, Patriarche et décomposition de sa force, nombre de cartes par famille, Privilèges complets, Suprématie, Prière et Célébration. Montrer les seuils 5/4/2 et signaler une condition provisoire.
 - Main propre dans un panneau privé avec sceau, coût, effet, vente et raison d'indisponibilité. Valeur et quantité sur les piles de jetons identiques. Les copies avec mise ou bonus sont distinctes. Ne jamais montrer les faces secrètes adverses, même grisées.
 

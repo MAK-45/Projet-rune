@@ -4,7 +4,7 @@ Projet francophone. Lire [PLAN.md](PLAN.md) et le document du jalon avant toute 
 
 ## Avancer avec l'auteur
 
-- Travailler sur la branche demandée, actuellement `new`. Préserver les modifications existantes. Ne traiter que la première étape non validée. Une proposition de style ne vaut pas choix du style.
+- Travailler sur la branche demandée, actuellement `new`. Préserver les modifications existantes. Ne traiter que la première étape non validée. L'auteur a retenu les trois thèmes par joueur au jalon 1.
 - Pour chaque étape, fournir les fichiers modifiés, vérifications réellement exécutées, résultats et points à valider. **Passer de ☐ à ☑ uniquement après tests verts et validation explicite de l'auteur.** Ne jamais commencer l'étape suivante avant ces deux conditions. Au jalon graphique, les contrôles documentaires remplacent les scripts encore absents.
 - [Règles](docs/rules.md) et [modèle](docs/game-model.md) forment la référence. Préserver la distinction entre matériel connu, hypothèses prototype-1 et arbitrages A/B. Consigner tout changement validé dans les documents, le catalogue versionné et les [cas de test](docs/test-cases.md). Ne jamais modifier les règles pour faire passer une simulation.
 - Livrer de petits changements vérifiables. Utiliser le français pour l'UI, les explications et les scénarios, l'anglais pour les identifiants TypeScript. Ne pas publier de journal contenant des mains secrètes.
@@ -26,6 +26,7 @@ NODE_USE_ENV_PROXY=1 npx --yes @sveltejs/mcp@0.1.30 svelte-autofixer ./src/route
 ## Architecture et qualité
 
 - Svelte 5 avec runes modernes, SvelteKit, TypeScript strict. Composants minces, état par partie, aucun singleton mutable côté serveur. Cf. [interface](docs/ui-spec.md).
+- Respecter le [contrat des thèmes](docs/themes.md). Un contrôleur de jeu partagé, des dispositions réutilisables et des thèmes découverts automatiquement. Aucun branchement par nom de thème dans le moteur, les décisions, l'IA ou Colyseus. Vérifier la parité des options et la confidentialité pour chaque thème.
 - Moteur TypeScript pur dans `src/lib/engine/`. État immuable côté appelant, `getLegalActions` et `applyAction` uniques, seed et révisions explicites. Ni API navigateur, ni horloge, ni `Math.random`, ni I/O, ni dépendance Svelte dans le moteur.
 - Les [IA](docs/ai.md), humains, simulations et [Colyseus](docs/multiplayer.md) consomment les mêmes décisions légales. Aucune règle copiée dans une vue, un bot ou le réseau. Séparer informations publiques et privées dès la première projection.
 - Vitest en Node uniquement. Pour chaque règle, inclure état → action → état attendu, frontières et interdits. Une correction de bug commence par un test de régression ou une seed reproductible. Aucun test navigateur. Multi en ligne exclusivement au dernier jalon.

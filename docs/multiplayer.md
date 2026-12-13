@@ -4,10 +4,14 @@
 
 ## Salle privée et cycle de vie
 
-1. Un hôte crée une salle privée par code. Dans le salon, 2–5 sièges, au moins un humain. L'hôte configure ordre et IA, chacun confirme sa rune ou le tirage et sa couleur. Toute modification annule les confirmations. Vérifier protocoles et catalogue à l'entrée, refuser doublons, siège occupé, partie commencée ou salle pleine. Pas de spectateur dans la première version.
+1. Un hôte crée une salle privée par code. Dans le salon, 2–5 sièges, au moins un humain. L'hôte configure ordre et IA, chacun confirme sa rune ou le tirage et sa couleur. Toute modification de la configuration partagée annule les confirmations. Vérifier protocoles et catalogue à l'entrée, refuser doublons, siège occupé, partie commencée ou salle pleine. Pas de spectateur dans la première version.
 2. Démarrer quand l'hôte le demande et que tous les humains sont prêts. Figer les sièges et versions. Le serveur choisit et conserve la seed privée, appelle `createGame` une seule fois et publie le premier état. L'hôte n'obtient aucun accès supplémentaire aux mains.
 3. Une file séquentielle par salle traite commandes, réponses, IA et reconnexions. Une commande validée donne une unique transition. Conserver un instantané JSON et le journal ordonné côté serveur avant diffusion. Si l'écriture échoue suspendre la salle sans annoncer de succès. Une IA utilise uniquement la vue de son siège. Aucun client n'applique un gain ou un tirage de sa propre initiative.
 4. En fin de partie diffuser le résultat et les voies, figer les commandes. Une revanche ouvre un nouveau salon. Les journaux complets restent privés. Conservation proposée de 24 h après clôture pour diagnostic, avec purge programmée côté serveur.
+
+## Apparence individuelle
+
+Chaque participant choisit son [thème](themes.md) sur son appareil. Deux clients d'une même salle peuvent utiliser des dispositions différentes. En observant le tour de B, A conserve sa propre présentation. Aucun identifiant de thème dans le protocole, le schéma, les instantanés ou la négociation des versions. La salle reste jouable si un client ne dispose pas d'un thème présent chez un autre. À la reconnexion, appliquer les préférences locales à la dernière projection autorisée. Un changement de thème ne réinitialise ni le statut prêt ni une commande en vol.
 
 ## Synchronisation
 

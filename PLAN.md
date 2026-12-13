@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Point d'arrêt actuel — 1.1, choix graphique.** Les spécifications sont prêtes à examiner. Aucune étape d'implémentation n'est validée. Les chemins ci-dessous désignent de futurs fichiers.
+**Jalon 1 validé.** Chaque joueur pourra choisir parmi les trois thèmes. L'étape 2.1 prévoit l'installation de SvelteKit. Le développement n'a pas commencé.
 
 ## Mode d'emploi
 
@@ -14,11 +14,11 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 | Étape et objectif | Fichiers et tâches | Acceptation et contrôles |
 |---|---|---|
-| ☐ 1.1 Choisir la table mobile | [docs/ui-spec.md](docs/ui-spec.md), ce plan. Comparer **A** tablettes d'obsidienne, **B** registre de la cité, **C** procession astrale. Consigner le choix et les ajustements demandés. | Trois palettes, typographies, ambiances et maquettes comparables. Contrôle documentaire des 13 Lieux, lisibilité, main et accès aux rivaux. Choix explicite obligatoire. Aucun code. |
+| ☑ 1.1 Définir les présentations mobiles | [docs/ui-spec.md](docs/ui-spec.md), ce plan. Comparer **A** tablettes d'obsidienne, **B** registre de la cité, **C** procession astrale. Consigner le choix et les ajustements demandés. | Trois palettes, typographies, ambiances et maquettes comparables. Contrôle documentaire des 13 Lieux, lisibilité, main et accès aux rivaux. Choix explicite obligatoire. Aucun code. |
 
 [Comparer les trois maquettes](docs/maquettes/comparatif.png) · [Feuilleter sur mobile](docs/maquettes/RUNE-maquettes.pdf)
 
-**Choix de l'auteur** — en attente. Les trois écrans et le PDF ont été vérifiés visuellement. Le développement reste en attente du choix.
+**Validation du 13 décembre 2026.** L'auteur retient les trois thèmes et souhaite un choix individuel et un ajout facile de nouveaux thèmes. Le [contrat des thèmes](docs/themes.md) précise comment les intégrer au jalon 5. Contrôles documentaires réussis sur les trois écrans, le PDF, les liens locaux et les contrastes des palettes de base. La vérification des composants et des interactions relève des tests TH01 à TH11 aux jalons 5 à 7.
 
 ## 2 · Socle technique
 
@@ -65,17 +65,18 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
-| ☐ 5.1 Configurer la partie | `src/routes/` accueil et setup, U `SeatEditor.svelte`, `theme.css`, `tests/ui/setup.test.ts`. Appliquer le style validé. | UI04 configuration de 2–5 humains, symboles et refus des doublons. |
-| ☐ 5.2 Lire le plateau | `src/routes/game/+page.svelte`, U `Board.svelte`, `PlaceTile.svelte`, `PlayerRail.svelte`, panneaux et `tests/ui/view.test.ts`. | UI01–02, toutes les données publiques accessibles, contraintes tactiles et contraste documentés. |
-| ☐ 5.3 Jouer localement | U `controller.ts`, `PassScreen.svelte`, `ActionDock.svelte`, `HandSheet.svelte`, `tests/ui/controller.test.ts`. Rendre chaque fenêtre et réponse privée. | UI01–03 et INT01 depuis le contrôleur. Actions légales seules, aucun affichage d'une main précédente. |
-| ☐ 5.4 Reprendre et conclure | U `storage.ts`, `EventLog.svelte`, `ResultSheet.svelte`, `tests/ui/session.test.ts`. Persistance locale et écran final. | UI03–04 version humaine. Partie intégrale à deux puis cinq via contrôleur Node, reprise après interruption. |
+| ☐ 5.1 Préparer les thèmes | U `themes/registry.ts`, `themes/schema.ts`, `themes/packs/`, `tests/ui/themes.test.ts`. Définir les trois manifestes, polices, vignettes et couleurs. Découvrir les dossiers et valider le contrat. | TH03–04. Un quatrième thème de test réutilise une disposition sans modification du sélecteur. |
+| ☐ 5.2 Configurer la partie et les préférences | `src/routes/` accueil et setup, U `SeatEditor.svelte`, `ThemePicker.svelte`, `themes/preferences.ts`, `tests/ui/setup.test.ts`. Prévisualiser, choisir par appareil ou par humain et réinitialiser. | TH01–02, UI04 configuration de 2–5 humains, couleurs et runes distinctes, thèmes libres. |
+| ☐ 5.3 Présenter le même plateau de trois façons | `src/routes/game/+page.svelte`, U `Board.svelte`, `layouts/`, `PlaceTile.svelte`, `PlayerRail.svelte`, panneaux et `tests/ui/view.test.ts`. Réaliser grille, registre et constellation sur un modèle de vue commun. | UI01–02 et TH05. Accès aux 13 Lieux, mêmes données publiques, mêmes cibles, contraintes tactiles et contraste documentés. |
+| ☐ 5.4 Jouer localement | U `controller.ts`, `PassScreen.svelte`, `ActionDock.svelte`, `HandSheet.svelte`, `tests/ui/controller.test.ts`. Rendre chaque décision et basculer le thème sous le rideau lors des transmissions. | UI01–03, INT01, TH06–08. Toutes les fenêtres dans chaque thème, aucune fuite de main ni perte d'une décision engagée. |
+| ☐ 5.5 Reprendre et conclure | U `storage.ts`, `EventLog.svelte`, `ResultSheet.svelte`, `tests/ui/session.test.ts`. Séparer préférences locales, sauvegarde et résultat. | UI03–04 version humaine et TH09. Partie intégrale à deux puis cinq via contrôleur Node, reprise après interruption même si un thème manque. |
 
 ## 6 · IA dans l'interface
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
 | ☐ 6.1 Composer une table mixte | U `SeatEditor.svelte`, `session.ts`, `tests/ui/seats.test.ts`. Choisir les profils par siège. | UI04, de 1 à 4 IA, au moins un humain, accès à tous les effectifs. |
-| ☐ 6.2 Enchaîner les décisions | U `botController.ts`, `TurnBar.svelte`, `tests/ui/mixed.test.ts`. Attendre les réponses humaines, masquer les mains IA et reprendre les flux sauvegardés. | BOT01–02, UI03–04. Duel solo complet et table mixte avec don croisé, sans double envoi. |
+| ☐ 6.2 Enchaîner les décisions | U `botController.ts`, `TurnBar.svelte`, `tests/ui/mixed.test.ts`. Attendre les réponses humaines, masquer les mains IA et reprendre les flux sauvegardés. | BOT01–02, UI03–04 et TH10. Duel solo complet et table mixte avec don croisé, sans double envoi. |
 
 ## 7 · Colyseus, dernier jalon
 
@@ -83,4 +84,4 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 |---|---|---|
 | ☐ 7.1 Ouvrir un salon | `server/index.ts`, `server/RuneRoom.ts`, `src/lib/net/protocol.ts`, `tests/net/lobby.test.ts`. Installer Colyseus, versions, sièges et démarrage. | NET04 et début de NET01 avec clients Node. |
 | ☐ 7.2 Synchroniser les choix | `server/projection.ts`, `server/RuneRoom.ts`, `src/lib/net/client.ts`, `src/routes/room/[id]/+page.svelte`, `tests/net/sync.test.ts`. Autorité serveur, IA et projections privées. | NET01–02 et UI01. Replay identique au local, aucune information privée dans le schéma commun. |
-| ☐ 7.3 Reconnecter et terminer | `server/persistence.ts`, U `ConnectionBanner.svelte`, `tests/net/resume.test.ts`. Pause, reprise, expiration et résultat selon [multiplayer.md](docs/multiplayer.md). | NET03–05, puis suite intégrale et campagne de régression. Partie distante de bout en bout avec deux clients Node et une IA. |
+| ☐ 7.3 Reconnecter et terminer | `server/persistence.ts`, U `ConnectionBanner.svelte`, `tests/net/resume.test.ts`. Pause, reprise, expiration et résultat selon [multiplayer.md](docs/multiplayer.md). | NET03–05 et TH11, puis suite intégrale et campagne de régression. Partie distante de bout en bout avec deux clients Node et une IA. |
