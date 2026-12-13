@@ -179,6 +179,12 @@ Aux [Artisans](../src/lib/engine/altars.ts), le choix `piece` désigne le jeton 
 
 À [l’Académie et au Port](../src/lib/engine/places.ts), le champ `amount` indique le prix en Pièces (5 ou 11). Le Port accorde immédiatement 2 ou 4 Fidèles dans la limite de neuf. À l’Académie, seuls les tarifs ayant au moins une cible réalisable sont proposés. Le prix choisi reste dans la sélection privée jusqu’au choix `piece`, qui engage le paiement et la hausse de 2 ou 4 ensemble. Les Temples et l’Académie partagent le contrôle des cibles et du stock.
 
+### Derniers Lieux (3.10)
+
+Le [Palais](../src/lib/engine/places.ts) propose uniquement les emplacements occupés. Le choix `slot` transfère immédiatement le Privilège sans paiement ni remplacement. Le [Quartier noble](../src/lib/engine/draw.ts) met les deux premières Intrigues en attente dans le cadre privé `keep`. Les identifiants tirés et la carte gardée figurent uniquement dans les événements adressés au bénéficiaire. La carte écartée revient au sommet avant le choix de la Communauté. Une carte unique rejoint directement la main. Une pile vide exclut le bénéfice.
+
+La Caserne vérifie les 2 Fidèles et la disponibilité d’une Foule à chaque offre. La Faille compare l’Influence figée du bénéficiaire à la PD de sa propre face, y compris pour un contrôleur ou une Communauté. Une Invocation acceptée incrémente le compteur immédiatement. Le contrôle de la victoire reste à la clôture du tour (3.11).
+
 ## Déterminisme et conservation
 
 - Seed entière non signée 32 bits. Générateur xorshift32, zéro initial remplacé par 1. Pour chaque tirage appliquer en ordre XOR avec décalage gauche 13, XOR avec décalage droit logique 17, XOR avec décalage gauche 5, ramener en uint32. Seed 1 donne 270369, 67634689, 2647435461. Pour une borne b, rejeter x supérieur à b × partie entière de (4294967295 / b), prendre (x − 1) modulo b.

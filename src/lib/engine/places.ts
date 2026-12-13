@@ -1,5 +1,8 @@
 import type { Option } from './actions';
 import { altarOptions } from './altars';
+import { meetsInvocationThreshold } from './contest';
+import { drawIntrigues, keepOptions } from './draw';
+import { takePrivilege } from './trade';
 import { replaceTop, selectionOptions, type SelectionFrame } from './frames';
 import { intentionRules } from './intention';
 import { gainToken, upgrade } from './pieces';
@@ -134,6 +137,39 @@ function academy(state: GameState, frame: SelectionFrame): Option[] {
   return options;
 }
 
+function palace(state: GameState, frame: SelectionFrame): Option[] {
+  if (frame.picked.length) return [];
+  const { actor } = frame;
+  const options: Option[] = [];
+  for (const slot of [0, 1, 2] as const) {
+    const card = state.market[slot];
+    if (card === null) continue;
+    options.push({
+      decision: { kind: 'pick', choice: { field: 'slot', value: slot } },
+      apply: (current) => ({
+        state: takePrivilege(replaceTop(current), actor, slot),
+        events: [
+          {
+            code: 'placeEffect',
+            values: [actor, 10, slot, card],
+            audience: 'public',
+          },
+        ],
+      }),
+    });
+  }
+  return options;
+}
+
+function invoke(state: GameState, actor: Seat): GameState | null {
+  const player = state.players[actor];
+  if (player.invocations === 2 || !meetsInvocationThreshold(state, actor))
+    return null;
+  const players = state.players.slice();
+  players[actor] = { ...player, invocations: player.invocations === 0 ? 1 : 2 };
+  return { ...state, players };
+}
+
 function selectionFor(id: string) {
   switch (id) {
     case 'L2':
@@ -146,10 +182,16 @@ function selectionFor(id: string) {
       return academy;
     case 'L9':
       return port;
+    case 'L10':
+      return palace;
   }
 }
 
 export const placeEffect: PlaceEffect = (state, actor, at) => {
+  if (at === 11)
+    return state.piles.intrigue.length
+      ? (current) => drawIntrigues(current, actor)
+      : null;
   const id = 'L' + at;
   const selections = selectionFor(id);
   if (selections) {
@@ -178,6 +220,12 @@ export const placeEffect: PlaceEffect = (state, actor, at) => {
         return takeSupremacy(current, actor);
       case 6:
         return gain(current, actor, 'coins', 6);
+      case 12: {
+        const paid = pay(current, actor, 'followers', 2);
+        return paid && gain(paid, actor, 'crowds', 1);
+      }
+      case 13:
+        return invoke(current, actor);
       default:
         return null;
     }
@@ -194,6 +242,7 @@ export function placeRules(actions: RoundActions, next: Rules): Rules {
   );
   return {
     options(state, frame, actor) {
+      if (frame.kind === 'keep') return keepOptions(frame);
       if (frame.kind === 'celebration') return celebrationOptions(state, actor);
       if (frame.kind === 'select') {
         const selections = selectionFor(frame.id);

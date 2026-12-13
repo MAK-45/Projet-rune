@@ -4,12 +4,12 @@ import {
   cleanupContest,
   communitySeats,
   currentContest,
+  meetsInvocationThreshold,
   nextPlace,
   resultOf,
   scoreContest,
 } from './contest';
 import { advanceQueue, replaceTop } from './frames';
-import { divinePower } from './influence';
 import type { Rules } from './transition';
 import type {
   EventRecord,
@@ -72,14 +72,6 @@ function score(state: GameState): Transition {
   };
 }
 
-function failedInvocation(state: GameState, actor: Seat) {
-  const contest = currentContest(state);
-  return (
-    contest.at === 13 &&
-    resultOf(contest).influence[actor] < divinePower(state, actor)
-  );
-}
-
 function offer(
   state: GameState,
   frame: Extract<Frame, { kind: 'offer' }>,
@@ -88,7 +80,7 @@ function offer(
   const { actor, role } = frame;
   const { at } = currentContest(state);
   const rest = replaceTop(state);
-  if (failedInvocation(state, actor))
+  if (at === 13 && !meetsInvocationThreshold(state, actor))
     return {
       state: rest,
       events: [

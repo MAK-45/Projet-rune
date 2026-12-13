@@ -66,6 +66,15 @@ export function resultOf(contest: Contest) {
   return contest.result;
 }
 
+export function meetsInvocationThreshold(state: GameState, actor: Seat) {
+  const contest = state.contest;
+  return (
+    contest?.at === 13 &&
+    contest.result !== null &&
+    contest.result.influence[actor] >= divinePower(state, actor)
+  );
+}
+
 export function communitySeats(state: GameState) {
   const contest = currentContest(state);
   const { winner, eligible, influence } = resultOf(contest);
