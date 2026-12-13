@@ -32,7 +32,9 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 [Référence des règles](docs/rules.md) · [Contrat du moteur](docs/game-model.md). Tester les effets en isolation sur des états construits avant de brancher leurs dépendances. Aucun module de simulation, d'UI de jeu ou de réseau à ce jalon.
 
-**3.1 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`a68f8bb`).** L’auteur a accepté le catalogue provisoire `prototype-1` et les arbitrages A1–A18 et B1–B10. Les 14 tests du catalogue et le test de rendu passent, ainsi que `check`, `lint` et `build`. D03 suit R01 à quatre joueurs (Saturne, 21 en Lumière). La création effective des parties de D03 et la distribution de D04 avec trois cartes visibles seront testées en 3.2.
+**3.1 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`a68f8bb`).** L’auteur a accepté le catalogue provisoire `prototype-1` et les arbitrages A1–A18 et B1–B10. Les 14 tests du catalogue et le test de rendu passent, ainsi que `check`, `lint` et `build`. D03 suit R01 à quatre joueurs (Saturne, 21 en Lumière). La création effective des parties de D03 et la distribution de D04 avec trois cartes visibles sont testées en 3.2.
+
+**3.2 · Contrôles du 13 décembre 2026, étape en attente de validation.** D01–05 et D07 passent pour la création de partie. Les 63 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. D06 et le contrôle de D07 après une décision restent prévus en 3.4.
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|

@@ -4,6 +4,8 @@ Le répertoire `src/lib/engine/` est un module TypeScript strict, indépendant d
 
 ## État canonique sérialisable
 
+[createGame](../src/lib/engine/setup.ts) attend `prototype-1` pour chacun des champs `rules` et `catalog`. La configuration conserve les choix `random` et la seed d’origine. Les runes attribuées figurent dans `players` et `rng` contient l’état du générateur après distribution.
+
 ```ts
 type Seat = 0 | 1 | 2 | 3 | 4
 type Color = 'red' | 'yellow' | 'green' | 'blue' | 'black'

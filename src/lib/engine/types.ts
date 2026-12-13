@@ -47,3 +47,122 @@ export type Privilege = {
   | { effect: 'P4'; places: Place[] }
   | { effect: 'P5' | 'P6' | 'P7' }
 );
+
+export type Seat = 0 | 1 | 2 | 3 | 4;
+export type Color = 'red' | 'yellow' | 'green' | 'blue' | 'black';
+export type Rank = 1 | 2 | 3 | 4 | 5;
+export type PieceId = string;
+export type Config = {
+  seed: number;
+  rules: string;
+  catalog: string;
+  seats: { color: Color; rune: Rune | 'random' }[];
+};
+export type Player = {
+  rune: Rune;
+  color: Color;
+  followers: number;
+  crowds: number;
+  coins: number;
+  invocations: 0 | 1 | 2;
+  hand: CardId[];
+  privileges: CardId[];
+  placements: number;
+  prayed: boolean;
+};
+export type Zone =
+  | { kind: 'stock' | 'ready' | 'ritual' }
+  | { kind: 'altar'; at: Place }
+  | { kind: 'board'; at: Place; stake: number; boost: number };
+export type Piece = { seat: Seat; value: Rank | 'patriarch'; zone: Zone };
+export type Crown = { owner: Seat; sinceTurn: number; spent: boolean } | null;
+export type Contest = {
+  at: Place;
+  control: Seat | null;
+  invert: boolean;
+  blocked: boolean;
+  result: null | {
+    eligible: Seat[];
+    influence: number[];
+    winner: Seat | null;
+    usedCommunity: Seat[];
+  };
+};
+export type GameState = {
+  config: Config;
+  revision: number;
+  rng: number;
+  turn: number;
+  first: Seat;
+  lastWinner: Seat | null;
+  celebrating: Seat | null;
+  players: Player[];
+  pieces: Record<PieceId, Piece>;
+  piles: Record<Family, CardId[]>;
+  market: [CardId | null, CardId | null, CardId | null];
+  supremacy: Crown;
+  contest: Contest | null;
+  stack: Frame[];
+  outcome: null | {
+    winner: Seat;
+    ways: ('altars' | 'crowds' | 'invocations')[];
+  };
+};
+export type EffectId = string;
+export type Choice = {
+  field: 'piece' | 'card' | 'place' | 'variant' | 'amount' | 'slot' | 'altar';
+  value: string | number;
+};
+export type Start =
+  | {
+      kind: 'celebrate';
+      reward: 'miracles' | 'followers' | 'intrigues' | 'priest' | 'coins';
+      rank?: Rank;
+    }
+  | {
+      kind:
+        | 'declineCelebration'
+        | 'pray'
+        | 'skipPrayer'
+        | 'endTrade'
+        | 'pass'
+        | 'declineEffect';
+    }
+  | { kind: 'preach'; piece: PieceId; at: Place }
+  | { kind: 'prayerEffect' | 'takeEffect'; at: Place }
+  | { kind: 'sell' | 'play'; card: CardId }
+  | { kind: 'buy'; slot: 0 | 1 | 2 }
+  | { kind: 'ability'; id: EffectId };
+export type Frame =
+  | {
+      kind:
+        | 'celebration'
+        | 'intention'
+        | 'prayer'
+        | 'trade'
+        | 'round'
+        | 'winner'
+        | 'community';
+      queue: Seat[];
+    }
+  | {
+      kind: 'select';
+      actor: Seat;
+      source: Start | 'revealed';
+      id: EffectId;
+      picked: Choice[];
+    }
+  | { kind: 'give'; queue: Seat[]; to: Seat; handOnly: boolean }
+  | { kind: 'loseAltar'; actor: Seat }
+  | { kind: 'keep'; actor: Seat; drawn: CardId[] }
+  | {
+      kind: 'resolve';
+      actor: Seat;
+      id: EffectId;
+      held: CardId[];
+      picked: Choice[];
+      step: number;
+      remaining: number;
+    }
+  | { kind: 'scan'; next: number }
+  | { kind: 'cleanup' | 'endTurn' };
