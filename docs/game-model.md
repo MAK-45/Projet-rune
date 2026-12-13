@@ -187,7 +187,7 @@ La Caserne vérifie les 2 Fidèles et la disponibilité d’une Foule à chaque 
 
 ### Clôture et reprise (3.11)
 
-`createDecisionEngine(placeRules())` permet d’enchaîner les tours et de rejouer le journal depuis la distribution. La ronde propose par défaut les Miracles et les Intrigues I1 à I7 réalisables, ainsi que le passage. Les tests peuvent injecter des actions de ronde et isoler la clôture via le paramètre `next`.
+`createDecisionEngine(placeRules())` permet d’enchaîner les tours et de rejouer le journal depuis la distribution. La ronde propose par défaut les Miracles et les Intrigues réalisables, ainsi que le passage. Les tests peuvent injecter des actions de ronde et isoler la clôture via le paramètre `next`.
 
 La [fin de tour](../src/lib/engine/endTurn.ts) examine tous les sièges, célébrant compris, après le dernier nettoyage. Si plusieurs joueurs remplissent au moins une condition, celui dont la PD actuelle est la plus élevée gagne. Le moteur consigne toutes ses voies dans `outcome`, vide la pile et émet `victory`. Le marché et les Rituels restent dans leur état final.
 
@@ -195,7 +195,7 @@ Sans victoire, un marché incomplet rend les cartes visibles sous la pile de gau
 
 ### Cartes et coûts (3.12)
 
-`createDecisionEngine(placeRules(cardActions(effect)))` relie le [jeu des cartes](../src/lib/engine/cards.ts) à la ronde. Le moteur vérifie l’origine et le sceau. La fonction `effect` examine les conditions et les cibles avant la sortie de main, puis renvoie un exécuteur ou `null`. Les Intrigues de contrôle I8 à I11 seront intégrées à l’étape 3.15. Duplicité réserve une autre carte scellée après paiement. Une révélation sans jeu remet directement l’Intrigue sous la pile.
+`createDecisionEngine(placeRules(cardActions(effect)))` relie le [jeu des cartes](../src/lib/engine/cards.ts) à la ronde. Le moteur vérifie l’origine et le sceau. La fonction `effect` examine les conditions et les cibles avant la sortie de main, puis renvoie un exécuteur ou `null`. Duplicité réserve une autre carte scellée après paiement. Une révélation sans jeu remet directement l’Intrigue sous la pile.
 
 À l’engagement, le cadre automatique `resolve` identifié par `playedCard` détient la carte pendant les réponses. À la reprise, la carte rejoint le dessous de sa pile puis le moteur consulte les [Privilèges](../src/lib/engine/privileges.ts) que détient alors l’auteur du jeu. Exilés et Magus aulique interviennent avant la suite d’une aptitude. Ni une vente, ni une défausse, ni une simple révélation ne passent par cette résolution.
 
@@ -212,6 +212,12 @@ La dernière sélection engage la carte, applique l’effet, puis rend la main a
 Les [Intrigues I1 à I7](../src/lib/engine/intrigues.ts) exigent un maximum unique pour Chantage, Complot déjoué et Intimidation. Complot déjoué compare les tailles des mains avant l’engagement. Intimidation compare les forces des Patriarches, quelle que soit leur zone. Si un rival domine, le choix privé `pick` de champ `card` précède le transfert public de son Privilège. Exilés peut ainsi récompenser l’Intrigue qui vient de le transférer.
 
 Les [réponses imposées](../src/lib/engine/responses.ts) suspendent la résolution de la carte. Pour Complot déjoué, la victime choisit un de ses Autels sur le plateau si elle en possède. Pour Larcin, le cadre `give` mémorise les donneurs encore attendus dans l’ordre horaire depuis le PJ, célébrant inclus si admissible. Seules les cartes de main sont proposées. Le détail de chaque don est réservé aux deux sièges concernés. La dernière réponse dépile le cadre, permettant la remise de la carte sous la pile et le déclenchement éventuel du passif avant la reprise de la ronde.
+
+### Intrigues de contrôle (3.15)
+
+Vandalisme exige au moins un Autel sur le Lieu actif et aucun sur les Lieux suivants. Il détruit tous les Autels locaux, y compris ceux en Célébration. Pour Traquenard, le choix privé `pick` de champ `piece` désigne un porteur de mise du Lieu avant l’engagement de la carte. Le joueur récupère la mise même si la banque est vide.
+
+Inquisition ne peut bloquer le même Lieu qu’une fois. Elle supprime les bénéfices, les Communautés et les aumônes, mais conserve le vainqueur pour la désignation du Premier Joueur. Prise de contrôle libère immédiatement les Prêtres du Lieu avec perte des mises et bonus locaux. Les Autels restent en place. Tant que la ronde est ouverte, même après le départ du dernier Prêtre, la dernière Prise de contrôle détermine le [vainqueur](../src/lib/engine/contest.ts) avant les mises et le Calice de clarté.
 
 ## Déterminisme et conservation
 

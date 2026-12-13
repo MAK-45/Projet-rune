@@ -92,6 +92,25 @@ export function communitySeats(state: GameState) {
   );
 }
 
+// Une sortie efface les mises et les bonus locaux, sans toucher aux Autels.
+function releasePriests(state: GameState, at: Place) {
+  const pieces = { ...state.pieces };
+  for (const [id, piece] of Object.entries(pieces)) {
+    if (piece.zone.kind === 'board' && piece.zone.at === at)
+      pieces[id] = { ...piece, zone: { kind: 'ready' } };
+  }
+  return pieces;
+}
+
+export function takeControl(state: GameState, actor: Seat): GameState {
+  const contest = currentContest(state);
+  return {
+    ...state,
+    pieces: releasePriests(state, contest.at),
+    contest: { ...contest, control: actor },
+  };
+}
+
 export function cleanupContest(state: GameState): GameState {
   const contest = currentContest(state);
   const { eligible, winner, usedCommunity } = resultOf(contest);
@@ -102,10 +121,5 @@ export function cleanupContest(state: GameState): GameState {
   const paid = contest.blocked
     ? state
     : distributeCoins(state, recipients, alms);
-  const pieces = { ...paid.pieces };
-  for (const [id, piece] of Object.entries(pieces)) {
-    if (piece.zone.kind === 'board' && piece.zone.at === contest.at)
-      pieces[id] = { ...piece, zone: { kind: 'ready' } };
-  }
-  return { ...paid, pieces, contest: null };
+  return { ...paid, pieces: releasePriests(paid, contest.at), contest: null };
 }

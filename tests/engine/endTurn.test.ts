@@ -10,12 +10,8 @@ import {
   type RoundActions,
 } from '../../src/lib/engine';
 import { endTurn } from '../../src/lib/engine/endTurn';
-import {
-  destroyAltar,
-  returnPriest,
-  ritual,
-} from '../../src/lib/engine/pieces';
-import { lose } from '../../src/lib/engine/resources';
+import { ritual } from '../../src/lib/engine/pieces';
+import { deal } from './card-fixtures';
 import type { Place, Seat } from '../../src/lib/engine/types';
 import { game, config, checked, place, grant, frozen } from './fixtures';
 import { pray, pass, end } from './place-fixtures';
@@ -122,9 +118,12 @@ it.each(['crowds', 'altars'])(
   (way) => {
     const s = game();
     if (way === 'crowds') s.players[0].crowds = 4;
-    else altars(s, 0, 5);
+    else {
+      altars(s, 0, 4);
+      s.pieces['0:5:a'].zone = { kind: 'altar', at: 12 };
+    }
     place(s, '0:P', 12);
-    // Dernière ronde préparée. Le jeu réel de I5 et I8 relève des étapes 3.14–15.
+    // Dernière ronde avant le contrôle des conditions de victoire.
     s.stack = [
       { kind: 'scan', next: 13 },
       { kind: 'cleanup' },
@@ -137,21 +136,11 @@ it.each(['crowds', 'altars'])(
       invert: false,
       result: null,
     };
-    const effect: Decision = { kind: 'ability', id: 'loss' };
-    const r = session(s, () => [
-      {
-        decision: effect,
-        apply: (state) => ({
-          state: checked(
-            way === 'crowds'
-              ? lose(state, 0, 'crowds', 1)
-              : destroyAltar(state, '0:1:b'),
-          ),
-          events: [],
-        }),
-      },
-    ]);
-    r.play(effect, decline);
+    const card = way === 'crowds' ? 'I5a' : 'I8a';
+    deal(s, 1, card);
+    const r = session(s);
+    r.play({ kind: 'play', card }, decline);
+    expect(r.state.piles.intrigue.at(-1)).toBe(card);
     expect(r.state.outcome).toBeNull();
     expect(r.state.turn).toBe(2);
     expect(r.state.players[0].crowds).toBe(way === 'crowds' ? 3 : 0);
@@ -220,39 +209,17 @@ it('V05 · dernier vainqueur même sous Inquisition, puis L13 vidé', () => {
   s.players[0].placements = 1;
   s.players[1].placements = 1;
   s.pieces['0:2:a'].zone = { kind: 'ritual' };
-  const block: Decision = { kind: 'ability', id: 'block' };
-  const leave: Decision = { kind: 'ability', id: 'leave' };
-  const r = session(s, (state) => {
-    if (state.contest?.at === 11)
-      return [
-        {
-          decision: block,
-          apply: (current) => ({
-            state: {
-              ...current,
-              contest: { ...current.contest!, blocked: true },
-            },
-            events: [],
-          }),
-        },
-      ];
-    if (state.contest?.at === 13)
-      return [
-        {
-          decision: leave,
-          apply: (current) => ({
-            state: checked(returnPriest(current, '1:P')),
-            events: [],
-          }),
-        },
-      ];
-    return [];
-  });
+  deal(s, 1, 'I10a', 'M4a');
+  const r = session(s);
   r.play(pray, end, pray, end, pass, pass);
   expect(r.state.lastWinner).toBe(1);
-  r.play(block, pass);
+  r.play({ kind: 'play', card: 'I10a' }, pass);
   expect(r.state.lastWinner).toBe(0);
-  r.play(leave, pass);
+  r.play(
+    { kind: 'play', card: 'M4a' },
+    { kind: 'pick', choice: { field: 'piece', value: '1:P' } },
+    pass,
+  );
   expect(r.state).toMatchObject({
     turn: 2,
     first: 0,

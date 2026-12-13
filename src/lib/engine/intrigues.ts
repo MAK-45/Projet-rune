@@ -1,11 +1,12 @@
 import type { Option } from './actions';
 import { playableCard, preparePlay, type CardEffect } from './cards';
-import { clockwiseSeats } from './contest';
+import { clockwiseSeats, currentContest, takeControl } from './contest';
 import { replaceTop, type SelectionFrame } from './frames';
 import { localInfluence, patriarchStrength } from './influence';
-import { weakenAt } from './pieces';
+import { destroyAltar, weakenAt } from './pieces';
 import { transferPrivilege } from './privileges';
 import { gain, lose, pay } from './resources';
+import { claimStake } from './stakes';
 import { altarIds } from './responses';
 import type { RoundActions } from './round';
 import type { GameState, Seat, CardId, Transition } from './types';
@@ -101,8 +102,35 @@ export const intrigueEffect: CardEffect = (state, actor, card) => {
     }
     case 'I7':
       return strongest(state) === actor ? result : null;
-    default:
-      return null;
+    case 'I8': {
+      const targets: string[] = [];
+      for (const [id, { zone }] of Object.entries(state.pieces)) {
+        if (zone.kind !== 'altar') continue;
+        if (zone.at > at) return null;
+        if (zone.at === at) targets.push(id);
+      }
+      if (!targets.length) return null;
+      return (current) => {
+        let next = current;
+        for (const id of targets) {
+          const destroyed = destroyAltar(next, id);
+          if (!destroyed) throw new Error('Autel absent');
+          next = destroyed;
+        }
+        return result(next);
+      };
+    }
+    case 'I9':
+      return null; // Choix du porteur dans intrigueOptions.
+    case 'I10':
+      if (state.contest.blocked) return null;
+      return (current) =>
+        result({
+          ...current,
+          contest: { ...currentContest(current), blocked: true },
+        });
+    case 'I11':
+      return (current) => result(takeControl(current, actor));
   }
 };
 
@@ -113,35 +141,69 @@ export function intrigueOptions(
   const { actor, source } = frame;
   if (source === 'revealed' || source.kind !== 'play' || frame.picked.length)
     return [];
-  const card = playableCard(state, actor, source.card);
+  const id = source.card;
+  const card = playableCard(state, actor, id);
+  function target(
+    field: 'card' | 'piece',
+    value: string,
+    effect: CardEffect,
+  ): Option {
+    return {
+      decision: { kind: 'pick', choice: { field, value } },
+      apply(current) {
+        const rest = replaceTop(current);
+        const apply = preparePlay(rest, actor, id, effect);
+        if (!apply) throw new Error('Cible d’Intrigue indisponible');
+        return apply(rest);
+      },
+    };
+  }
+  if (card?.effect === 'I9') {
+    const options: Option[] = [];
+    for (const [piece, { zone }] of Object.entries(state.pieces)) {
+      if (zone.kind !== 'board' || zone.at !== state.contest?.at || !zone.stake)
+        continue;
+      options.push(
+        target('piece', piece, () => (pending) => {
+          const next = claimStake(pending, actor, piece);
+          if (!next) throw new Error('Mise absente');
+          return {
+            state: next,
+            events: [
+              {
+                code: 'claimStake',
+                values: [actor, piece, zone.stake],
+                audience: 'public',
+              },
+            ],
+          };
+        }),
+      );
+    }
+    return options;
+  }
   if (card?.effect !== 'I7') return [];
   const from = strongest(state);
   if (from === null || from === actor) return [];
-  return state.players[from].privileges.map((value) => ({
-    decision: { kind: 'pick', choice: { field: 'card', value } },
-    apply(current) {
-      const rest = replaceTop(current);
-      const apply = preparePlay(rest, actor, source.card, () => (pending) => {
-        const next = transferPrivilege(pending, from, actor, value);
-        if (!next) throw new Error('Privilège absent');
-        return {
-          state: next,
-          events: [
-            {
-              code: 'transferPrivilege',
-              values: [from, actor, value],
-              audience: 'public',
-            },
-          ],
-        };
-      });
-      if (!apply) throw new Error('Intimidation impossible');
-      return apply(rest);
-    },
-  }));
+  return state.players[from].privileges.map((value) =>
+    target('card', value, () => (pending) => {
+      const next = transferPrivilege(pending, from, actor, value);
+      if (!next) throw new Error('Privilège absent');
+      return {
+        state: next,
+        events: [
+          {
+            code: 'transferPrivilege',
+            values: [from, actor, value],
+            audience: 'public',
+          },
+        ],
+      };
+    }),
+  );
 }
 
-function intimidation(
+function targetedIntrigue(
   state: GameState,
   actor: Seat,
   card: CardId,
@@ -172,8 +234,8 @@ export const intrigueActions: RoundActions = (state, actor) => {
     if (card?.family !== 'intrigue') continue;
     const apply = preparePlay(state, actor, id, intrigueEffect);
     if (apply) options.push({ decision: { kind: 'play', card: id }, apply });
-    else if (card.effect === 'I7') {
-      const choice = intimidation(state, actor, id);
+    else if (card.effect === 'I7' || card.effect === 'I9') {
+      const choice = targetedIntrigue(state, actor, id);
       if (choice) options.push(choice);
     }
   }
