@@ -14,7 +14,7 @@ Scénarios à implémenter, aucun résultat d'exécution revendiqué. Vitest en 
 |---|---|---|
 | D01 | 2,3,4,5 sièges → créer | Par joueur J1/J2/J3 et P disponibles, 2 F, 5 p, 0 G, 0 carte, 0 H, Lumière. Stock 2/2/2/3/3 et 7 F par couleur, banque 100−5n, 16 G, SUP libre. |
 | D02 | 1 ou 6 sièges, rune ou couleur répétée, seed négative/fractionnaire ou version inconnue → créer | Refus avant distribution. |
-| D03 | Trois compositions conseillées → créer | PJ Mercure, Saturne, Poseidon respectivement. Tester les 16 valeurs du tableau R01 et leur unicité. |
+| D03 | Trois compositions conseillées → créer | PJ Mercure, Saturne, Saturne respectivement. À quatre, Saturne a 21 en Lumière contre 19 pour Poseidon (R01). Tester les 16 valeurs du tableau R01 et leur unicité. |
 | D04 | Catalogue → distribuer | 28 M, 44 I, 30 P en pile et 3 visibles. Pour chacun des 18 types secrets, a/b libres, c/d scellés. Prix des 11 Intrigues et 33 couples prix/bonus conformes aux tableaux. |
 | D05 | Seed 1 / 0 → trois sorties | 270369, 67634689, 2647435461. Deux créations identiques donnent les mêmes piles et le même marché. Tirage mixte respecte les sièges fixes. |
 | D06 | Même config et journal → rejouer deux fois, sérialiser à mi-chemin | États, événements et options identiques à chaque révision. Lire les options deux fois ne modifie pas le générateur. |

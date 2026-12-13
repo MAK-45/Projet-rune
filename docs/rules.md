@@ -2,7 +2,7 @@
 
 De 2 à 5 joueurs, chacun dirige une rune de la Cité Éternelle. À chaque tour, on engage des Prêtres, puis on dispute les Lieux occupés dans l'ordre. En fin de tour, cinq Autels, quatre Foules ou deux Invocations suffisent pour gagner.
 
-Source de travail — *rune-regles-specification final.md*, notamment ses §20 à 22. Les déductions de fonctionnement sont intégrées. Les arbitrages **A** et **B** et le matériel **prototype-1** sont des propositions précises à faire valider. Tous les exemples, tests et stratégies utilisent cette même version. Aucun rééquilibrage n'est appliqué en silence.
+Source de travail — *rune-regles-specification final.md*, notamment ses §20 à 22. Les déductions de fonctionnement sont intégrées. Le 13 décembre 2026, l’auteur a accepté **A1–A18** et **B1–B10** pour le prototype et autorisé le catalogue provisoire **prototype-1**. Les hypothèses sur les cartes restent à confirmer sur le matériel imprimé. Tous les exemples, tests et stratégies utilisent cette même version. Aucun rééquilibrage n'est appliqué en silence.
 
 ## Est-ce que le jeu se joue bien ?
 
@@ -202,11 +202,11 @@ Chaque ligne est une seule action. Payer d'abord. « Défausser » permet de cho
 | PSE3 Poseidon · Démystification | Rituel Patriarche ≥ 15 | Chaque adversaire Lumière donne une carte de son choix si possible. |
 | PSE4 Nihilisme | Défausser 3 cartes | Construire ici son Autel uniquement si aucun Autel, même adverse, n'y existe. |
 
-## Arbitrages à valider
+## Arbitrages retenus pour prototype-1
 
 Les clés A reprennent le §22 fourni. Les clés B couvrent les autres lacunes. Elles fixent le comportement du prototype pour que deux implémentations produisent la même partie.
 
-| Clé | Proposition |
+| Clé | Décision |
 |---|---|
 | A1–A3 | Transactions même à 0 Foule. Paliers cumulatifs, effet facultatif. Seuil vérifié après coût de pose. |
 | A4–A6 | Retrait vers les disponibles. Exorcisme plancher 1. Complot compare uniquement les mains avant de sortir la carte jouée, égalité au maximum interdite. |
@@ -228,7 +228,7 @@ Les clés A reprennent le §22 fourni. Les clés B couvrent les autres lacunes. 
 
 ## Catalogue provisoire prototype-1
 
-Les données suivantes permettent des tests reproductibles. Ne pas les présenter comme le matériel imprimé. Remplacer par relevé des cartes et versionner avant de conclure sur l'équilibre.
+Le [catalogue TypeScript](../src/lib/engine/catalog.ts) expose ces données par `getCatalog('prototype-1')`. Le champ `provisional` signale les valeurs de M3 et M7 ou liste les paramètres supposés de chaque Privilège. La répartition par famille reste provisoire (`provisionalPrivilegeDistribution`). Ne pas les présenter comme le matériel imprimé. Remplacer par relevé des cartes et versionner avant de conclure sur l'équilibre.
 
 - M3 a/b/c/d valent **2/7/2/7**, M7 a/b/c/d donnent respectivement **1 ou 4, 2 ou 7, 1 ou 4, 2 ou 7** (Fidèles ou Pièces). Répartition proposée identique des deux côtés du sceau.
 - Privilèges — une carte par entrée ci-dessous. Notation prix/bonus du Patriarche. Le signe † indique une donnée manquante ou supposée. Les quantités par famille et les Dîmes complémentaires sont hypothétiques.

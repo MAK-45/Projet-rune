@@ -1,6 +1,6 @@
 # Contrat du moteur RUNE
 
-Le répertoire futur `src/lib/engine/` est un module TypeScript strict, indépendant de Svelte, Node, du réseau, de l'IA et du stockage. [Règles et catalogue](rules.md) font partie du contrat. Les identifiants L, M, I, P et ceux des aptitudes y sont stables. Les blocs suivants spécifient des types, sans fournir d'implémentation.
+Le répertoire `src/lib/engine/` est un module TypeScript strict, indépendant de Svelte, Node, du réseau, de l'IA et du stockage. [Règles et catalogue](rules.md) font partie du contrat. Les identifiants L, M, I, P et ceux des aptitudes y sont stables. Les blocs suivants spécifient des types, sans fournir d'implémentation.
 
 ## État canonique sérialisable
 
