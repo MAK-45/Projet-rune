@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 à 4 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). Le jalon 5 est en cours de validation sur le seul thème A, Tablettes d’obsidienne.
+**Jalons 1 à 4 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé le thème A du jalon 5, Tablettes d’obsidienne. La [version HTML autonome](docs/RUNE.html) est incluse sur `new_2`.
 
 ## Mode d'emploi
 
@@ -111,7 +111,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 ## 5 · Humains sur le même appareil
 
-**Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. Le plateau, les commandes, les illustrations et les animations restent soumis à sa validation sur mobile. Les cases du jalon restent ouvertes. Les thèmes B à I, le choix entre plusieurs thèmes et les comparaisons entre dispositions attendent les itérations suivantes. Les jalons 6 et 7 restent hors périmètre.
+**Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. L’auteur a validé cette première livraison le 13 décembre 2026 après 590 tests réussis, contrôle de types, lint et compilation. Les cases du jalon complet restent ouvertes pour les autres thèmes. Les thèmes B à I, le choix entre plusieurs thèmes et les comparaisons entre dispositions attendent les itérations suivantes. Les jalons 6 et 7 restent hors périmètre.
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
