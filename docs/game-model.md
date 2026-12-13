@@ -161,6 +161,12 @@ Dans `intentionRules(effect, roundRules(actions, effect, next))`, la [ronde](../
 
 Le [décompte](../src/lib/engine/contest.ts) fige les présences et les Influences et libère les mises. Le cadre automatique `offer` vérifie chaque bénéfice à son arrivée au sommet de la pile. Son champ `actor` désigne le bénéficiaire potentiel. Seuls les cadres `winner` et `community` ouvrent le choix d’accepter ou de refuser. L’exécuteur applique l’effet à l’état reçu lors de l’acceptation, où la Communauté éventuelle est déjà marquée comme utilisée. Après le dernier Lieu occupé, le moteur délègue `endTurn` à `next` (3.11).
 
+### Premiers bénéfices et Célébration (3.7)
+
+`createDecisionEngine(placeRules(actions, next))` utilise les mêmes [bénéfices](../src/lib/engine/places.ts) en Prière, pour le vainqueur et pour les Communautés. Les Ruines, les Taudis, le Forum et le Marché appliquent leur effet dès l’acceptation. Aux Temples, `pick` choisit la variante `gain` ou `upgrade`. Seule la hausse demande ensuite un `pick` de champ `piece`. La sélection conserve son origine et reprend les transactions ou la résolution après le dernier choix.
+
+À la création de partie et après la remise à zéro d’un tour, `openTurn` prépare la file d’Intention et propose la [Célébration](../src/lib/engine/supremacy.ts) au seul détenteur éligible. Le Forum date chaque nouvelle acquisition du tour courant. Le siège qui a célébré reste mémorisé indépendamment du détenteur de la carte. Les réponses imposées suivent leurs propres files.
+
 ## Déterminisme et conservation
 
 - Seed entière non signée 32 bits. Générateur xorshift32, zéro initial remplacé par 1. Pour chaque tirage appliquer en ordre XOR avec décalage gauche 13, XOR avec décalage droit logique 17, XOR avec décalage gauche 5, ramener en uint32. Seed 1 donne 270369, 67634689, 2647435461. Pour une borne b, rejeter x supérieur à b × partie entière de (4294967295 / b), prendre (x − 1) modulo b.

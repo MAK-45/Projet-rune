@@ -15,3 +15,5 @@ export {
   type PrayerEffect,
 } from './intention';
 export { roundRules, type RoundActions, type PlaceEffect } from './round';
+export { placeRules, placeEffect } from './places';
+export { openTurn } from './supremacy';

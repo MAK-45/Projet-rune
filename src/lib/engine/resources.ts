@@ -85,3 +85,25 @@ export function distributeCoins(
   }
   return result;
 }
+
+// Le sommet est à l'index zéro. Les identifiants restent dans la main privée.
+export function drawCards(
+  state: GameState,
+  seat: Seat,
+  family: 'miracle' | 'intrigue',
+  count: number,
+) {
+  const pile = state.piles[family];
+  if (!valid(count) || !pile.length) return null;
+  const players = state.players.slice();
+  const player = players[seat];
+  players[seat] = {
+    ...player,
+    hand: [...player.hand, ...pile.slice(0, count)],
+  };
+  return {
+    ...state,
+    players,
+    piles: { ...state.piles, [family]: pile.slice(count) },
+  };
+}

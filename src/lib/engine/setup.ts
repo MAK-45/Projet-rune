@@ -1,3 +1,4 @@
+import { openTurn } from './supremacy';
 import { getCatalog } from './catalog';
 import { assertConfig, assertInvariants } from './invariants';
 import { Rng } from './rng';
@@ -52,7 +53,6 @@ export function createGame(config: Config): GameState {
         : best,
     0,
   ) as Seat;
-  const queue = players.map((_, i) => ((first + i) % players.length) as Seat);
 
   function deal(cards: readonly { id: string }[]) {
     return rng.shuffle(cards.map((c) => c.id).sort());
@@ -60,7 +60,7 @@ export function createGame(config: Config): GameState {
   const miracle = deal(data.miracles);
   const [a, b, c, ...privilege] = deal(data.privileges);
   const intrigue = deal(data.intrigues);
-  const state: GameState = {
+  const state = openTurn({
     config: {
       seed,
       rules,
@@ -79,9 +79,9 @@ export function createGame(config: Config): GameState {
     market: [a, b, c],
     supremacy: null,
     contest: null,
-    stack: [{ kind: 'intention', queue }],
+    stack: [],
     outcome: null,
-  };
+  });
   assertInvariants(state);
   return state;
 }
