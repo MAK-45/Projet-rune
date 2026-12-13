@@ -167,6 +167,12 @@ Le [décompte](../src/lib/engine/contest.ts) fige les présences et les Influenc
 
 À la création de partie et après la remise à zéro d’un tour, `openTurn` prépare la file d’Intention et propose la [Célébration](../src/lib/engine/supremacy.ts) au seul détenteur éligible. Le Forum date chaque nouvelle acquisition du tour courant. Le siège qui a célébré reste mémorisé indépendamment du détenteur de la carte. Les réponses imposées suivent leurs propres files.
 
+### Bas-fonds (3.8)
+
+En Prière, après une victoire ou par Communauté, les [Bas-fonds](../src/lib/engine/stakes.ts) demandent deux choix. Le premier `pick` de champ `piece` conserve l’identifiant du Prêtre dans la sélection privée. Le second, de champ `place`, donne un numéro de 3 à 13 dans la limite du solde. Ce choix engage le paiement et le déplacement ensemble. Une collision rend immédiatement les deux Prêtres disponibles et libère les deux mises, avant la reprise de la fenêtre suivante.
+
+La mise est portée uniquement par la zone du Prêtre. Un échange sur place la préserve. Un déplacement ordinaire, un retrait ou une conversion en Autel la libère. Pour Traquenard, `claimStake` retire le porteur du Lieu actif et transfère exactement sa mise. Le décompte existant départage le contrôle, le porteur et le Calice avant de libérer la mise restante.
+
 ## Déterminisme et conservation
 
 - Seed entière non signée 32 bits. Générateur xorshift32, zéro initial remplacé par 1. Pour chaque tirage appliquer en ordre XOR avec décalage gauche 13, XOR avec décalage droit logique 17, XOR avec décalage gauche 5, ramener en uint32. Seed 1 donne 270369, 67634689, 2647435461. Pour une borne b, rejeter x supérieur à b × partie entière de (4294967295 / b), prendre (x − 1) modulo b.

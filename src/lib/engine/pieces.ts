@@ -44,6 +44,26 @@ export function ritual(
   return setZone(state, id, { kind: 'ritual' });
 }
 
+// Le déplacement libère toute mise et efface les bonus du Lieu quitté.
+// Le seuil éventuel dépend de l'effet qui provoque le déplacement.
+export function movePriest(
+  state: GameState,
+  seat: Seat,
+  id: PieceId,
+  at: Place,
+) {
+  const piece = state.pieces[id];
+  if (
+    piece?.seat !== seat ||
+    piece.zone.kind !== 'board' ||
+    !Number.isInteger(at) ||
+    at <= piece.zone.at ||
+    at > 13
+  )
+    return null;
+  return setZone(state, id, { kind: 'board', at, stake: 0, boost: 0 });
+}
+
 export function returnPriest(state: GameState, id: PieceId) {
   const zone = state.pieces[id]?.zone;
   if (zone?.kind !== 'board' && zone?.kind !== 'ritual') return null;

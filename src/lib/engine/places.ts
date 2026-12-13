@@ -4,6 +4,7 @@ import { intentionRules } from './intention';
 import { gainToken, upgrade } from './pieces';
 import { drawCards, gain } from './resources';
 import { roundRules, type RoundActions, type PlaceEffect } from './round';
+import { stakeOptions, stakePriests } from './stakes';
 import { celebrationOptions, takeSupremacy } from './supremacy';
 import type { Rules } from './transition';
 import type { GameState, Seat, Transition } from './types';
@@ -66,13 +67,17 @@ function temples(state: GameState, frame: SelectionFrame): Option[] {
 }
 
 export const placeEffect: PlaceEffect = (state, actor, at) => {
-  if (at === 5) {
-    const { canGain, targets } = templeChoices(state, actor);
-    if (!canGain && !targets.length) return null;
+  if (at === 2 || at === 5) {
+    if (at === 2) {
+      if (!stakePriests(state, actor).length) return null;
+    } else {
+      const { canGain, targets } = templeChoices(state, actor);
+      if (!canGain && !targets.length) return null;
+    }
     return (current) => {
       const frame: SelectionFrame = {
         kind: 'select',
-        id: 'L5',
+        id: 'L' + at,
         actor,
         source: { kind: current.contest ? 'takeEffect' : 'prayerEffect', at },
         picked: [],
@@ -111,6 +116,8 @@ export function placeRules(actions: RoundActions, next: Rules): Rules {
   return {
     options(state, frame, actor) {
       if (frame.kind === 'celebration') return celebrationOptions(state, actor);
+      if (frame.kind === 'select' && frame.id === 'L2')
+        return stakeOptions(state, frame);
       if (frame.kind === 'select' && frame.id === 'L5')
         return temples(state, frame);
       return rules.options(state, frame, actor);
