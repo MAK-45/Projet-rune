@@ -1,0 +1,9 @@
+.agents/
+.codex/
+.svelte-kit/
+build/
+coverage/
+package-lock.json
+docs/
+AGENTS.md
+PLAN.md

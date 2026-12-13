@@ -1,6 +1,6 @@
 # RUNE · Consignes pour Codex
 
-Projet francophone. Lire [PLAN.md](PLAN.md) et le document du jalon avant toute modification. Le dépôt démarre par une spécification. Aucun jeu ni script npm n'est encore créé.
+Projet francophone. Lire [PLAN.md](PLAN.md) et le document du jalon avant toute modification. Le socle SvelteKit est installé. Le moteur de jeu reste à développer.
 
 ## Avancer avec l'auteur
 
@@ -31,19 +31,25 @@ NODE_USE_ENV_PROXY=1 npx --yes @sveltejs/mcp@0.1.30 svelte-autofixer ./src/route
 - Les [IA](docs/ai.md), humains, simulations et [Colyseus](docs/multiplayer.md) consomment les mêmes décisions légales. Aucune règle copiée dans une vue, un bot ou le réseau. Séparer informations publiques et privées dès la première projection.
 - Vitest en Node uniquement. Pour chaque règle, inclure état → action → état attendu, frontières et interdits. Une correction de bug commence par un test de régression ou une seed reproductible. Aucun test navigateur. Multi en ligne exclusivement au dernier jalon.
 
-## Commandes prévues
+## Commandes
 
-À définir au setup avec npm, Node 24 et `package-lock.json`. Avant le setup, contrôler les liens, les tableaux et `git diff --check`. Ne pas lancer un générateur de projet avant validation du jalon 1.
+Utiliser Node 24 et npm. Sur un clone neuf, lancer `npm ci` pour installer les versions de `package-lock.json` et synchroniser SvelteKit. Vérifier aussi les liens, les tableaux et `git diff --check`.
 
 | Commande | Fonction |
 |---|---|
-| `npm install` puis `npm ci` sur clone verrouillé | Installer puis vérifier une installation reproductible |
+| `npm ci` | Installer les dépendances verrouillées |
 | `npm run dev` | Serveur de développement SvelteKit |
 | `npm run check` | Synchronisation SvelteKit, svelte-check et types stricts des scripts et tests |
 | `npm run lint` | ESLint et Prettier en vérification, hors dépendances et skills tiers |
 | `npm test` | Vitest run, suite complète sans veille |
 | `npm test -- tests/engine` | Sous-suite ciblée lorsque présente |
 | `npm run build` | Build de production |
+| `npm run preview` | Servir localement le build de production |
+
+Commandes prévues pour les prochains jalons
+
+| Commande | Fonction |
+|---|---|
 | `npm run simulate -- --games 100 --seed 1 --players 2,3,4,5 --level standard` | Campagne sans UI dès le jalon 4 |
 | `npm run replay -- fichier.json` | Rejouer une trace dès le jalon 4 |
 | `npm run server` | Colyseus, uniquement au jalon 7 |
