@@ -187,7 +187,7 @@ La Caserne vérifie les 2 Fidèles et la disponibilité d’une Foule à chaque 
 
 ### Clôture et reprise (3.11)
 
-`createDecisionEngine(placeRules())` permet d’enchaîner les tours et de rejouer le journal depuis la distribution. La ronde propose par défaut les Miracles et les Intrigues réalisables, ainsi que le passage. Les tests peuvent injecter des actions de ronde et isoler la clôture via le paramètre `next`.
+`createDecisionEngine(placeRules())` permet d’enchaîner les tours et de rejouer le journal depuis la distribution. La ronde propose par défaut les Miracles, les Intrigues et les aptitudes réalisables des runes déjà intégrées, ainsi que le passage. Les tests peuvent injecter des actions de ronde et isoler la clôture via le paramètre `next`.
 
 La [fin de tour](../src/lib/engine/endTurn.ts) examine tous les sièges, célébrant compris, après le dernier nettoyage. Si plusieurs joueurs remplissent au moins une condition, celui dont la PD actuelle est la plus élevée gagne. Le moteur consigne toutes ses voies dans `outcome`, vide la pile et émet `victory`. Le marché et les Rituels restent dans leur état final.
 
@@ -218,6 +218,14 @@ Les [réponses imposées](../src/lib/engine/responses.ts) suspendent la résolut
 Vandalisme exige au moins un Autel sur le Lieu actif et aucun sur les Lieux suivants. Il détruit tous les Autels locaux, y compris ceux en Célébration. Pour Traquenard, le choix privé `pick` de champ `piece` désigne un porteur de mise du Lieu avant l’engagement de la carte. Le joueur récupère la mise même si la banque est vide.
 
 Inquisition ne peut bloquer le même Lieu qu’une fois. Elle supprime les bénéfices, les Communautés et les aumônes, mais conserve le vainqueur pour la désignation du Premier Joueur. Prise de contrôle libère immédiatement les Prêtres du Lieu avec perte des mises et bonus locaux. Les Autels restent en place. Tant que la ronde est ouverte, même après le départ du dernier Prêtre, la dernière Prise de contrôle détermine le [vainqueur](../src/lib/engine/contest.ts) avant les mises et le Calice de clarté.
+
+### Orcus et Saturne (3.16)
+
+La [ronde](../src/lib/engine/abilities/index.ts) propose les aptitudes de la face courante. Les choix de sacrifice, de cible et de défausse restent privés jusqu’à l’engagement. Pour le Rituel des Abysses, le moteur ne propose un sacrifice que si au moins un jeton local peut ensuite être amélioré. Sanctification rend automatiquement tous les jetons disponibles et conserve le Patriarche.
+
+[Orcus](../src/lib/engine/abilities/orcus.ts) compte les Prêtres du Lieu pour le Rite d’initiation et ses seuls Prêtres disponibles pour Résurrection. Cette dernière débite les deux Fidèles même si le gain échoue (A15). Pour Momification, si la pile de Miracles est vide, le moteur exige au moins une Foule à retirer en Lumière.
+
+[Saturne](../src/lib/engine/abilities/saturne.ts) paie la Volonté de l’Ancien avant les pertes et les [dons obligatoires](../src/lib/engine/responses.ts). La file part du Premier Joueur et inclut le célébrant admissible. Seuls les détenteurs de cartes répondent. Les transferts de Privilèges et de Suprématie sont publics, les dons de main restent privés entre les deux sièges.
 
 ## Déterminisme et conservation
 

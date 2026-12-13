@@ -1,3 +1,6 @@
+import { discardableCards } from './cards';
+import { transferPrivilege } from './privileges';
+import { takeSupremacy } from './supremacy';
 import type { Option } from './actions';
 import { replaceTop } from './frames';
 import { destroyAltar } from './pieces';
@@ -26,7 +29,7 @@ export function lossOptions(state: GameState, actor: Seat): Option[] {
   }));
 }
 
-export function handGiftOptions(
+export function giftOptions(
   state: GameState,
   frame: Extract<Frame, { kind: 'give' }>,
 ): Option[] {
@@ -34,24 +37,41 @@ export function handGiftOptions(
     to,
     queue: [from, ...queue],
   } = frame;
-  return state.players[from].hand.map((card) => ({
+  const cards = frame.handOnly
+    ? state.players[from].hand
+    : discardableCards(state, from);
+  return cards.map((card) => ({
     decision: { kind: 'give', card },
     apply(current) {
-      const players = current.players.slice();
-      const donor = players[from];
-      const recipient = players[to];
-      players[from] = {
-        ...donor,
-        hand: donor.hand.filter((id) => id !== card),
-      };
-      players[to] = { ...recipient, hand: [...recipient.hand, card] };
-      const next = { ...current, players };
+      const hidden = current.players[from].hand.includes(card);
+      let next: GameState | null;
+      if (hidden) {
+        const players = current.players.slice();
+        const donor = players[from];
+        const recipient = players[to];
+        players[from] = {
+          ...donor,
+          hand: donor.hand.filter((id) => id !== card),
+        };
+        players[to] = { ...recipient, hand: [...recipient.hand, card] };
+        next = { ...current, players };
+      } else {
+        next =
+          card === 'SUP'
+            ? takeSupremacy(current, to)
+            : transferPrivilege(current, from, to, card);
+        if (!next) throw new Error('Don impossible');
+      }
       return {
         state: queue.length
           ? replaceTop(next, { ...frame, queue })
           : replaceTop(next),
         events: [
-          { code: 'give', values: [from, to, card], audience: [from, to] },
+          {
+            code: 'give',
+            values: [from, to, card],
+            audience: hidden ? [from, to] : 'public',
+          },
         ],
       };
     },
