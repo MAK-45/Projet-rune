@@ -5,6 +5,7 @@
   import type { Screen } from '$lib/ui/controller';
   import type { Action } from '$lib/engine';
   import type { Cue } from '$lib/ui/storage';
+  import TurnBar from '$lib/ui/TurnBar.svelte';
   import Board from '$lib/ui/Board.svelte';
   import PassScreen from '$lib/ui/PassScreen.svelte';
   import SessionEnd from '$lib/ui/SessionEnd.svelte';
@@ -34,9 +35,13 @@
   }
   function submit(a: Action) {
     if (moment || !screen || screen.covered) return;
+    advance(() => table.submit(a));
+  }
+  function advance(move: () => Screen | null) {
+    if (!screen || moment) return;
     const revision = screen.view.revision;
     try {
-      screen = table.submit(a);
+      screen = move();
       const recent = screen?.log.filter((e) => e.revision > revision) ?? [];
       if (
         !document.documentElement.classList.contains('still') &&
@@ -75,6 +80,15 @@
   <div style={variables(screen.theme)}>
     {#if screen.view.outcome}
       <SessionEnd {screen} />
+    {:else if screen.bot}
+      {@const turn = screen.bot}
+      {#if !problem}{#key turn.revision}
+          <TurnBar
+            {screen}
+            {turn}
+            play={() => advance(() => table.playBot(turn))}
+          />
+        {/key}{/if}
     {:else if screen.covered}
       <PassScreen
         {screen}

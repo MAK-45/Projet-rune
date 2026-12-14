@@ -1,3 +1,4 @@
+import { decide } from './botController';
 import {
   createGame,
   engine,
@@ -90,10 +91,43 @@ export class Table {
     const top = this.#save?.state.stack.at(-1);
     return top ? currentActor(top) : undefined;
   }
+  #bot() {
+    const actor = this.#actor();
+    if (actor === undefined) return null;
+    const player = this.#save?.participants?.[actor];
+    if (!player || player.role === 'human') return null;
+    return {
+      actor,
+      role: player.role,
+      revision: this.#save!.state.revision,
+      game: this.#save!.id,
+    };
+  }
+  playBot(turn: NonNullable<ReturnType<Table['read']>>['bot']) {
+    const current = this.#bot();
+    if (
+      !turn ||
+      !current ||
+      turn.game !== current.game ||
+      turn.revision !== current.revision ||
+      turn.actor !== current.actor
+    )
+      throw new Error('Tour IA périmé.');
+    const save = this.#save!;
+    const { action, updated } = decide(
+      save.state,
+      save.participants!,
+      current.actor,
+    );
+    this.#step(action, updated);
+    this.#automatic();
+    return this.read();
+  }
   read() {
     const save = this.#save;
     if (!save) return null;
     const actor = this.#actor();
+    const bot = this.#bot();
     let theme = themeFor();
     try {
       theme = preference(this.#store(), save.id, this.#viewer ?? undefined);
@@ -105,8 +139,10 @@ export class Table {
       log: save.log,
       visited: save.visited,
       theme,
-      view: viewFor(save.state, this.#viewer),
-      covered: actor !== undefined && this.#viewer === null,
+      bot,
+      solo: save.participants?.filter((p) => p.role === 'human').length === 1,
+      view: viewFor(save.state, bot ? null : this.#viewer),
+      covered: !bot && actor !== undefined && this.#viewer === null,
       warning: this.#warning,
     };
   }
@@ -115,16 +151,18 @@ export class Table {
     return this.read();
   }
   reveal(actor: Seat) {
-    if (this.#actor() !== actor) throw new Error('Ce siège ne joue plus.');
+    if (this.#bot() || this.#actor() !== actor)
+      throw new Error('Ce siège ne joue plus.');
     this.#viewer = actor;
     return this.read();
   }
-  #step(action: Action) {
+  #step(action: Action, seats = this.#save?.participants) {
     const save = this.#save!;
     const { state, events } = engine.transition(save.state, action);
     const { entry, visited } = record(save.state, state, events, save.names);
     this.#save = {
       ...save,
+      participants: seats,
       state,
       log: entry.lines.length ? [...save.log, entry] : save.log,
       visited:
@@ -140,6 +178,7 @@ export class Table {
       if (++count > 1000) throw new Error('Trop de décisions automatiques');
       this.#step(options[0]);
     }
+    if (!this.#bot() && this.#actor() !== this.#viewer) this.#viewer = null;
   }
   submit(action: Action) {
     const save = this.#save;
@@ -151,7 +190,6 @@ export class Table {
       throw new Error('Cette décision n’est plus disponible.');
     this.#step(action);
     this.#automatic();
-    if (this.#actor() !== this.#viewer) this.#viewer = null;
     return this.read();
   }
 }

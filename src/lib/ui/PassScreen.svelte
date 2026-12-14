@@ -32,12 +32,16 @@
       </div>
     {/if}
     <img class="avatar" src={portrait(p.rune)} alt="" />
-    <div class="divider eyebrow">Passez l’écran à</div>
+    <div class="divider eyebrow">
+      {screen.solo ? 'À vous de jouer' : 'Passez l’écran à'}
+    </div>
     <h1>{screen.names[actor]}</h1>
     <p>{colors[p.color].symbol} {p.rune} · {p.power} PD</p>
     <p class="line muted"><Lock size={16} /> Main masquée</p>
     <button class="primary full" onclick={reveal}
-      >Je suis {screen.names[actor]}</button
+      >{screen.solo
+        ? 'Afficher ma main'
+        : 'Je suis ' + screen.names[actor]}</button
     >
     <a href={resolve('/')} class="gold">Accueil</a>
   </section>

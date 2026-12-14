@@ -163,6 +163,21 @@
       </article>
     {/each}
     <details>
+      <summary>Comment jouent les IA ?</summary>
+      <p class="muted">
+        <strong>Facile</strong> · L’IA choisit au hasard une fois sur quatre. Sinon,
+        elle joue comme au niveau moyen.
+      </p>
+      <p class="muted">
+        <strong>Moyen</strong> · L’IA évalue les gains et les coûts visibles de chaque
+        action.
+      </p>
+      <p class="muted">
+        <strong>Difficile</strong> · L’IA tient aussi compte des menaces de victoire
+        et des ressources à conserver.
+      </p>
+    </details>
+    <details>
       <summary>Ordre de jeu et graine</summary>
       <p class="muted">
         La plus forte Puissance Divine (PD) commence. L’ordre suit ensuite les

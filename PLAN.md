@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 à 4 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé le thème A du jalon 5, Tablettes d’obsidienne. La [version HTML autonome](docs/RUNE.html) est incluse sur `new_2`.
+**Jalons 1 à 4 et 6 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé le thème A du jalon 5, Tablettes d’obsidienne. La [version HTML autonome](docs/RUNE.html) est incluse sur `new_2`.
 
 ## Mode d'emploi
 
@@ -111,7 +111,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 ## 5 · Humains sur le même appareil
 
-**Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. L’auteur a validé cette première livraison le 13 décembre 2026 après 590 tests réussis, contrôle de types, lint et compilation. Les cases du jalon complet restent ouvertes pour les autres thèmes. Les thèmes B à I, le choix entre plusieurs thèmes et les comparaisons entre dispositions attendent les itérations suivantes. Les jalons 6 et 7 restent hors périmètre.
+**Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. L’auteur a validé cette première livraison le 13 décembre 2026 après 590 tests réussis, contrôle de types, lint et compilation. Les cases du jalon complet restent ouvertes pour les autres thèmes. Les thèmes B à I, le choix entre plusieurs thèmes et les comparaisons entre dispositions attendent les itérations suivantes. Les jalons 6 et 7 étaient hors périmètre de cette livraison.
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
@@ -123,10 +123,16 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 ## 6 · IA dans l'interface
 
+L’auteur a validé le 14 décembre 2026 l’enchaînement des deux étapes sur Obsidienne avec [trois difficultés par IA](docs/ai.md). Les autres thèmes restent au jalon 5.
+
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
-| ☐ 6.1 Composer une table mixte | U `SeatEditor.svelte`, `session.ts`, `tests/ui/seats.test.ts`. Choisir les profils par siège. | UI04, de 1 à 4 IA, au moins un humain, accès à tous les effectifs. |
-| ☐ 6.2 Enchaîner les décisions | U `botController.ts`, `TurnBar.svelte`, `tests/ui/mixed.test.ts`. Attendre les réponses humaines, masquer les mains IA et reprendre les flux sauvegardés. | BOT01–02, UI03–04 et TH10. Duel solo complet et table mixte avec don croisé, sans double envoi. |
+| ☑ 6.1 Composer une table mixte | U `SeatEditor.svelte`, `session.ts`, `tests/ui/seats.test.ts`. Choisir les profils par siège. | UI04, de 1 à 4 IA, au moins un humain, accès à tous les effectifs. |
+| ☑ 6.2 Enchaîner les décisions | U `botController.ts`, `TurnBar.svelte`, `tests/ui/mixed.test.ts`. Attendre les réponses humaines, masquer les mains IA et reprendre les flux sauvegardés. | BOT01–02, UI03–04 et TH10. Duel solo complet et table mixte avec don croisé, sans double envoi. |
+
+**6.1 · 14 décembre 2026.** Validation de l’auteur pour les tables solo et mixtes. Les 595 tests, le contrôle des types, le lint et la compilation passent sur `225396e`. Chaque siège accepte un humain ou une IA facile, moyenne ou difficile, avec au moins un humain.
+
+**6.2 · 14 décembre 2026.** Validation de l’auteur pour l’enchaînement automatique. Les 603 tests, le contrôle des types, le lint, la compilation et les contrôles Svelte passent. Six parties complètes avec reprise donnent le même état final que la simulation, dont un duel par difficulté et une partie contre quatre IA. Le don croisé vérifie la confidentialité et l’arrêt sur une réponse humaine. TH10 vérifie la stabilité du thème Obsidienne. La variante Astrale attend ce thème au jalon 5.
 
 ## 7 · Colyseus, dernier jalon
 

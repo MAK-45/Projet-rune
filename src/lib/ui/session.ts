@@ -17,6 +17,7 @@ export function validTable(players: Participant[], count: number) {
     players.every(
       (p) =>
         p &&
+        typeof p.role === 'string' &&
         Object.hasOwn(labels, p.role) &&
         (p.role === 'human' ||
           (Number.isInteger(p.rng) && p.rng >= 0 && p.rng <= 0xffffffff)),

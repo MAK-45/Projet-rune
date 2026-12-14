@@ -31,3 +31,16 @@ it('exige un humain et refuse les profils ou flux invalides', () => {
     false,
   );
 });
+it('rejette une sauvegarde IA dont le flux est manquant', () => {
+  const store = memory();
+  const rows = seats(2);
+  rows[0].role = 'expert';
+  const { config, names, roles } = configure(rows, '7', () => 7);
+  new Table(() => store).start(config, names, 'bad', roles);
+  const save = JSON.parse(store.getItem(key)!);
+  delete save.participants[0].rng;
+  store.setItem(key, JSON.stringify(save));
+  const restored = new Table(() => store);
+  expect(restored.load()).toBeNull();
+  expect(restored.warning).toMatch(/Sauvegarde incompatible/);
+});

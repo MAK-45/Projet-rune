@@ -6,6 +6,20 @@ Un adaptateur local, le simulateur ou le serveur appelle `chooseAction(view, opt
 
 L'IA reçoit sa projection privée et ses options, sans seed de partie, ordre des piles ni cartes adverses. Les scores utilisent uniquement des conséquences visibles fournies par les sélecteurs du moteur. Une pioche inconnue est évaluée en quantité. Les informations visibles identiques avec le même générateur IA doivent donner le même choix. Ne jamais demander au moteur complet de révéler le futur pour noter une option.
 
+## Jouer sur le même appareil
+
+Dans **Nouvelle partie**, choisir de deux à cinq sièges. Chaque siège est humain par défaut. Pour jouer seul, garder un siège humain et sélectionner une difficulté pour chaque adversaire. Les tables mixtes peuvent réunir plusieurs humains et des IA de niveaux différents.
+
+| Choix affiché | Politique |
+|---|---|
+| IA · Facile | `easy` |
+| IA · Moyen | `standard` |
+| IA · Difficile | `expert` |
+
+La difficulté ne change ni les règles ni les ressources de départ. Le profil aléatoire reste réservé au diagnostic. La sauvegarde locale conserve le profil et l’état du générateur de chaque IA avec la révision du moteur. Les anciennes sauvegardes sans profils sont des parties entre humains.
+
+Pendant une décision automatique, l’écran présente le joueur actif et le dernier événement public. La partie attend chaque réponse humaine, même au milieu d’un effet. Au retour dans l’application, la main humaine reste masquée jusqu’à confirmation.
+
 ## Profils proposés
 
 - **Aléatoire de diagnostic** — uniforme sur les options légales dans l'ordre canonique, utile pour trouver les interactions rares. Pas de garantie de victoire rapide.
