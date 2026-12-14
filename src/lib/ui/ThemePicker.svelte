@@ -1,5 +1,6 @@
 <script lang="ts">
   import { themes, variables } from './themes/registry';
+  import { vignette } from './layouts/atlas';
   import { placeArt } from './library';
   let {
     current,
@@ -26,7 +27,9 @@
     >
       <span
         class={['port', { paperArt: theme.scheme === 'light' }]}
-        style:background-image={'url(' + placeArt(9, theme) + ')'}
+        style={theme.layout === 'list'
+          ? vignette(9)
+          : 'background-image:url(' + placeArt(9, theme) + ')'}
       ></span>
       <span class="caption"
         ><b>09 · Le Port</b> <span>▲ Mars 1 · ≈ Vous 2</span></span
@@ -76,7 +79,7 @@
     background: center 54% / cover;
   }
   .paperArt {
-    filter: sepia(0.84) contrast(0.86) brightness(1.16);
+    border-bottom: 3px double var(--accent);
   }
   .caption {
     display: flex;

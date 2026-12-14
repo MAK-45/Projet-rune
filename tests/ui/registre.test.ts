@@ -7,11 +7,14 @@ import { Table } from '../../src/lib/ui/controller';
 import { configure, seats } from '../../src/lib/ui/setup';
 import { board, atAction } from '../../src/lib/ui/board';
 import { key } from '../../src/lib/ui/storage';
-import { placeArt, locations } from '../../src/lib/ui/library';
+import { locations } from '../../src/lib/ui/library';
 import { themeFor } from '../../src/lib/ui/themes/registry';
 import Board from '../../src/lib/ui/Board.svelte';
 import List from '../../src/lib/ui/layouts/List.svelte';
-import Grid from '../../src/lib/ui/layouts/Grid.svelte';
+import Atlas from '../../src/lib/ui/layouts/Atlas.svelte';
+import { sites } from '../../src/lib/ui/layouts/atlas';
+import { createGame } from '../../src/lib/engine';
+import Dispatch from '../../src/lib/ui/layouts/Dispatch.svelte';
 import ThemePicker from '../../src/lib/ui/ThemePicker.svelte';
 import Moment from '../../src/lib/ui/Moment.svelte';
 const noop = () => {};
@@ -61,7 +64,7 @@ it('TH05 carte et registre montrent les treize lieux, les mêmes cibles et les f
     selected: 9 as const,
     choose: noop,
   };
-  const map = render(Grid, { props }).body;
+  const map = render(Atlas, { props }).body;
   const list = render(List, { props }).body;
   const targets = (body: string) =>
     Array.from(
@@ -72,8 +75,7 @@ it('TH05 carte et registre montrent les treize lieux, les mêmes cibles et les f
   expect(targets(list)).toEqual(targets(map));
   expect(list).toContain('Vous 0 → 2');
   for (const body of [map, list]) {
-    for (const at of locations)
-      expect(body).toContain(placeArt(at, screen.theme));
+    for (const at of locations) expect(body).toContain('data-at="' + at + '"');
     expect(body).toContain('Sam influence 1');
     expect(body).not.toContain('I2a');
   }
@@ -82,7 +84,11 @@ it('TH05 carte et registre montrent les treize lieux, les mêmes cibles et les f
       props: { screen, cover: noop, submit: noop, ledger },
     }).body;
     expect(body).toContain('Vue d’ensemble');
-    expect(body).toContain(ledger ? 'Carte des 13 lieux' : 'Registre');
+    expect(body).toContain('Plan des treize lieux');
+    expect(body).toContain('Registre des lieux');
+    expect(body).not.toContain('class="board ');
+    expect(body).toContain('Repérer Sam');
+    expect(body).toContain('Agrandir le plateau');
   }
   expect(store.getItem(key)).toBe(before);
 });
@@ -99,6 +105,9 @@ it('TH07–09 le rideau et le changement de thème ne modifient ni la main ni la
   expect(next.view.hand).toEqual([]);
   expect(next.theme.id).toBe('registre');
   const cue = next.log.at(-1)!.cues[0];
+  expect(
+    render(Dispatch, { props: { cue, screen: next, skip: noop } }).body,
+  ).toContain('stampInk');
   expect(render(Moment, { props: { cue, skip: noop } }).body).toContain(
     'Passer l’animation',
   );
@@ -122,4 +131,35 @@ it('TH09 le choix reste en mémoire sans stockage local', () => {
   expect(table.setSeatTheme('obsidienne')!.theme.id).toBe('obsidienne');
   expect(table.setSeatTheme(null)!.theme.id).toBe('registre');
   expect(table.warning).toContain('Stockage indisponible');
+});
+it('les 13 repères restent distincts sur la plus petite planche dans un panneau mobile', () => {
+  const width = 274,
+    height = 380;
+  for (const at of locations) {
+    const [x, y] = sites[at];
+    expect(Math.min(x, 100 - x)).toBeGreaterThanOrEqual(15);
+    expect((Math.min(y, 100 - y) * height) / 100).toBeGreaterThanOrEqual(24);
+    for (const other of locations.filter((n) => n < at)) {
+      const [u, v] = sites[other];
+      expect(
+        (Math.abs(u - x) * width) / 100 >= width * 0.3 + 8 ||
+          (Math.abs(v - y) * height) / 100 >= 56,
+      ).toBe(true);
+    }
+  }
+});
+it('le Forum garde les cinq forces visibles pendant le repérage', () => {
+  const state = createGame(
+    config(['Mercure', 'Mars', 'Fortuna', 'Minerve', 'Saturne']),
+  );
+  for (const i of [0, 1, 2, 3, 4] as const) place(state, `${i}:1:a`, 4);
+  const { table } = fixture(state);
+  const screen = table.setSeatTheme('registre')!;
+  const tiles = board(screen.view, screen.names, []);
+  const { body } = render(Atlas, {
+    props: { tiles, screen, overview: true, track: 2 },
+  });
+  expect(tiles[3].people).toHaveLength(5);
+  expect(body).toContain('highlight');
+  for (const name of screen.names) expect(body).toContain(name + ' influence ');
 });

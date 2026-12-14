@@ -5,7 +5,8 @@
   import { playable, atAction, projection, type Tile } from '../board';
   import type { Screen } from '../controller';
   import type { Place } from '../../engine/types';
-  import { where, placeArt, data } from '../library';
+  import { vignette } from './atlas';
+  import { where, data } from '../library';
   import { effects } from '../descriptions';
   let {
     screen,
@@ -77,7 +78,7 @@
       onclick={() => choose(at)}
       {@attach register(at, open)}
     >
-      <img src={placeArt(at, screen.theme)} alt="" />
+      <span class="engraving" style={vignette(at)}></span>
       <b class="number">{String(at).padStart(2, '0')}</b>
       <span class="copy">
         <strong>{where(at)}</strong>
@@ -107,7 +108,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
     position: sticky;
-    top: 48px;
+    top: 0;
     z-index: 2;
     background: var(--base);
     padding: 6px 0;
@@ -124,7 +125,7 @@
     padding: 10px 5px;
     text-align: left;
     border-bottom: 1px solid var(--line);
-    scroll-margin-top: 116px;
+    scroll-margin-top: 68px;
     position: relative;
   }
   .number {
@@ -133,7 +134,7 @@
     grid-row: 1;
     grid-column: 1;
   }
-  img {
+  .engraving {
     width: 44px;
     height: 44px;
     object-fit: cover;
@@ -141,7 +142,7 @@
     border: 1px solid var(--border);
     grid-column: 2;
     grid-row: 1;
-    filter: sepia(0.78) contrast(0.9);
+    box-shadow: inset 0 0 0 2px var(--base);
   }
   .copy {
     display: grid;
@@ -174,7 +175,7 @@
     background: var(--ink);
     animation: arrive 0.18s;
   }
-  .open img {
+  .open .engraving {
     width: calc(100% + 20px);
     margin: 0 -10px;
     height: clamp(72px, 13svh, 150px);

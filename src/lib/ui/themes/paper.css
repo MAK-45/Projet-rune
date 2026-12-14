@@ -1,3 +1,6 @@
+:root {
+  --atlas: url('./packs/registre/cite.webp');
+}
 /* Le fond, les encres et les filets suivent la palette de la page active. */
 .skin[data-scheme='light'] {
   --gold: var(--accent);
@@ -167,161 +170,116 @@
     border-color: var(--accent);
   }
 
-  /* Une gravure, un numéro et les sceaux des joueurs par lieu. */
-  & .board .place {
-    background: var(--surface);
-    color: var(--text);
-    border-color: var(--border);
-    box-shadow: 0 2px 3px #57341120;
-    border-radius: 5px;
+  & .transfer {
+    background:
+      linear-gradient(#102f2f47, #102f2f91),
+      var(--atlas) center/cover;
   }
-  & .board .place:before {
-    filter: sepia(0.8) saturate(0.78) contrast(0.92) brightness(1.12);
-  }
-  & .board .place:after {
-    background: linear-gradient(
-      transparent 25%,
-      #faf3e266 48%,
-      #faf3e2f5 80%,
-      var(--base)
-    );
-  }
-  & .board .place:last-child:after {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      #faf3e2ed 32% 68%,
-      transparent
-    );
-  }
-  & .board .place.past:before,
-  & .board .place:has(.top svg):before {
-    filter: grayscale(0.85) sepia(0.35);
-    opacity: 0.62;
-  }
-  & .board .label {
-    font-family: var(--title);
-    text-shadow: 0 1px 2px var(--base);
-  }
-  & .board .top {
-    color: var(--accent);
-  }
-  & .board .top :is(b, strong, svg) {
-    color: inherit;
-    background: var(--ink);
-    box-shadow: 0 1px 4px #46170245;
-  }
-  & .board .place.target {
-    border-color: var(--target);
-    border-width: 2px;
-  }
-  & .board .place.target .top b {
-    background: var(--target);
-    color: var(--ink);
-  }
-  & .board .place:is(.chosen, .active) {
-    outline-color: var(--target);
-    box-shadow: 0 0 0 3px #0064522e;
-    color: var(--target);
-  }
-  & .board .place.active .top strong {
-    color: var(--ink);
-    background: var(--accent);
-  }
-  & .board .place.tracked {
-    outline: 3px solid var(--track);
-  }
-  & .board .place:focus-visible {
-    outline-color: var(--focus);
-  }
-  & .board .presence {
-    background: var(--ink);
-    border-left: 3px solid var(--tone);
-    box-shadow: 0 1px 3px #52330d44;
-  }
-  & .board .presence strong {
-    color: inherit;
-  }
-  & .board .presence.marked {
-    background: var(--tone);
-    color: var(--ink);
-  }
-  & .board .place:last-child .label {
-    background: var(--base);
-    padding: 2px 10px;
-    border-radius: 3px;
-  }
-  & .veil {
-    background: #3d241987;
-  }
-  & .flash {
-    background-blend-mode: screen, normal;
-    background-color: #f6e8cb;
-    box-shadow: 0 5px 42px #43261055;
-    border: 4px double var(--accent);
-  }
-  & .flash strong,
-  & .flash span {
-    background: var(--base);
-    text-shadow: none;
-    padding: 3px 9px;
-    border-radius: 3px;
-  }
-  & .flash strong {
-    font-family: var(--title);
-  }
-  & .flash button {
-    background: var(--base);
-    padding: 0 12px;
-    border-radius: 5px;
-  }
-  & .seal {
-    background: var(--base);
-    box-shadow: var(--stamp);
-  }
-  & .flash i {
-    box-shadow: 0 0 6px var(--accent);
-  }
-  &.game main[style],
-  &.game main.center,
-  &.setup main {
+  & .transfer section {
+    padding: 24px 18px 10px;
     background: var(--paper);
+    border: 7px double #886335;
+    box-shadow: 0 12px 50px #16120480;
+  }
+  & .transfer .avatar {
+    width: 76px;
+    height: 76px;
+  }
+  &.setup main {
+    background:
+      linear-gradient(#103d3b88, #103d3bde),
+      var(--atlas) center / cover fixed;
+    padding-bottom: 24px;
+  }
+  &.setup header {
+    background: #103d3b;
+    color: #ffdf98;
+  }
+  &.setup header a {
+    color: inherit;
+  }
+  &.setup section {
+    background: var(--paper);
+    border: 5px double var(--border);
+    margin-top: 16px;
   }
   &.setup .center {
     text-shadow: none;
   }
+  &.setup article {
+    background: transparent;
+    border-radius: 0;
+    border: 0;
+    border-left: 4px solid var(--tone);
+    border-top: 1px solid var(--line);
+  }
   &.setup footer {
     background: var(--base);
   }
-  &.home main {
-    background: var(--paper);
+  & .desk .dock {
+    gap: 4px;
   }
-  &.home .art {
-    background: url('/obsidienne/city.webp') center 32% / cover;
-    bottom: 40%;
-    filter: sepia(0.88) contrast(0.85);
-    mask-image: linear-gradient(black 36%, transparent 100%);
-  }
-  &.home .art:after {
-    background: #d89f5030;
-    box-shadow: none;
-  }
-  &.home h1 {
-    color: var(--accent);
-    background: none;
-    filter: none;
-    text-shadow: 0 2px var(--ink);
-  }
-  &.home .subtitle,
-  &.home nav button {
-    color: var(--text);
-    text-shadow: none;
-  }
-  &.home .enter {
-    background: var(--target);
+  & .desk .token {
+    background: var(--tone);
     color: var(--ink);
+    border: 3px double var(--ink);
+    box-shadow:
+      0 2px 0 #411c15,
+      0 3px 4px #39230c52;
   }
-  &.home .enter:before {
-    border-color: #f5e8ce88;
+  & .desk .token[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--target);
+    border: 3px solid var(--target);
+    box-shadow:
+      inset 0 0 0 2px var(--ink),
+      inset 0 0 0 3px var(--target);
+  }
+  & .desk .token:disabled {
+    background: var(--muted);
+    opacity: 0.56;
+  }
+  & .desk .token:focus-visible {
+    outline-color: var(--ink);
+  }
+  & .desk .primary {
+    border-radius: 0;
+    background: #103d3b;
+    border: 4px double #e8c788;
+  }
+  & .desk .primary:disabled {
+    background: #e2d4b8;
+    border-color: #967950;
+  }
+  & .desk .secondary {
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 0;
+  }
+  & .desk .dock > .line:last-child {
+    position: sticky;
+    bottom: 0;
+    background: var(--base);
+    z-index: 2;
+  }
+  & .desk .impact {
+    border-block: 1px solid var(--line);
+  }
+  & .desk .who strong {
+    font-family: var(--title);
+  }
+  & .desk .who img {
+    width: 32px;
+    height: 32px;
+  }
+  & .desk .hand {
+    color: var(--accent);
+  }
+  & .desk .who {
+    min-height: 40px;
+  }
+  & .desk .hand small {
+    display: none;
   }
 }

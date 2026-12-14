@@ -9,6 +9,7 @@
   import Board from '$lib/ui/Board.svelte';
   import PassScreen from '$lib/ui/PassScreen.svelte';
   import SessionEnd from '$lib/ui/SessionEnd.svelte';
+  import Dispatch from '$lib/ui/layouts/Dispatch.svelte';
   import Moment from '$lib/ui/Moment.svelte';
   import { variables } from '$lib/ui/themes/registry';
   const table = getTable();
@@ -84,10 +85,12 @@
   >{/if}
 {#if screen && theme}
   <div class="skin game" data-scheme={theme.scheme} style={variables(theme)}>
-    {#if moment}{#key moment}<Moment
-          cue={moment}
-          skip={stopAnimation}
-        />{/key}{:else if screen.view.outcome}
+    {#if moment}{#key moment}{#if theme.layout === 'list'}
+          <Dispatch {screen} cue={moment} skip={stopAnimation} />
+        {:else}<Moment
+            cue={moment}
+            skip={stopAnimation}
+          />{/if}{/key}{:else if screen.view.outcome}
       <SessionEnd {screen} />
     {:else if screen.bot}
       {@const turn = screen.bot}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { vignette } from './layouts/atlas';
   import { data, placeArt } from './library';
   import { effects } from './descriptions';
   import { pieceLabel, priority, type Tile } from './board';
@@ -11,7 +12,11 @@
 </script>
 
 <div class="stack">
-  <img src={placeArt(at, screen.theme)} alt="" />
+  {#if screen.theme.layout === 'list'}<div
+      class="engraving"
+      style={vignette(at)}
+    ></div>{:else}
+    <img src={placeArt(at, screen.theme)} alt="" />{/if}
   <div class="line between">
     <b class="gold">{tile.status}</b><span>Aumône · {place.alms} pièce(s)</span>
   </div>
@@ -47,6 +52,10 @@
 </div>
 
 <style>
+  .engraving {
+    aspect-ratio: 3/1;
+    border: 4px double var(--border);
+  }
   img {
     width: 100%;
     max-height: 210px;

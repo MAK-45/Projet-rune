@@ -3,6 +3,8 @@
   import { resolve } from '$app/paths';
   import type { Screen } from './controller';
   import { labels } from './session';
+  import Atlas from './layouts/Atlas.svelte';
+  import { board } from './board';
   import { portrait } from './library';
   let {
     screen,
@@ -27,18 +29,56 @@
 </script>
 
 <svelte:document onvisibilitychange={schedule} />
-<main class="center stack">
-  <div class="eyebrow divider">
-    Tour {screen.view.turn} · {labels[turn.role]}
+{#if screen.theme.layout === 'list'}
+  <div class="watch">
+    <div inert>
+      <Atlas
+        {screen}
+        tiles={board(screen.view, screen.names, screen.visited)}
+        overview
+      />
+    </div>
+    <section class="center">
+      <div class="eyebrow divider">
+        Tour {screen.view.turn} · {labels[turn.role]}
+      </div>
+      <h2 aria-live="polite">{screen.names[turn.actor]} joue…</h2>
+      {#if last}<p>{last.lines.at(-1)}</p>{/if}
+      {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
+      <a class="gold" href={resolve('/')}>Accueil</a>
+    </section>
   </div>
-  <img class="avatar" src={portrait(player.rune)} alt="" />
-  <h1 aria-live="polite">{screen.names[turn.actor]} joue…</h1>
-  {#if last}<p class="muted">{last.lines.at(-1)}</p>{/if}
-  {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
-  <a class="gold" href={resolve('/')}>Accueil</a>
-</main>
+{:else}<main class="center stack">
+    <div class="eyebrow divider">
+      Tour {screen.view.turn} · {labels[turn.role]}
+    </div>
+    <img class="avatar" src={portrait(player.rune)} alt="" />
+    <h1 aria-live="polite">{screen.names[turn.actor]} joue…</h1>
+    {#if last}<p class="muted">{last.lines.at(-1)}</p>{/if}
+    {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
+    <a class="gold" href={resolve('/')}>Accueil</a>
+  </main>{/if}
 
 <style>
+  .watch {
+    background: #113836;
+    min-height: 100dvh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+  }
+  .watch > div,
+  .watch section {
+    width: min(100%, 58dvh, 680px);
+  }
+  .watch section {
+    background: var(--paper);
+    border-block: 4px double var(--border);
+    padding: 10px 14px 0;
+  }
+  .watch h2 {
+    margin-block: 5px;
+  }
   main {
     min-height: 100dvh;
     align-content: center;

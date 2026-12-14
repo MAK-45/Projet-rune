@@ -2,7 +2,7 @@
   "id": "registre",
   "name": "Registre de la cité",
   "order": 2,
-  "description": "Carte sur parchemin et registre détaillé des treize lieux.",
+  "description": "Plan gravé, sceaux d’influence et registre des treize lieux.",
   "layout": "list",
   "scheme": "light",
   "sharedArt": true,

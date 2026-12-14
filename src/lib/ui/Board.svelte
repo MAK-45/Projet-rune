@@ -29,7 +29,8 @@
   import PlayerRail from './PlayerRail.svelte';
   import PlayerSheet from './PlayerSheet.svelte';
   import PlaceSheet from './PlaceSheet.svelte';
-  import List from './layouts/List.svelte';
+  import Folio from './layouts/Folio.svelte';
+  import Atlas from './layouts/Atlas.svelte';
   import ThemePicker from './ThemePicker.svelte';
   import Grid from './layouts/Grid.svelte';
   import Sheet from './Sheet.svelte';
@@ -53,7 +54,7 @@
   } = $props();
   let v = $derived(screen.view),
     actor = $derived(v.actor!);
-  let list = $derived(screen.theme.layout === 'list' && ledger);
+  let folio = $derived(screen.theme.layout === 'list');
   let tiles = $derived(board(v, screen.names, screen.visited));
   let piece = $state<string>();
   let selected = $state<Place>();
@@ -96,7 +97,7 @@
   function choose(n: Place) {
     if (
       at === n ||
-      ((!list || v.window !== 'intention') && !atAction(v.options, n, piece))
+      ((!folio || v.window !== 'intention') && !atAction(v.options, n, piece))
     ) {
       inspecting = n;
     }
@@ -120,165 +121,170 @@
   });
 </script>
 
-<main>
-  <header class="line between">
-    <button
-      class="logo title"
-      aria-label="Menu de la partie"
-      onclick={() => (panel = 'menu')}
-      ><img alt="" src="/rune.svg" width="21" />RUNE</button
-    >
-    <div class="phase fill ellipsis" aria-live="polite">
-      Tour {v.turn} <span>◆</span>
-      {phase(v)}
-    </div>
-    <button
-      class="icon"
-      aria-label="Journal public"
-      onclick={() => (panel = 'log')}><History size={21} /></button
-    >
-    <button class="icon" aria-label="Menu" onclick={() => (panel = 'menu')}
-      ><Menu size={23} /></button
-    >
-  </header>
-  <PlayerRail {screen} player={person} all={() => (panel = 'all')} />
-  <section class="city scroll" aria-label="La cité éternelle">
-    <div class="centerpart" class:reading={list}>
-      <div class="heading line between">
-        <h2>
-          <button
-            class="title"
-            aria-label="Agrandir le plateau"
-            onclick={() => {
-              track = undefined;
-              panel = 'overview';
-            }}
-            >{screen.theme.layout === 'list'
-              ? 'Vue d’ensemble'
-              : 'La cité éternelle'}
-            <Expand size={16} /></button
-          >
-        </h2>
-        {#if screen.theme.layout === 'list'}
-          <button
-            class="gold"
-            aria-pressed={!!ledger}
-            onclick={() => (ledger = !ledger)}
-            >{ledger ? 'Carte des 13 lieux' : 'Registre'}
-            <ChevronRight size={16} /></button
-          >
-        {:else}
+{#snippet dock()}
+  <ActionDock
+    {screen}
+    {piece}
+    pick={(id) => (piece = id)}
+    {target}
+    {impact}
+    inspect={() => (panel = 'place')}
+    {ask}
+    {submit}
+    hand={() => (panel = 'hand')}
+    options={() => (panel = 'options')}
+    player={() => person(actor)}
+  />
+{/snippet}
+{#if folio}
+  <Folio
+    {screen}
+    {tiles}
+    selected={at}
+    {piece}
+    {choose}
+    {dock}
+    bind:ledger
+    bind:track
+    open={(name) => (panel = name)}
+    {person}
+  />
+{:else}
+  <main>
+    <header class="line between">
+      <button
+        class="logo title"
+        aria-label="Menu de la partie"
+        onclick={() => (panel = 'menu')}
+        ><img alt="" src="/rune.svg" width="21" />RUNE</button
+      >
+      <div class="phase fill ellipsis" aria-live="polite">
+        Tour {v.turn} <span>◆</span>
+        {phase(v)}
+      </div>
+      <button
+        class="icon"
+        aria-label="Journal public"
+        onclick={() => (panel = 'log')}><History size={21} /></button
+      >
+      <button class="icon" aria-label="Menu" onclick={() => (panel = 'menu')}
+        ><Menu size={23} /></button
+      >
+    </header>
+    <PlayerRail {screen} player={person} all={() => (panel = 'all')} />
+    <section class="city scroll" aria-label="La cité éternelle">
+      <div class="centerpart">
+        <div class="heading line between">
+          <h2>
+            <button
+              class="title"
+              aria-label="Agrandir le plateau"
+              onclick={() => {
+                track = undefined;
+                panel = 'overview';
+              }}
+              >La cité éternelle
+              <Expand size={16} /></button
+            >
+          </h2>
           <button class="eyebrow" onclick={() => (panel = 'all')}
             ><span class="ellipsis">PJ · {screen.names[v.first]}</span></button
           >
-        {/if}
+        </div>
+        <Grid {screen} {tiles} selected={at} {piece} {choose} />
       </div>
-      {#if list}<List {screen} {tiles} selected={at} {piece} {choose} />
-      {:else}<Grid {screen} {tiles} selected={at} {piece} {choose} />{/if}
-    </div>
-    <div class="side">
-      <div class="summary">
-        {#if at && tile}
-          {#key at}
-            <button class="detail" onclick={() => (panel = 'place')}>
-              <img alt="" src={placeArt(at, screen.theme)} />
-              <div class="fill">
-                <div class="line between">
-                  <h3>{where(at)}</h3>
-                  <span class="line aqua"
-                    ><User size={15} />{data.places[at].minFollowers}<Info
-                      size={16}
-                    /></span
-                  >
+      <div class="side">
+        <div class="summary">
+          {#if at && tile}
+            {#key at}
+              <button class="detail" onclick={() => (panel = 'place')}>
+                <img alt="" src={placeArt(at, screen.theme)} />
+                <div class="fill">
+                  <div class="line between">
+                    <h3>{where(at)}</h3>
+                    <span class="line aqua"
+                      ><User size={15} />{data.places[at].minFollowers}<Info
+                        size={16}
+                      /></span
+                    >
+                  </div>
+                  <p>{effects['L' + at]}</p>
+                  {#if impact}
+                    <strong class="aqua"
+                      >Influence {impact.from} → {impact.to}
+                      {impact.lead ? '· En tête' : ''}</strong
+                    >
+                    <small
+                      >Coût · {impact.paid} Fidèle · {impact.tithe} Dîme(s) · Reste
+                      {impact.followers}
+                      Fidèle(s)</small
+                    >
+                  {:else if v.window === 'intention' && !v.options.some(({ decision: d }) => d.kind === 'preach' && d.at === at)}
+                    <small class="gold">Pose indisponible après paiement.</small
+                    >
+                  {:else if tile.people.length}
+                    <p class="line wrap">
+                      {#each tile.people as p (p.seat)}<b style:color={p.tone}
+                          >{p.name} {p.influence}</b
+                        >{/each}
+                    </p>
+                  {/if}
+                  <small>Voir la fiche ›</small>
                 </div>
-                <p>{effects['L' + at]}</p>
-                {#if impact}
-                  <strong class="aqua"
-                    >Influence {impact.from} → {impact.to}
-                    {impact.lead ? '· En tête' : ''}</strong
-                  >
-                  <small
-                    >Coût · {impact.paid} Fidèle · {impact.tithe} Dîme(s) · Reste
-                    {impact.followers}
-                    Fidèle(s)</small
-                  >
-                {:else if v.window === 'intention' && !v.options.some(({ decision: d }) => d.kind === 'preach' && d.at === at)}
-                  <small class="gold">Pose indisponible après paiement.</small>
-                {:else if tile.people.length}
-                  <p class="line wrap">
-                    {#each tile.people as p (p.seat)}<b style:color={p.tone}
-                        >{p.name} {p.influence}</b
-                      >{/each}
-                  </p>
-                {/if}
-                <small>Voir la fiche ›</small>
+              </button>
+            {/key}
+          {:else}
+            <div class="empty line">
+              <img src="/rune.svg" alt="" width="26" />
+              <div class="fill">
+                <b>{hint || 'Touchez un lieu pour le consulter.'}</b>
+                <p class="muted small">Touchez un lieu pour voir son effet.</p>
               </div>
-            </button>
-          {/key}
-        {:else}
-          <div class="empty line">
-            <img src="/rune.svg" alt="" width="26" />
-            <div class="fill">
-              <b>{hint || 'Touchez un lieu pour le consulter.'}</b>
-              <p class="muted small">Touchez un lieu pour voir son effet.</p>
             </div>
-          </div>
-        {/if}
-        {#if v.contest}
-          <div class="notice">
-            <button
-              onclick={() => {
-                selected = v.contest!.at;
-                panel = 'place';
-              }}
-              class="gold"
-              >{v.contest.at}/13 · {where(v.contest.at)}
-              <ChevronRight size={16} /></button
-            >
-            <p>{priority(v, screen.names)}</p>
-            {#if result}
-              <p>
-                {result.winner === null
-                  ? 'Aucun vainqueur'
-                  : screen.names[result.winner] + ' remporte ce lieu.'}
-              </p>
-              {#each result.eligible as i (i)}<small
-                  >{screen.names[i]} · {result.influence[i]} d’influence · {v
-                    .players[i].power} PD<br /></small
-                >{/each}
-            {/if}
-          </div>
-        {/if}
-        {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
+          {/if}
+          {#if v.contest}
+            <div class="notice">
+              <button
+                onclick={() => {
+                  selected = v.contest!.at;
+                  panel = 'place';
+                }}
+                class="gold"
+                >{v.contest.at}/13 · {where(v.contest.at)}
+                <ChevronRight size={16} /></button
+              >
+              <p>{priority(v, screen.names)}</p>
+              {#if result}
+                <p>
+                  {result.winner === null
+                    ? 'Aucun vainqueur'
+                    : screen.names[result.winner] + ' remporte ce lieu.'}
+                </p>
+                {#each result.eligible as i (i)}<small
+                    >{screen.names[i]} · {result.influence[i]} d’influence · {v
+                      .players[i].power} PD<br /></small
+                  >{/each}
+              {/if}
+            </div>
+          {/if}
+          {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
+        </div>
+        <div class="links line between">
+          <button onclick={() => (panel = 'market')}
+            ><Landmark size={17} /> Palais</button
+          >
+          <button class="fill" onclick={() => (panel = 'log')}
+            ><span class="ellipsis"
+              >{screen.log.at(-1)?.lines[0] ?? 'Journal de la partie'}</span
+            ><ChevronRight size={16} /></button
+          >
+        </div>
       </div>
-      <div class="links line between">
-        <button onclick={() => (panel = 'market')}
-          ><Landmark size={17} /> Palais</button
-        >
-        <button class="fill" onclick={() => (panel = 'log')}
-          ><span class="ellipsis"
-            >{screen.log.at(-1)?.lines[0] ?? 'Journal de la partie'}</span
-          ><ChevronRight size={16} /></button
-        >
-      </div>
-    </div>
-  </section>
-  <footer class="scroll">
-    <ActionDock
-      {screen}
-      {piece}
-      pick={(id) => (piece = id)}
-      {target}
-      {impact}
-      inspect={() => (panel = 'place')}
-      {ask}
-      {submit}
-      hand={() => (panel = 'hand')}
-      options={() => (panel = 'options')}
-      player={() => person(actor)}
-    />
-  </footer>
-</main>
+    </section>
+    <footer class="scroll">
+      {@render dock()}
+    </footer>
+  </main>{/if}
 {#if pending}
   {@const action = pending}
   {@const card = optionCard(v, action)}
@@ -357,13 +363,20 @@
             {count > 1 ? 'lieux occupés' : 'lieu occupé'}
           {/if}
         </small>
-        <Grid
-          {tiles}
-          {screen}
-          overview
-          {track}
-          choose={(n) => (inspecting = n)}
-        />
+        {#if folio}<Atlas
+            {tiles}
+            {screen}
+            overview
+            {track}
+            choose={(n) => (inspecting = n)}
+          />
+        {:else}<Grid
+            {tiles}
+            {screen}
+            overview
+            {track}
+            choose={(n) => (inspecting = n)}
+          />{/if}
       </div>
     {:else if panel === 'all'}
       <div class="stack">
@@ -488,15 +501,6 @@
   .city {
     padding: 0 12px 10px;
     min-width: 0;
-  }
-  .reading .heading {
-    position: sticky;
-    top: 0;
-    background: var(--base);
-    z-index: 3;
-  }
-  .reading .heading button {
-    font-size: clamp(0.85rem, 3.8vw, 1.08rem);
   }
   .heading {
     min-height: 48px;
@@ -658,11 +662,6 @@
     main :global(aside) {
       grid-column: 1;
       grid-row: 2/4;
-    }
-    .centerpart.reading {
-      overflow: auto;
-      max-height: calc(100dvh - 112px);
-      padding-right: 5px;
     }
     .centerpart {
       grid-column: 2;

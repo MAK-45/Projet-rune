@@ -5,7 +5,7 @@
 | Identifiant stable | Nom affiché | Disposition du plateau | Accès aux treize Lieux |
 |---|---|---|---|
 | `obsidienne` | [Tablettes d'obsidienne](maquettes/A-obsidienne.png) | `grid` | Grille numérotée, détail sous la grille, Faille sur toute la largeur. |
-| `registre` | [Registre de la cité](maquettes/B-registre.png) | `list` | Carte complète à l’ouverture, puis liste continue avec raccourcis 1–3, 4–6, 7–9 et 10–13. Déplier le Lieu ciblé. |
+| `registre` | [Registre de la cité](maquettes/B-registre.png) | `list` | Plan illustré à treize repères et registre détaillé. Onglets sur téléphone, double page sur grand écran. |
 | `astrale` | [Procession astrale](maquettes/C-astrale.png) | `constellation` | Scène centrée sur un Lieu, précédent, suivant et bouton permanent « Tous les lieux ». |
 | `archipel` | [Archipel d'écume](maquettes/D-archipel.png) | `map` | Carte par secteurs, repères numérotés et index « Tous les lieux ». |
 | `arcade` | [Arcade du couchant](maquettes/E-arcade.png) | `keypad` | Pavé des treize numéros et touche d’index. |
@@ -66,7 +66,7 @@ Le répertoire `src/lib/ui/themes/` contient le schéma, le registre, les préf�
 | `id`, `name`, `description`, `order` | Identifiant ASCII stable en minuscules avec chiffres et tirets, identique au dossier et unique. Nom et résumé en français, ordre entier. Les lettres A à I sont des repères de maquette. |
 | `layout` | Identifiant d'une disposition existante. Les neuf premières sont décrites en tête du document. |
 | `scheme` | La valeur `light` applique le papier et les encres aux contrôles. Le défaut est sombre. |
-| `sharedArt` | La valeur `true` réutilise les illustrations de la grille de référence, y compris le Port de l’aperçu. |
+| `sharedArt` | La valeur `true` permet aux vues communes de réutiliser les illustrations de référence. Le plan du Registre et ses extraits utilisent la planche de la cité. |
 | `preview` | Chemin relatif vers une vignette publique de la scène du Port. |
 | `colors` | Valeurs hexadécimales pour fond, surface, texte, texte secondaire, accent, cible, texte sur cible, bordure de contrôle et focus. Hériter des signes distinctifs des joueurs. |
 | `fonts` | Familles titre et texte, replis système obligatoires. Pour une police locale supplémentaire, inclure fichiers et licence. |

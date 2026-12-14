@@ -9,6 +9,7 @@
   import Play from '@lucide/svelte/icons/play';
   import { getTable } from '$lib/ui/context';
   import Sheet from '$lib/ui/Sheet.svelte';
+  import Cover from '$lib/ui/layouts/Cover.svelte';
   import Guide from '$lib/ui/Guide.svelte';
   import ThemePicker from '$lib/ui/ThemePicker.svelte';
   import { themeFor, variables } from '$lib/ui/themes/registry';
@@ -64,45 +65,48 @@
   <link rel="preload" as="image" href="/obsidienne/city.webp" />
 </svelte:head>
 <div class="skin home" data-scheme={theme.scheme} style={variables(theme)}>
-  <main>
-    <div class="art" aria-hidden="true">
-      {#each Array.from({ length: 36 }, (_, i) => i + 1) as n (n)}
-        <i
-          style:left={((n * 37) % 100) + '%'}
-          style:bottom={((n * 41) % 65) + '%'}
-          style:animation-delay={-n * 0.8 + 's'}
-          style:animation-duration={4 + (n % 6) + 's'}
-        ></i>
-      {/each}
-    </div>
-    <button
-      class="settings"
-      aria-label="Apparence"
-      onclick={() => (page = 'settings')}><Settings size={22} /></button
-    >
-    <section class={['center', { saved: !!resume }]}>
-      <h1>RUNE</h1>
-      <div class="subtitle title divider"><span>La Cité éternelle</span></div>
-      {#if warning}<p class="warning">{warning}</p>{/if}
-      <div class="start">
-        {#if resume}
-          <a class="enter" href={resolve('/game')}
-            ><Play size={18} fill="currentColor" />{resume}</a
-          >
-          <a class="new" href={resolve('/setup')}>Nouvelle partie</a>
-        {:else}
-          <a class="enter" href={resolve('/setup')}
-            ><Play size={18} fill="currentColor" />Nouvelle partie</a
-          >
-        {/if}
+  {#if theme.layout === 'list'}
+    <Cover {resume} {warning} open={(name) => (page = name)} />
+  {:else}
+    <main>
+      <div class="art" aria-hidden="true">
+        {#each Array.from({ length: 36 }, (_, i) => i + 1) as n (n)}
+          <i
+            style:left={((n * 37) % 100) + '%'}
+            style:bottom={((n * 41) % 65) + '%'}
+            style:animation-delay={-n * 0.8 + 's'}
+            style:animation-duration={4 + (n % 6) + 's'}
+          ></i>
+        {/each}
       </div>
-      <nav aria-label="Découvrir le jeu">
-        <button onclick={() => (page = 'rules')}><Book />Règles</button>
-        <button onclick={() => (page = 'atlas')}><Landmark />Lieux</button>
-        <button onclick={() => (page = 'cards')}><Cards />Cartes</button>
-      </nav>
-    </section>
-  </main>
+      <button
+        class="settings"
+        aria-label="Apparence"
+        onclick={() => (page = 'settings')}><Settings size={22} /></button
+      >
+      <section class={['center', { saved: !!resume }]}>
+        <h1>RUNE</h1>
+        <div class="subtitle title divider"><span>La Cité éternelle</span></div>
+        {#if warning}<p class="warning">{warning}</p>{/if}
+        <div class="start">
+          {#if resume}
+            <a class="enter" href={resolve('/game')}
+              ><Play size={18} fill="currentColor" />{resume}</a
+            >
+            <a class="new" href={resolve('/setup')}>Nouvelle partie</a>
+          {:else}
+            <a class="enter" href={resolve('/setup')}
+              ><Play size={18} fill="currentColor" />Nouvelle partie</a
+            >
+          {/if}
+        </div>
+        <nav aria-label="Découvrir le jeu">
+          <button onclick={() => (page = 'rules')}><Book />Règles</button>
+          <button onclick={() => (page = 'atlas')}><Landmark />Lieux</button>
+          <button onclick={() => (page = 'cards')}><Cards />Cartes</button>
+        </nav>
+      </section>
+    </main>{/if}
   {#if page}
     <Sheet title={titles[page]} close={() => (page = null)}>
       {#if page === 'settings'}

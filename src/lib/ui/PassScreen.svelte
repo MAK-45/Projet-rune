@@ -26,7 +26,7 @@
     );
 </script>
 
-<main style:--tone={colors[p.color].tone}>
+<main class="transfer" style:--tone={colors[p.color].tone}>
   <section class="stack center">
     <h3 class="line title">
       <img src="/rune.svg" width="21" alt="" /> RUNE · Tour {screen.view.turn}
