@@ -37,6 +37,8 @@ it.each([
     expect(result.error).toBeUndefined();
     const store = memory();
     let table = new Table(() => store);
+    const theme = roles.length === 4 ? 'registre' : 'obsidienne';
+    table.setDeviceTheme(theme);
     table.start(
       settings,
       roles.map((_, i) => 'Siège ' + i),
@@ -51,7 +53,7 @@ it.each([
       screen.view.revision < trace.actions.length
     ) {
       const { actor, revision } = screen.view;
-      expect(screen.theme.id).toBe('obsidienne');
+      expect(screen.theme.id).toBe(theme);
       if (roles[actor!] === 'human') {
         expect(screen.bot).toBeNull();
         if (confirmed && roles.filter((r) => r === 'human').length === 1)

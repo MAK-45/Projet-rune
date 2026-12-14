@@ -16,6 +16,10 @@
     moment = $state.raw<Cue | null>(null);
   let ready = $state(false),
     problem = $state('');
+  let animationTheme = $state.raw<Screen['theme']>();
+  let theme = $derived(
+    moment && animationTheme ? animationTheme : screen?.theme,
+  );
   let timer: ReturnType<typeof setTimeout>;
   function stopAnimation() {
     clearTimeout(timer);
@@ -33,6 +37,10 @@
     stopAnimation();
     if (screen) screen = table.cover();
   }
+  let ledger = $state<Record<number, boolean>>({});
+  function changeTheme(id: string | null) {
+    screen = table.setSeatTheme(id);
+  }
   function submit(a: Action) {
     if (moment || !screen || screen.covered) return;
     advance(() => table.submit(a));
@@ -41,6 +49,7 @@
     if (!screen || moment) return;
     const revision = screen.view.revision;
     try {
+      animationTheme = screen.theme;
       screen = move();
       const recent = screen?.log.filter((e) => e.revision > revision) ?? [];
       if (
@@ -73,12 +82,12 @@
 {#if problem}<button class="warning full" onclick={() => (problem = '')}
     >{problem} · Fermer</button
   >{/if}
-{#if moment}{#key moment}<Moment
-      cue={moment}
-      skip={stopAnimation}
-    />{/key}{:else if screen}
-  <div style={variables(screen.theme)}>
-    {#if screen.view.outcome}
+{#if screen && theme}
+  <div class="skin game" data-scheme={theme.scheme} style={variables(theme)}>
+    {#if moment}{#key moment}<Moment
+          cue={moment}
+          skip={stopAnimation}
+        />{/key}{:else if screen.view.outcome}
       <SessionEnd {screen} />
     {:else if screen.bot}
       {@const turn = screen.bot}
@@ -91,6 +100,7 @@
         {/key}{/if}
     {:else if screen.covered}
       <PassScreen
+        {changeTheme}
         {screen}
         reveal={() => {
           if (screen?.view.actor !== undefined)
@@ -98,7 +108,13 @@
         }}
       />
     {:else}
-      {#key screen.view.revision}<Board {screen} {submit} {cover} />{/key}
+      {#key screen.view.revision}<Board
+          {screen}
+          {submit}
+          {cover}
+          {changeTheme}
+          bind:ledger={ledger[screen.view.actor!]}
+        />{/key}
     {/if}
   </div>
 {:else if ready}

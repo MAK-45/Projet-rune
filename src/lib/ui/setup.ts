@@ -3,17 +3,22 @@ import { getCatalog } from '../engine/catalog';
 import type { Config, Rune, Color } from '../engine/types';
 
 export const colors = {
-  red: { label: 'Rouge', symbol: '▲', tone: '#ff9285' },
-  blue: { label: 'Bleu', symbol: '≈', tone: '#86c8ff' },
-  yellow: { label: 'Jaune', symbol: '☀', tone: '#ffd366' },
-  green: { label: 'Vert', symbol: '❧', tone: '#84eeb5' },
-  black: { label: 'Noir', symbol: '◈', tone: '#e0d1ff' },
+  red: { label: 'Rouge', symbol: '▲', tone: 'var(--player-red, #ff9285)' },
+  blue: { label: 'Bleu', symbol: '≈', tone: 'var(--player-blue, #86c8ff)' },
+  yellow: {
+    label: 'Jaune',
+    symbol: '☀',
+    tone: 'var(--player-yellow, #ffd366)',
+  },
+  green: { label: 'Vert', symbol: '❧', tone: 'var(--player-green, #84eeb5)' },
+  black: { label: 'Noir', symbol: '◈', tone: 'var(--player-black, #e0d1ff)' },
 };
 export const runes = Object.keys(getCatalog('prototype-1').power) as Rune[];
 export type Identity = Config['seats'][number] & {
   name: string;
   id: number;
   role: Role;
+  theme: string | null;
 };
 const recommended: Record<number, Rune[]> = {
   2: ['Mercure', 'Mars'],
@@ -25,6 +30,7 @@ export function seats(count: number): Identity[] {
     id,
     name: '',
     role: 'human',
+    theme: null,
     color,
     rune: recommended[count]?.[id] ?? 'random',
   }));
@@ -72,7 +78,12 @@ export function configure(
     rules: 'prototype-1',
     seats: players.map(({ rune, color }) => ({ rune, color })),
   };
-  return { config, names: names(players), roles: players.map((p) => p.role) };
+  return {
+    config,
+    names: names(players),
+    roles: players.map((p) => p.role),
+    choices: players.map((p) => (p.role === 'human' ? p.theme : null)),
+  };
 }
 export function swapColor(players: Identity[], row: Identity, color: Color) {
   const other = players.find((p) => p.color === color);

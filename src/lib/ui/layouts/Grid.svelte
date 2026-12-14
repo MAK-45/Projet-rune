@@ -5,7 +5,7 @@
   import type { Tile } from '../board';
   import type { Place } from '../../engine/types';
   import { short, placeArt, where } from '../library';
-  import { atAction } from '../board';
+  import { playable } from '../board';
   let {
     screen,
     tiles,
@@ -24,13 +24,6 @@
     choose: (at: Place) => void;
   } = $props();
   let v = $derived(screen.view);
-  function playable(at: Place) {
-    return (
-      !!atAction(v.options, at, piece) ||
-      (!piece &&
-        v.options.some(({ decision: d }) => d.kind === 'preach' && d.at === at))
-    );
-  }
 </script>
 
 <div class={['board', { overview }]}>
@@ -38,7 +31,7 @@
     {@const at = tile.at}
     {@const tracked =
       track !== undefined && tile.people.some((p) => p.seat === track)}
-    {@const on = !overview && playable(at)}
+    {@const on = !overview && playable(v, at, piece)}
     {@const locked = !overview && v.window === 'intention' && !on}
     <button
       class={[

@@ -57,6 +57,15 @@ export function projection(view: View, action: Action) {
     tithe: s.players[actor].coins - next.players[actor].coins,
   };
 }
+export function playable(view: View, at: Place, piece?: string) {
+  return (
+    !!atAction(view.options, at, piece) ||
+    (!piece &&
+      view.options.some(
+        ({ decision: d }) => d.kind === 'preach' && d.at === at,
+      ))
+  );
+}
 export function atAction(
   options: readonly Action[],
   at: Place,

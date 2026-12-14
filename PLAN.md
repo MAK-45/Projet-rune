@@ -111,7 +111,9 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 ## 5 · Humains sur le même appareil
 
-**Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. L’auteur a validé cette première livraison le 13 décembre 2026 après 590 tests réussis, contrôle de types, lint et compilation. Les cases du jalon complet restent ouvertes pour les autres thèmes. Les thèmes B à I, le choix entre plusieurs thèmes et les comparaisons entre dispositions attendent les itérations suivantes. Les jalons 6 et 7 étaient hors périmètre de cette livraison.
+**Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. L’auteur a validé cette première livraison le 13 décembre 2026 après 590 tests réussis, contrôle de types, lint et compilation. Les cases du jalon complet restent ouvertes pour les autres thèmes. Les jalons 6 et 7 étaient hors périmètre de cette livraison.
+
+**Thème B · 14 décembre 2026.** [Registre de la cité](docs/ui-spec.md) disponible avec carte générale, repérage des joueurs, liste détaillée et animations publiques. Le choix du thème existe par appareil et par humain. Les [tests du Registre](tests/ui/registre.test.ts) vérifient les deux vues, la projection du Port, la transmission et la reprise. Les 608 tests, les types, le lint et la compilation passent. La validation visuelle de B et les thèmes C à I restent ouverts.
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|

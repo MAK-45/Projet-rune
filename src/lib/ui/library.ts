@@ -12,6 +12,8 @@ export const short = (at: Place) =>
   at === 7 ? 'Artisans' : at === 11 ? 'Quartier noble' : where(at);
 export function placeArt(at: number, theme = themeFor()) {
   if (at > 13) return '/obsidienne/lieu-' + at + '.webp';
+  // Les thèmes sans collection propre partagent les gravures de base.
+  if (theme.sharedArt) theme = themeFor();
   const file = theme.art?.[at];
   return file ? '/' + theme.id + '/' + file : '/rune.svg';
 }

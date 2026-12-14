@@ -1,5 +1,7 @@
 import type sample from './packs/obsidienne/theme.json';
 export type Theme = Omit<typeof sample, 'art'> & {
+  sharedArt?: boolean;
+  scheme?: 'light' | 'dark';
   art?: Partial<Record<number, string>>;
 };
 const image = /^[a-z0-9-]+\.(webp|png|svg)$/;
@@ -26,7 +28,11 @@ export function catalog(files: Record<string, Theme>) {
     )
       invalid('id');
     ids.add(t.id);
-    if (t.layout !== 'grid') invalid('layout');
+    if (!['grid', 'list'].includes(t.layout)) invalid('layout');
+    if (t.scheme !== undefined && !['light', 'dark'].includes(t.scheme))
+      invalid('scheme');
+    if (t.sharedArt !== undefined && typeof t.sharedArt !== 'boolean')
+      invalid('sharedArt');
     if (!Number.isInteger(t.order)) invalid('order');
     if (!t.preview || !image.test(t.preview)) invalid('preview');
     for (const [at, filename] of Object.entries(t.art ?? {})) {

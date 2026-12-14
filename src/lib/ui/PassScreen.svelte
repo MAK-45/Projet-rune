@@ -4,7 +4,18 @@
   import type { Screen } from './controller';
   import { portrait, placeArt, cardInfo } from './library';
   import { colors } from './setup';
-  let { screen, reveal }: { screen: Screen; reveal: () => void } = $props();
+  import ThemePicker from './ThemePicker.svelte';
+  import Sheet from './Sheet.svelte';
+  let picking = $state(false);
+  let {
+    screen,
+    reveal,
+    changeTheme,
+  }: {
+    screen: Screen;
+    reveal: () => void;
+    changeTheme?: (id: string | null) => void;
+  } = $props();
   let actor = $derived(screen.view.actor!),
     p = $derived(screen.view.players[actor]);
   let last = $derived(screen.log.at(-1)),
@@ -43,9 +54,24 @@
         ? 'Afficher ma main'
         : 'Je suis ' + screen.names[actor]}</button
     >
+    <button class="secondary full" onclick={() => (picking = true)}
+      >Mon thème</button
+    >
     <a href={resolve('/')} class="gold">Accueil</a>
   </section>
 </main>
+
+{#if picking}<Sheet title="Mon thème" close={() => (picking = false)}>
+    <ThemePicker
+      current={screen.choice}
+      personal
+      cancel={() => (picking = false)}
+      apply={(id) => {
+        changeTheme?.(id);
+        picking = false;
+      }}
+    />
+  </Sheet>{/if}
 
 <style>
   main {

@@ -11,13 +11,61 @@ import type { Seat } from '../engine/types';
 import { participants, type Role } from './session';
 import { record } from './log';
 import { key, restore, type Save } from './storage';
-import { preference, setPreference, type Store } from './themes/preferences';
-import { themeFor } from './themes/registry';
+import {
+  seatChoice,
+  preference,
+  setPreference,
+  type Store,
+} from './themes/preferences';
 
 export class Table {
   #save: Save | null = null;
   #viewer: Seat | null = null;
   #loaded = false;
+  #localThemes = new Map<string, string | null>();
+  #preferences: Store = {
+    getItem: (k) => {
+      if (this.#localThemes.has(k)) return this.#localThemes.get(k) ?? null;
+      try {
+        return this.#store().getItem(k);
+      } catch {
+        this.#unavailable();
+        return null;
+      }
+    },
+    setItem: (k, v) => {
+      try {
+        this.#store().setItem(k, v);
+        this.#localThemes.delete(k);
+      } catch {
+        this.#localThemes.set(k, v);
+        this.#unavailable();
+      }
+    },
+    removeItem: (k) => {
+      try {
+        this.#store().removeItem(k);
+        this.#localThemes.delete(k);
+      } catch {
+        this.#localThemes.set(k, null);
+        this.#unavailable();
+      }
+    },
+  };
+  deviceTheme() {
+    return preference(this.#preferences);
+  }
+  setDeviceTheme(id: string) {
+    setPreference(this.#preferences, id);
+    return this.deviceTheme();
+  }
+  setSeatTheme(id: string | null) {
+    const actor = this.#actor();
+    if (!this.#save || actor === undefined || this.#bot())
+      throw new Error('Aucun humain actif.');
+    setPreference(this.#preferences, id, this.#save.id, actor);
+    return this.read();
+  }
   #warning = '';
   #store: () => Store;
   constructor(store: () => Store) {
@@ -54,6 +102,7 @@ export class Table {
     names: string[],
     id: string,
     roles: Role[] = names.map(() => 'human'),
+    choices: (string | null)[] = [],
   ) {
     const state = createGame(config);
     const seats = participants(roles, config.seed, state.players.length);
@@ -66,7 +115,7 @@ export class Table {
       const old = this.#save;
       try {
         old.names.forEach((_, i) =>
-          setPreference(this.#store(), null, old.id, i),
+          setPreference(this.#preferences, null, old.id, i),
         );
       } catch {
         this.#unavailable();
@@ -81,6 +130,10 @@ export class Table {
       log: [],
       visited: [],
     };
+    seats.forEach((seat, i) => {
+      if (seat.role === 'human' && choices[i])
+        setPreference(this.#preferences, choices[i], id, i);
+    });
     this.#persist();
     this.#automatic();
   }
@@ -128,17 +181,21 @@ export class Table {
     if (!save) return null;
     const actor = this.#actor();
     const bot = this.#bot();
-    let theme = themeFor();
-    try {
-      theme = preference(this.#store(), save.id, this.#viewer ?? undefined);
-    } catch {
-      this.#unavailable();
-    }
+    const choice =
+      actor !== undefined && !bot
+        ? seatChoice(this.#preferences, save.id, actor)
+        : null;
+    const theme = preference(
+      this.#preferences,
+      save.id,
+      this.#viewer ?? undefined,
+    );
     return {
       names: save.names,
       log: save.log,
       visited: save.visited,
       theme,
+      choice,
       bot,
       solo: save.participants?.filter((p) => p.role === 'human').length === 1,
       view: viewFor(save.state, bot ? null : this.#viewer),

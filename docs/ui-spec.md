@@ -1,8 +1,16 @@
 # RUNE · Interface mobile
 
+## Registre de la cité · 14 décembre 2026
+
+Depuis **Apparence**, sélectionner l’aperçu du Port puis **Appliquer** pour choisir le thème de l’appareil. Au démarrage, chaque humain peut conserver ce défaut ou choisir son propre thème. Le bouton **Mon thème** reste accessible sur l’écran de transmission et dans le menu du plateau. Les IA ne choisissent pas de thème.
+
+Le Registre s’ouvre sur la **carte des 13 lieux**. Chaque présence indique le symbole, le pseudo et l’influence du joueur. Toucher **Vue d’ensemble** puis un pseudo pour repérer les lieux occupés, en gardant les forces adverses visibles. Le bouton **Registre** présente les effets et les présences en liste. Les raccourcis 1–3, 4–6, 7–9 et 10–13 permettent de rejoindre directement chaque quartier. Toucher un lieu pour déplier sa ligne puis une deuxième fois pour ouvrir la fiche. **Carte des 13 lieux** revient à la grille. Le Prêtre sélectionné et la cible sont communs aux deux vues.
+
+Les illustrations du premier thème sont reprises avec un traitement sépia sur le plateau. Les titres utilisent Fraunces et le texte Source Sans 3. Les cibles sont vert pin, les numéros terre cuite et les marqueurs des joueurs utilisent des encres foncées. Les animations publiques de pose, de carte, de décompte et d’effet conservent leur rythme et le réglage de réduction des mouvements.
+
 ## Jalon 5 · Première version jouable sur appareil partagé
 
-**Livraison du 13 décembre 2026 · Thème A uniquement.** Les [neuf maquettes](maquettes/RUNE-maquettes.pdf) restent la référence graphique. L’accueil, la configuration et la partie locale utilisent **Tablettes d’obsidienne**. Les autres dispositions et le choix entre thèmes restent à réaliser thème par thème.
+**Livraison du 13 décembre 2026 · Thème A uniquement.** Les [neuf maquettes](maquettes/RUNE-maquettes.pdf) restent la référence graphique. L’accueil, la configuration et la partie locale utilisent **Tablettes d’obsidienne**. Cette première version précède l’ajout du Registre.
 
 - Depuis l’accueil, ouvrir les règles, l’atlas ou la collection de cartes sans lancer de partie. Le réglage Apparence permet de réduire les animations. Les polices Cinzel et Atkinson Hyperlegible et les illustrations WebP sont locales.
 - Dans la configuration, saisir les pseudos de deux à cinq humains, choisir les couleurs et les runes, ajuster l’ordre des sièges. Chaque pseudo est distinct et limité à 16 caractères. Un champ vide devient « Joueur 1 », « Joueur 2 », etc.

@@ -19,6 +19,8 @@
   import Sheet from '$lib/ui/Sheet.svelte';
   import type { Color } from '$lib/engine/types';
 
+  import { themes, themeFor, variables } from '$lib/ui/themes/registry';
+  let theme = $state.raw(themeFor());
   const table = getTable();
   let players = $state(seats(2));
   let seed = $state('');
@@ -28,6 +30,7 @@
   let starting = $state(false);
   let warning = $state('');
   onMount(() => {
+    theme = table.deviceTheme();
     saved = !!table.load();
     warning = table.warning;
   });
@@ -52,7 +55,7 @@
   function begin() {
     if (problem || starting) return;
     starting = true;
-    const { config, names, roles } = configure(
+    const { config, names, roles, choices } = configure(
       players,
       seed,
       () => crypto.getRandomValues(new Uint32Array(1))[0],
@@ -62,163 +65,184 @@
       names,
       crypto.getRandomValues(new Uint32Array(3)).join('-'),
       roles,
+      choices,
     );
     void goto(resolve('/game'));
   }
 </script>
 
 <svelte:head><title>Nouvelle partie · RUNE</title></svelte:head>
-<main>
-  <header class="line between">
-    <a href={resolve('/')} class="icon" aria-label="Retour à l’accueil"
-      ><ChevronLeft /></a
-    >
-    <div class="line title"><img src="/rune.svg" alt="" width="22" /> RUNE</div>
-    <span></span>
-  </header>
-  <section class="stack">
-    <div class="center stack">
-      <div class="divider eyebrow">Sur cet appareil</div>
-      <h1>Nouvelle partie</h1>
-      <p class="muted">
-        De 2 à 5 joueurs. Pour jouer en solo, choisissez une IA pour chaque
-        adversaire.
-      </p>
-    </div>
-    <div class="line" role="group" aria-label="Nombre de joueurs">
-      {#each [2, 3, 4, 5] as count (count)}
-        <button
-          class={[
-            'fill',
-            {
-              gilded: players.length === count,
-              secondary: players.length !== count,
-            },
-          ]}
-          aria-pressed={players.length === count}
-          onclick={() => resize(count)}>{count}</button
-        >
-      {/each}
-    </div>
-    {#if players.length === 5}<small
-        >À cinq, prévoyez davantage de temps pour les rondes.</small
-      >{/if}
-    <div class="line between">
-      <h2>Joueurs</h2>
-      <button
-        class="gold"
-        onclick={() =>
-          players.forEach((p, i) => (p.rune = seats(players.length)[i].rune))}
-        >Runes conseillées</button
+<div class="skin setup" data-scheme={theme.scheme} style={variables(theme)}>
+  <main>
+    <header class="line between">
+      <a href={resolve('/')} class="icon" aria-label="Retour à l’accueil"
+        ><ChevronLeft /></a
       >
-    </div>
-    {#each players as player, i (player.id)}
-      {@const color = colors[player.color]}
-      <article style:--tone={color.tone}>
-        <div class="line">
-          <img class="avatar" src={portrait(player.rune)} alt="" />
-          <input
-            class="fill"
-            aria-label={'Pseudo du joueur ' + (i + 1)}
-            maxlength="16"
-            placeholder={(player.role === 'human' ? 'Joueur ' : 'IA ') +
-              (i + 1)}
-            autocomplete="off"
-            bind:value={player.name}
-          />
-          <label class="picker" style:color={color.tone}
-            >{color.symbol}
-            <select
-              aria-label={'Couleur du joueur ' + (i + 1)}
-              value={player.color}
-              onchange={(e) =>
-                swapColor(players, player, e.currentTarget.value as Color)}
+      <div class="line title">
+        <img src="/rune.svg" alt="" width="22" /> RUNE
+      </div>
+      <span></span>
+    </header>
+    <section class="stack">
+      <div class="center stack">
+        <div class="divider eyebrow">Sur cet appareil</div>
+        <h1>Nouvelle partie</h1>
+        <p class="muted">
+          De 2 à 5 joueurs. Pour jouer en solo, choisissez une IA pour chaque
+          adversaire.
+        </p>
+      </div>
+      <div class="line" role="group" aria-label="Nombre de joueurs">
+        {#each [2, 3, 4, 5] as count (count)}
+          <button
+            class={[
+              'fill',
+              {
+                gilded: players.length === count,
+                secondary: players.length !== count,
+              },
+            ]}
+            aria-pressed={players.length === count}
+            onclick={() => resize(count)}>{count}</button
+          >
+        {/each}
+      </div>
+      {#if players.length === 5}<small
+          >À cinq, prévoyez davantage de temps pour les rondes.</small
+        >{/if}
+      <div class="line between">
+        <h2>Joueurs</h2>
+        <button
+          class="gold"
+          onclick={() =>
+            players.forEach((p, i) => (p.rune = seats(players.length)[i].rune))}
+          >Runes conseillées</button
+        >
+      </div>
+      {#each players as player, i (player.id)}
+        {@const color = colors[player.color]}
+        <article style:--tone={color.tone}>
+          <div class="line">
+            <img class="avatar" src={portrait(player.rune)} alt="" />
+            <input
+              class="fill"
+              aria-label={'Pseudo du joueur ' + (i + 1)}
+              maxlength="16"
+              placeholder={(player.role === 'human' ? 'Joueur ' : 'IA ') +
+                (i + 1)}
+              autocomplete="off"
+              bind:value={player.name}
+            />
+            <label class="picker" style:color={color.tone}
+              >{color.symbol}
+              <select
+                aria-label={'Couleur du joueur ' + (i + 1)}
+                value={player.color}
+                onchange={(e) =>
+                  swapColor(players, player, e.currentTarget.value as Color)}
+              >
+                {#each Object.entries(colors) as [key, c] (key)}<option
+                    value={key}>{c.symbol} {c.label}</option
+                  >{/each}
+              </select>
+            </label>
+          </div>
+          <div class="line">
+            <button
+              class="icon"
+              aria-label={'Permuter le siège ' + (i + 1) + ' avec le suivant'}
+              onclick={() => {
+                const j = (i + 1) % players.length;
+                [players[i], players[j]] = [players[j], players[i]];
+              }}><ArrowUpDown size={18} /></button
             >
-              {#each Object.entries(colors) as [key, c] (key)}<option
-                  value={key}>{c.symbol} {c.label}</option
+            <select
+              aria-label={'Rune du joueur ' + (i + 1)}
+              bind:value={player.rune}
+            >
+              <option value="random">Rune aléatoire</option>
+              {#each runes as rune (rune)}<option value={rune}
+                  >{rune} · {data.power[rune].light} PD</option
                 >{/each}
             </select>
-          </label>
-        </div>
-        <div class="line">
-          <button
-            class="icon"
-            aria-label={'Permuter le siège ' + (i + 1) + ' avec le suivant'}
-            onclick={() => {
-              const j = (i + 1) % players.length;
-              [players[i], players[j]] = [players[j], players[i]];
-            }}><ArrowUpDown size={18} /></button
-          >
-          <select
-            aria-label={'Rune du joueur ' + (i + 1)}
-            bind:value={player.rune}
-          >
-            <option value="random">Rune aléatoire</option>
-            {#each runes as rune (rune)}<option value={rune}
-                >{rune} · {data.power[rune].light} PD</option
-              >{/each}
-          </select>
-        </div>
-        <SeatEditor position={i + 1} bind:role={player.role} />
-      </article>
-    {/each}
-    <details>
-      <summary>Comment jouent les IA ?</summary>
-      <p class="muted">
-        <strong>Facile</strong> · L’IA choisit au hasard une fois sur quatre. Sinon,
-        elle joue comme au niveau moyen.
-      </p>
-      <p class="muted">
-        <strong>Moyen</strong> · L’IA évalue les gains et les coûts visibles de chaque
-        action.
-      </p>
-      <p class="muted">
-        <strong>Difficile</strong> · L’IA tient aussi compte des menaces de victoire
-        et des ressources à conserver.
-      </p>
-    </details>
-    <details>
-      <summary>Ordre de jeu et graine</summary>
-      <p class="muted">
-        La plus forte Puissance Divine (PD) commence. L’ordre suit ensuite les
-        sièges. Une même graine avec la même configuration reproduit le tirage
-        initial.
-      </p>
-      <label
-        >Graine facultative<input
-          inputmode="numeric"
-          placeholder="Aléatoire"
-          bind:value={seed}
-        /></label
-      >
-    </details>
-    {#if problem}<p class="warning" role="alert">{problem}</p>{/if}
-    {#if warning}<p class="warning">{warning}</p>{/if}
-    <footer>
-      <button
-        class="primary full"
-        disabled={!!problem || starting}
-        onclick={() => {
-          if (saved || warning) confirm = true;
-          else begin();
-        }}>Commencer la partie <ArrowRight size={20} /></button
-      >
-    </footer>
-  </section>
-</main>
-{#if confirm}
-  <Sheet title="Nouvelle partie" close={() => (confirm = false)}>
-    <div class="stack">
-      <p>Commencer remplacera toute sauvegarde précédente sur cet appareil.</p>
-      <button class="primary" onclick={begin}
-        >Commencer une nouvelle partie</button
-      >
-      <button class="secondary" onclick={() => (confirm = false)}
-        >Annuler</button
-      >
-    </div>
-  </Sheet>
-{/if}
+          </div>
+          <SeatEditor position={i + 1} bind:role={player.role} />
+          {#if player.role === 'human'}
+            <label class="line appearance"
+              >Thème
+              <select
+                class="fill"
+                aria-label={'Thème du joueur ' + (i + 1)}
+                bind:value={player.theme}
+              >
+                <option value={null}>Appareil · {theme.name}</option>
+                {#each themes as t (t.id)}<option value={t.id}>{t.name}</option
+                  >{/each}
+              </select>
+            </label>
+          {/if}
+        </article>
+      {/each}
+      <details>
+        <summary>Comment jouent les IA ?</summary>
+        <p class="muted">
+          <strong>Facile</strong> · L’IA choisit au hasard une fois sur quatre. Sinon,
+          elle joue comme au niveau moyen.
+        </p>
+        <p class="muted">
+          <strong>Moyen</strong> · L’IA évalue les gains et les coûts visibles de
+          chaque action.
+        </p>
+        <p class="muted">
+          <strong>Difficile</strong> · L’IA tient aussi compte des menaces de victoire
+          et des ressources à conserver.
+        </p>
+      </details>
+      <details>
+        <summary>Ordre de jeu et graine</summary>
+        <p class="muted">
+          La plus forte Puissance Divine (PD) commence. L’ordre suit ensuite les
+          sièges. Une même graine avec la même configuration reproduit le tirage
+          initial.
+        </p>
+        <label
+          >Graine facultative<input
+            inputmode="numeric"
+            placeholder="Aléatoire"
+            bind:value={seed}
+          /></label
+        >
+      </details>
+      {#if problem}<p class="warning" role="alert">{problem}</p>{/if}
+      {#if warning}<p class="warning">{warning}</p>{/if}
+      <footer>
+        <button
+          class="primary full"
+          disabled={!!problem || starting}
+          onclick={() => {
+            if (saved || warning) confirm = true;
+            else begin();
+          }}>Commencer la partie <ArrowRight size={20} /></button
+        >
+      </footer>
+    </section>
+  </main>
+  {#if confirm}
+    <Sheet title="Nouvelle partie" close={() => (confirm = false)}>
+      <div class="stack">
+        <p>
+          Commencer remplacera toute sauvegarde précédente sur cet appareil.
+        </p>
+        <button class="primary" onclick={begin}
+          >Commencer une nouvelle partie</button
+        >
+        <button class="secondary" onclick={() => (confirm = false)}
+          >Annuler</button
+        >
+      </div>
+    </Sheet>
+  {/if}
+</div>
 
 <style>
   main {

@@ -29,6 +29,8 @@
   import PlayerRail from './PlayerRail.svelte';
   import PlayerSheet from './PlayerSheet.svelte';
   import PlaceSheet from './PlaceSheet.svelte';
+  import List from './layouts/List.svelte';
+  import ThemePicker from './ThemePicker.svelte';
   import Grid from './layouts/Grid.svelte';
   import Sheet from './Sheet.svelte';
   import Card from './Card.svelte';
@@ -40,10 +42,18 @@
     screen,
     submit,
     cover,
-  }: { screen: Screen; submit: (action: Action) => void; cover: () => void } =
-    $props();
+    ledger = $bindable(),
+    changeTheme,
+  }: {
+    ledger?: boolean;
+    changeTheme?: (id: string | null) => void;
+    screen: Screen;
+    submit: (action: Action) => void;
+    cover: () => void;
+  } = $props();
   let v = $derived(screen.view),
     actor = $derived(v.actor!);
+  let list = $derived(screen.theme.layout === 'list' && ledger);
   let tiles = $derived(board(v, screen.names, screen.visited));
   let piece = $state<string>();
   let selected = $state<Place>();
@@ -56,6 +66,7 @@
   let inspecting = $state<Place>();
   let inspected = $derived(tiles.find((t) => t.at === inspecting));
   let titles = $derived({
+    theme: 'Mon thème',
     overview: 'Vue d’ensemble',
     player: screen.names[seat],
     all: 'Tous les joueurs',
@@ -73,7 +84,7 @@
   let hint = $derived(
     v.window === 'intention' && !target
       ? piece
-        ? 'Choisissez un lieu au liseré turquoise.'
+        ? 'Choisissez un lieu au liseré coloré.'
         : 'Sélectionnez un Prêtre pour préparer la pose.'
       : '',
   );
@@ -83,7 +94,10 @@
     panel = 'player';
   }
   function choose(n: Place) {
-    if (at === n || !atAction(v.options, n, piece)) {
+    if (
+      at === n ||
+      ((!list || v.window !== 'intention') && !atAction(v.options, n, piece))
+    ) {
       inspecting = n;
     }
     if (v.window === 'intention' || atAction(v.options, n, piece)) selected = n;
@@ -129,7 +143,7 @@
   </header>
   <PlayerRail {screen} player={person} all={() => (panel = 'all')} />
   <section class="city scroll" aria-label="La cité éternelle">
-    <div class="centerpart">
+    <div class="centerpart" class:reading={list}>
       <div class="heading line between">
         <h2>
           <button
@@ -138,14 +152,29 @@
             onclick={() => {
               track = undefined;
               panel = 'overview';
-            }}>La cité éternelle <Expand size={16} /></button
+            }}
+            >{screen.theme.layout === 'list'
+              ? 'Vue d’ensemble'
+              : 'La cité éternelle'}
+            <Expand size={16} /></button
           >
         </h2>
-        <button class="eyebrow" onclick={() => (panel = 'all')}
-          ><span class="ellipsis">PJ · {screen.names[v.first]}</span></button
-        >
+        {#if screen.theme.layout === 'list'}
+          <button
+            class="gold"
+            aria-pressed={!!ledger}
+            onclick={() => (ledger = !ledger)}
+            >{ledger ? 'Carte des 13 lieux' : 'Registre'}
+            <ChevronRight size={16} /></button
+          >
+        {:else}
+          <button class="eyebrow" onclick={() => (panel = 'all')}
+            ><span class="ellipsis">PJ · {screen.names[v.first]}</span></button
+          >
+        {/if}
       </div>
-      <Grid {screen} {tiles} selected={at} {piece} {choose} />
+      {#if list}<List {screen} {tiles} selected={at} {piece} {choose} />
+      {:else}<Grid {screen} {tiles} selected={at} {piece} {choose} />{/if}
     </div>
     <div class="side">
       <div class="summary">
@@ -275,7 +304,17 @@
   </Sheet>
 {:else if panel}
   <Sheet title={titles[panel]} {close}>
-    {#if panel === 'player'}
+    {#if panel === 'theme'}
+      <ThemePicker
+        current={screen.choice}
+        personal
+        cancel={() => (panel = 'menu')}
+        apply={(id) => {
+          changeTheme?.(id);
+          close();
+        }}
+      />
+    {:else if panel === 'player'}
       <div class="stack">
         <button
           class="secondary full"
@@ -383,6 +422,9 @@
     {:else}
       <div class="stack">
         <button class="primary" onclick={close}>Retour au plateau</button>
+        <button class="secondary" onclick={() => (panel = 'theme')}
+          >Mon thème</button
+        >
         <button class="secondary" onclick={() => (panel = 'market')}
           >Marché du Palais</button
         >
@@ -446,6 +488,15 @@
   .city {
     padding: 0 12px 10px;
     min-width: 0;
+  }
+  .reading .heading {
+    position: sticky;
+    top: 0;
+    background: var(--base);
+    z-index: 3;
+  }
+  .reading .heading button {
+    font-size: clamp(0.85rem, 3.8vw, 1.08rem);
   }
   .heading {
     min-height: 48px;
@@ -607,6 +658,11 @@
     main :global(aside) {
       grid-column: 1;
       grid-row: 2/4;
+    }
+    .centerpart.reading {
+      overflow: auto;
+      max-height: calc(100dvh - 112px);
+      padding-right: 5px;
     }
     .centerpart {
       grid-column: 2;

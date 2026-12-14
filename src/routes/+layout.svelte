@@ -2,7 +2,11 @@
   import '@fontsource/cinzel/latin-700.css';
   import '@fontsource/atkinson-hyperlegible/latin-400.css';
   import '@fontsource/atkinson-hyperlegible/latin-700.css';
+  import '@fontsource/fraunces/latin-700.css';
+  import '@fontsource/source-sans-3/latin-400.css';
+  import '@fontsource/source-sans-3/latin-700.css';
   import '../lib/ui/base.css';
+  import '../lib/ui/themes/paper.css';
   import { Table } from '$lib/ui/controller';
   import { setTable } from '$lib/ui/context';
   import { themeFor, variables } from '$lib/ui/themes/registry';

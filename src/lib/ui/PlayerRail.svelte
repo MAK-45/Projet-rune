@@ -32,7 +32,10 @@
         <div class="stack">
           <strong class="ellipsis"
             >{color.symbol}
-            {screen.names[i]}
+            {screen.names[
+              i
+            ]}{#if v.first === i && screen.theme.layout === 'list'}
+              · PJ{/if}
             {#if v.supremacy?.owner === i}<Crown
                 color="var(--gold)"
                 size={14}

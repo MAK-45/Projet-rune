@@ -1,12 +1,16 @@
-import { themeFor } from './registry';
+import { themes, themeFor } from './registry';
 export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 const key = 'rune.ui.v1.defaultTheme';
 const playerKey = (id: string, seat: number) =>
   'rune.ui.v1.local.' + id + '.' + seat;
+export function seatChoice(store: Store, id: string, seat: number) {
+  const value = store.getItem(playerKey(id, seat));
+  return themes.find((t) => t.id === value)?.id ?? null;
+}
 export function preference(store: Store, id?: string, seat?: number) {
   const local =
     id && seat !== undefined ? store.getItem(playerKey(id, seat)) : null;
-  return themeFor(local ?? store.getItem(key));
+  return themes.find((t) => t.id === local) ?? themeFor(store.getItem(key));
 }
 export function setPreference(
   store: Store,
