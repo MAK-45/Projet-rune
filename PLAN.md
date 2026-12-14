@@ -1,6 +1,6 @@
 # RUNE · Plan d'implémentation
 
-**Jalons 1 à 4 et 6 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé le thème A du jalon 5, Tablettes d’obsidienne. La [version HTML autonome](docs/RUNE.html) est incluse sur `new_2`.
+**Jalons 1 à 4 et 6 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé les thèmes A et B du jalon 5. La [version HTML autonome](docs/RUNE.html) de `new_3` ouvre le Registre de la cité en l’absence de préférence enregistrée.
 
 ## Mode d'emploi
 
@@ -113,7 +113,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. L’auteur a validé cette première livraison le 13 décembre 2026 après 590 tests réussis, contrôle de types, lint et compilation. Les cases du jalon complet restent ouvertes pour les autres thèmes. Les jalons 6 et 7 étaient hors périmètre de cette livraison.
 
-**Thème B · 14 décembre 2026.** [Registre de la cité](docs/ui-spec.md) remanié avec un plan illustré indépendant de la grille, treize repères, un registre en double page sur grand écran, le repérage des joueurs et des animations de sceaux. Le choix du thème existe par appareil et par humain. Les [tests du Registre](tests/ui/registre.test.ts) vérifient les deux vues, la projection du Port, la transmission et la reprise. Les 610 tests, les types, le lint et la compilation passent. Les contrôles incluent le placement de cinq joueurs au Forum et l’espacement des treize cibles sur petit écran. La validation visuelle de B et les thèmes C à I restent ouverts.
+**Thème B · 14 décembre 2026.** [Registre de la cité](docs/ui-spec.md) remanié avec un plan illustré indépendant de la grille, treize repères, un registre en double page sur grand écran, le repérage des joueurs et des animations de sceaux. Le choix du thème existe par appareil et par humain. Les [tests du Registre](tests/ui/registre.test.ts) vérifient les deux vues, la projection du Port, la transmission et la reprise. Les 610 tests, les types, le lint et la compilation passent. Les contrôles incluent le placement de cinq joueurs au Forum et l’espacement des treize cibles sur petit écran. L’auteur a validé le thème B le 14 décembre 2026 (`238e866`). Les thèmes C à I restent ouverts.
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
