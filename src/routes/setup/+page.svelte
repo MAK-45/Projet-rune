@@ -15,6 +15,7 @@
     swapColor,
   } from '$lib/ui/setup';
   import { data, portrait } from '$lib/ui/library';
+  import SeatEditor from '$lib/ui/SeatEditor.svelte';
   import Sheet from '$lib/ui/Sheet.svelte';
   import type { Color } from '$lib/engine/types';
 
@@ -35,18 +36,23 @@
     const fresh = seats(count);
     const used = players.slice(0, count).map((p) => p.color);
     players = fresh.map((p, i) => {
-      if (players[i]) return { ...players[i], id: i };
+      if (players[i]) return players[i];
       const color = (Object.keys(colors) as Color[]).find(
         (x) => !used.includes(x),
       )!;
       used.push(color);
-      return { ...p, color, rune: 'random' };
+      return {
+        ...p,
+        id: Math.max(...players.map((row) => row.id)) + 1 + i,
+        color,
+        rune: 'random',
+      };
     });
   }
   function begin() {
     if (problem || starting) return;
     starting = true;
-    const { config, names } = configure(
+    const { config, names, roles } = configure(
       players,
       seed,
       () => crypto.getRandomValues(new Uint32Array(1))[0],
@@ -55,6 +61,7 @@
       config,
       names,
       crypto.getRandomValues(new Uint32Array(3)).join('-'),
+      roles,
     );
     void goto(resolve('/game'));
   }
@@ -73,7 +80,10 @@
     <div class="center stack">
       <div class="divider eyebrow">Sur cet appareil</div>
       <h1>Nouvelle partie</h1>
-      <p class="muted">De 2 à 5 joueurs, chacun son tour sur le même écran.</p>
+      <p class="muted">
+        De 2 à 5 joueurs. Pour jouer en solo, choisissez une IA pour chaque
+        adversaire.
+      </p>
     </div>
     <div class="line" role="group" aria-label="Nombre de joueurs">
       {#each [2, 3, 4, 5] as count (count)}
@@ -111,7 +121,8 @@
             class="fill"
             aria-label={'Pseudo du joueur ' + (i + 1)}
             maxlength="16"
-            placeholder={'Joueur ' + (i + 1)}
+            placeholder={(player.role === 'human' ? 'Joueur ' : 'IA ') +
+              (i + 1)}
             autocomplete="off"
             bind:value={player.name}
           />
@@ -148,6 +159,7 @@
               >{/each}
           </select>
         </div>
+        <SeatEditor position={i + 1} bind:role={player.role} />
       </article>
     {/each}
     <details>

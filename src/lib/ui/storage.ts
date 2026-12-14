@@ -1,3 +1,4 @@
+import { validTable, type Participant } from './session';
 import { engine, type GameState } from '../engine';
 import { assertInvariants } from '../engine/invariants';
 import type { Store } from './themes/preferences';
@@ -21,6 +22,7 @@ export type Cue = {
 };
 export type Save = {
   version: 1;
+  participants?: Participant[];
   id: string;
   names: string[];
   state: GameState;
@@ -36,6 +38,8 @@ export function restore(store: Store): Save | null {
     if (
       save.version !== 1 ||
       !save.id ||
+      (save.participants !== undefined &&
+        !validTable(save.participants, save.state.players.length)) ||
       !Array.isArray(save.names) ||
       save.names.length !== save.state.players.length ||
       save.names.some((n) => typeof n !== 'string' || !n.trim()) ||

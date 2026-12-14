@@ -7,6 +7,7 @@ import {
 } from '../engine';
 import { currentActor } from '../engine/frames';
 import type { Seat } from '../engine/types';
+import { participants, type Role } from './session';
 import { record } from './log';
 import { key, restore, type Save } from './storage';
 import { preference, setPreference, type Store } from './themes/preferences';
@@ -47,8 +48,14 @@ export class Table {
     this.#automatic();
     return this.read();
   }
-  start(config: Config, names: string[], id: string) {
+  start(
+    config: Config,
+    names: string[],
+    id: string,
+    roles: Role[] = names.map(() => 'human'),
+  ) {
     const state = createGame(config);
+    const seats = participants(roles, config.seed, state.players.length);
     if (names.length !== state.players.length)
       throw new Error('Sièges invalides');
     this.#viewer = null;
@@ -67,6 +74,7 @@ export class Table {
     this.#save = {
       id,
       names: [...names],
+      participants: seats,
       state,
       version: 1,
       log: [],

@@ -1,3 +1,4 @@
+import { labels, type Role } from './session';
 import { getCatalog } from '../engine/catalog';
 import type { Config, Rune, Color } from '../engine/types';
 
@@ -9,7 +10,11 @@ export const colors = {
   black: { label: 'Noir', symbol: '◈', tone: '#e0d1ff' },
 };
 export const runes = Object.keys(getCatalog('prototype-1').power) as Rune[];
-export type Identity = Config['seats'][number] & { name: string; id: number };
+export type Identity = Config['seats'][number] & {
+  name: string;
+  id: number;
+  role: Role;
+};
 const recommended: Record<number, Rune[]> = {
   2: ['Mercure', 'Mars'],
   3: ['Minerve', 'Saturne', 'Fortuna'],
@@ -19,26 +24,34 @@ export function seats(count: number): Identity[] {
   return (Object.keys(colors) as Color[]).slice(0, count).map((color, id) => ({
     id,
     name: '',
+    role: 'human',
     color,
     rune: recommended[count]?.[id] ?? 'random',
   }));
 }
 export function names(players: Identity[]) {
-  return players.map(({ name }, i) => name.trim() || 'Joueur ' + (i + 1));
+  return players.map(
+    ({ name, role }, i) =>
+      name.trim() || (role === 'human' ? 'Joueur ' : 'IA ') + (i + 1),
+  );
 }
 export function issue(players: Identity[], seed: string) {
-  const labels = names(players).map((n) =>
+  const nicknames = names(players).map((n) =>
     n.normalize().toLocaleLowerCase('fr'),
   );
   if (players.length < 2 || players.length > 5)
     return 'Choisissez entre 2 et 5 joueurs.';
   if (
-    new Set(labels).size !== players.length ||
-    labels.some((n) => n.length > 16)
+    new Set(nicknames).size !== players.length ||
+    nicknames.some((n) => n.length > 16)
   )
     return 'Chaque pseudo doit être distinct et faire au plus 16 caractères.';
   if (new Set(players.map((p) => p.color)).size !== players.length)
     return 'Les couleurs doivent être distinctes.';
+  if (!players.some((p) => p.role === 'human'))
+    return 'Gardez au moins un joueur humain.';
+  if (players.some((p) => !Object.hasOwn(labels, p.role)))
+    return 'Profil inconnu.';
   const fixed = players.map((p) => p.rune).filter((r) => r !== 'random');
   if (new Set(fixed).size !== fixed.length)
     return 'Choisissez une rune différente pour chaque joueur.';
@@ -59,7 +72,7 @@ export function configure(
     rules: 'prototype-1',
     seats: players.map(({ rune, color }) => ({ rune, color })),
   };
-  return { config, names: names(players) };
+  return { config, names: names(players), roles: players.map((p) => p.role) };
 }
 export function swapColor(players: Identity[], row: Identity, color: Color) {
   const other = players.find((p) => p.color === color);
