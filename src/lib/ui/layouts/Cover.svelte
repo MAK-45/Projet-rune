@@ -20,7 +20,7 @@
   <div class="frontispiece">
     <div class="plate">
       <div class="lily">✦</div>
-      <h1>RUNE</h1>
+      <h1>CULTE</h1>
       <div class="subtitle">Registre de la cité</div>
     </div>
   </div>

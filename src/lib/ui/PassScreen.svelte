@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import type { Screen } from './controller';
@@ -29,7 +30,7 @@
 <main class="transfer" style:--tone={colors[p.color].tone}>
   <section class="stack center">
     <h3 class="line title">
-      <img src="/rune.svg" width="21" alt="" /> RUNE · Tour {screen.view.turn}
+      <img src="/rune.svg" width="21" alt="" /> CULTE · Tour {screen.view.turn}
     </h3>
     {#if last}
       <div
@@ -47,7 +48,7 @@
       {screen.solo ? 'À vous de jouer' : 'Passez l’écran à'}
     </div>
     <h1>{screen.names[actor]}</h1>
-    <p>{colors[p.color].symbol} {p.rune} · {p.power} PD</p>
+    <p>{colors[p.color].symbol} {deities[p.rune]} · {p.power} PD</p>
     <p class="line muted"><Lock size={16} /> Main masquée</p>
     <button class="primary full" onclick={reveal}
       >{screen.solo

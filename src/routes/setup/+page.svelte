@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
@@ -71,7 +72,7 @@
   }
 </script>
 
-<svelte:head><title>Nouvelle partie · RUNE</title></svelte:head>
+<svelte:head><title>Nouvelle partie · CULTE</title></svelte:head>
 <div class="skin setup" data-scheme={theme.scheme} style={variables(theme)}>
   <main>
     <header class="line between">
@@ -79,7 +80,7 @@
         ><ChevronLeft /></a
       >
       <div class="line title">
-        <img src="/rune.svg" alt="" width="22" /> RUNE
+        <img src="/rune.svg" alt="" width="22" /> CULTE
       </div>
       <span></span>
     </header>
@@ -116,7 +117,7 @@
           class="gold"
           onclick={() =>
             players.forEach((p, i) => (p.rune = seats(players.length)[i].rune))}
-          >Runes conseillées</button
+          >Divinités conseillées</button
         >
       </div>
       {#each players as player, i (player.id)}
@@ -157,12 +158,12 @@
               }}><ArrowUpDown size={18} /></button
             >
             <select
-              aria-label={'Rune du joueur ' + (i + 1)}
+              aria-label={'Divinité du joueur ' + (i + 1)}
               bind:value={player.rune}
             >
-              <option value="random">Rune aléatoire</option>
+              <option value="random">Divinité aléatoire</option>
               {#each runes as rune (rune)}<option value={rune}
-                  >{rune} · {data.power[rune].light} PD</option
+                  >{deities[rune]} · {data.power[rune].light} PD</option
                 >{/each}
             </select>
           </div>

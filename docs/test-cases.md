@@ -1,10 +1,10 @@
-# Cahier Vitest · RUNE
+# Cahier Vitest · CULTE
 
 Scénarios à implémenter, aucun résultat d'exécution revendiqué. Vitest en environnement Node, sans navigateur. Les IDs renvoient à [R01–R09](rules.md) et au [contrat TypeScript](game-model.md). Chaque ligne donne état initial, stimulus et assertions. Chaque variante séparée par une barre oblique ou un « puis » qui teste une frontière doit donner un cas nommé ou une étape vérifiée. Employer des tables de données pour les séries.
 
 ## Conventions de construction
 
-- Référence sauf précision — sièges A Mercure rouge, B Mars bleu, Lumière, tour 1, A PJ, seed 1, catalogue prototype-1. C puis D puis E sont si besoin des runes distinctes. Substituer la rune indiquée pour une aptitude et sa face, avec une Invocation pour Ténèbres. Jn = jeton de valeur n, P = Patriarche, F = Fidèles, p = Pièces, G = Foules, H = Autel. « Ici » = Lieu actif, par défaut L6 avec un J1 de B.
+- Référence sauf précision — sièges A Fafnir rouge, B Tiamat bleu, Lumière, tour 1, A PJ, seed 1, catalogue prototype-1. C puis D puis E sont si besoin des runes distinctes. Substituer la rune indiquée pour une aptitude et sa face, avec une Invocation pour Ténèbres. Jn = jeton de valeur n, P = Patriarche, F = Fidèles, p = Pièces, G = Foules, H = Autel. « Ici » = Lieu actif, par défaut L6 avec un J1 de B.
 - Prélever physiquement les cartes et ressources des stocks, construire les zones et files cohérentes. Placer le décideur au bon passage, aucun avantage non mentionné. Geler l'entrée. Pour atteindre le décompte, faire passer les autres et renoncer aux effets non visés. Contrôler les événements si le nettoyage est automatique. Pour un effet isolé, créer l'état de sa fenêtre légitime. Les variantes sont indépendantes.
 - **Chaque action admise** doit figurer dans les options, appliquer l'effet une fois, conserver les invariants et une entrée intacte. Tester pour chacune une version hors phase, mauvais acteur et mauvaise révision. **Interdit** = absent des options et rejet `IllegalAction` à l'injection, état, piles et générateur inchangés. Tester chaque coût n à n et n−1 sauf exception explicite. Pour chaque famille ciblée, essayer aussi un ID inexistant, un propriétaire ou une zone interdite. Toute branche de choix doit admettre une suite.
 
@@ -14,7 +14,7 @@ Scénarios à implémenter, aucun résultat d'exécution revendiqué. Vitest en 
 |---|---|---|
 | D01 | 2,3,4,5 sièges → créer | Par joueur J1/J2/J3 et P disponibles, 2 F, 5 p, 0 G, 0 carte, 0 H, Lumière. Stock 2/2/2/3/3 et 7 F par couleur, banque 100−5n, 16 G, SUP libre. |
 | D02 | 1 ou 6 sièges, rune ou couleur répétée, seed négative/fractionnaire ou version inconnue → créer | Refus avant distribution. |
-| D03 | Trois compositions conseillées → créer | PJ Mercure, Saturne, Saturne respectivement. À quatre, Saturne a 21 en Lumière contre 19 pour Poseidon (R01). Tester les 16 valeurs du tableau R01 et leur unicité. |
+| D03 | Trois compositions conseillées → créer | PJ Fafnir, Cthulhu, Cthulhu respectivement. À quatre, Cthulhu a 21 en Lumière contre 19 pour Athéisme (R01). Tester les 16 valeurs du tableau R01 et leur unicité. |
 | D04 | Catalogue → distribuer | 28 M, 44 I, 30 P en pile et 3 visibles. Pour chacun des 18 types secrets, a/b libres, c/d scellés. Prix des 11 Intrigues et 33 couples prix/bonus conformes aux tableaux. |
 | D05 | Seed 1 / 0 → trois sorties | 270369, 67634689, 2647435461. Deux créations identiques donnent les mêmes piles et le même marché. Tirage mixte respecte les sièges fixes. |
 | D06 | Même config et journal → rejouer deux fois, sérialiser à mi-chemin | États, événements et options identiques à chaque révision. Lire les options deux fois ne modifie pas le générateur. |
@@ -59,7 +59,7 @@ Scénarios à implémenter, aucun résultat d'exécution revendiqué. Vitest en 
 |---|---|---|
 | C01 | PJ B, ordre A/B/C, seul A sur place → ronde | B, C, A agissent chacun une fois, absents inclus. Passer ou jouer interdit une deuxième action ici. |
 | C02 | L1 vide, L2 occupé, L7 vide → envoyer de L2 à L7 | Aucune fenêtre L1, L7 devient actif à son arrivée, ordre croissant strict. |
-| C03 | A J1+J2, B J3 → décompte | A gagne 3–3 par PD. Mercure Ténèbres bat Saturne Lumière à égalité. |
+| C03 | A J1+J2, B J3 → décompte | A gagne 3–3 par PD. Fafnir Ténèbres bat Cthulhu Lumière à égalité. |
 | C04 | Égalité avec U1 → comparer, puis variante avec mise, puis I11 | PD inférieure gagne, mise prioritaire sur U1, contrôle prioritaire sur mise. Gain de Fidèle U1 conservé. |
 | C05 | A seul quitte via M4 → finir la ronde | Les autres peuvent encore agir. Sans retour ni contrôle, aucun vainqueur ni Aumône. |
 | C06 | A gagne L6, refuse, B a P3-06, C a un H perdant → B accepte / refuse | A rien. B +6 sans Aumône / +2 seulement. C +2 après effet. Aucun report automatique au second. |
@@ -99,7 +99,7 @@ Pour chaque ligne, vérifier aussi le refus, l'Aumône exacte R05 pour chaque au
 |---|---|---|
 | V01 | 4 / 5 / 6 H, 3 / 4 / 5 G, 1 / 2 Invocations → contrôler séparément | Gagne à partir de 5 H, 4 G ou 2 Invocations. Aucun arrêt avant fin. |
 | V02 | 4 G puis perte par I5 avant L13 → contrôler | 3 G, ne gagne pas. Même essai avec 5 H puis Vandalisme. |
-| V03 | Saturne Lumière 5 H, Mercure Ténèbres 4 G et 5 H, Orcus Ténèbres sans condition → finir | Mercure gagne par PD 22 avec deux voies. Aucune réfection du marché ni nouvelle action. |
+| V03 | Cthulhu Lumière 5 H, Fafnir Ténèbres 4 G et 5 H, Anubis Ténèbres sans condition → finir | Fafnir gagne par PD 22 avec deux voies. Aucune réfection du marché ni nouvelle action. |
 | V04 | Marché plein / [X,vide,Y] et pile [A,B,C,D] → finir sans victoire | Inchangé / marché [A,B,C], pile [D,X,Y]. Avec pile insuffisante, laisser les trous restants. |
 | V05 | B gagne L7, A gagne L11 sous I10, L13 vidé sans gagnant → finir | A PJ. Poses et prières réinitialisées, fiche libérée, Autels permanents. |
 
@@ -169,7 +169,7 @@ Pour les 32 lignes, tester face opposée, mauvais propriétaire, coût incomplet
 | F4 | P vaut 16, J5 en réserve → activer | P sur fiche, J5 ici, +1 G. À 15 ou sans J5 mobilisable interdit. |
 | MARS1 | 3 p, M1a et I4c → défausser M1a | I4c jouée en Lumière, 0 p, deux cartes remises. Même carte pour les deux rôles ou carte jouée non scellée interdites. |
 | MARS2 | Rituel J3, reste 0/2/4 J disponibles et P → activer | Rendre 0/2/3 J choisis, P intact, poser J5 de réserve. Sans Rituel possible interdit. |
-| MARS3 | 3 cartes, Mars présente, rival via H, absent, chacun 1 G → activer | 0/0/1 G. |
+| MARS3 | 3 cartes, Tiamat présente, rival via H, absent, chacun 1 G → activer | 0/0/1 G. |
 | MARS4 | J5, M4 et cible → activer | J5 sur fiche, M4 jouée avant pioche de 2 M. Aucun Miracle légal ou Rituel de 4 interdit. |
 | N1 | Pour n de 1 à 5, n F → ordonner | 0 F, Jn ici même au-delà du seuil d'accès. n = 0 ou 6 et valeur épuisée interdits. |
 | N2 | Rituel J3, P ici L12 → déplacer | P L13 et +1 p. Rituel 4 ou départ L13 interdit. |
@@ -210,7 +210,7 @@ Pour les 32 lignes, tester face opposée, mauvais propriétaire, coût incomplet
 | UI04 | Configuration solo, mixte et 5 humains → dérouler un journal complet | Bons contrôleurs, aucune main IA affichée, historique filtré, fin exacte. Sauvegarde incompatible → message explicite. |
 | UI05 | Obsidienne, plusieurs présences dont deux au même Lieu → repérer un pseudo | Les treize Lieux restent consultables. Tous les Lieux du joueur ressortent, les rivaux et les valeurs d’influence restent lisibles. |
 | UI06 | Parcourir les exemplaires de cartes et les treize Lieux → rendre les fiches | Image locale présente et effet en français sur chaque carte, valeurs propres aux variantes. |
-| UI07 | Pose, décompte, effet et série de trois Intrigues de Fortuna → préparer les animations | Bon pseudo, jeton et Lieu, gain public et trois cartes dans l’ordre. Aucun contenu de main privée. |
+| UI07 | Pose, décompte, effet et série de trois Intrigues de Nirriti → préparer les animations | Bon pseudo, jeton et Lieu, gain public et trois cartes dans l’ordre. Aucun contenu de main privée. |
 | UI08 | Un rival atteint quatre Foules pendant le tour → consulter sa fiche | Seuil provisoire annoncé. Pas de vainqueur avant le contrôle de fin de tour. |
 | NET01 | Deux clients et une IA → démarrer, synchroniser puis rejouer localement | Même résultat et révisions. Aucune fuite de pioche, choix ou main privée, même pendant F3 et L11. |
 | NET02 | Requête répétée, révision périmée, acteur erroné, commande invalide ou simultanée → traiter | Un seul effet accepté, accusé idempotent, rejets sans mutation. |

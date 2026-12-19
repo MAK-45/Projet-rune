@@ -1,4 +1,4 @@
-# RUNE · Règles de référence
+# CULTE · Règles de référence
 
 De 2 à 5 joueurs, chacun dirige une rune de la Cité Éternelle. À chaque tour, on engage des Prêtres, puis on dispute les Lieux occupés dans l'ordre. En fin de tour, cinq Autels, quatre Foules ou deux Invocations suffisent pour gagner.
 
@@ -13,12 +13,12 @@ Source de travail — *rune-regles-specification final.md*, notamment ses §20 �
 | Tout le monde peut prier immédiatement, sans transaction. Sans Autel, le même Premier Joueur recommence avec les mêmes ressources. | La partie peut durer indéfiniment. Aucun nul ni plafond officiel. Tester la répétition et faire échouer une simulation qui dépasse le budget. |
 | À zéro Fidèle, les Lieux 1 à 3 restent ouverts. Même sans jeton, le Patriarche peut aller aux Taudis. | Reprise possible avec Influence 0 s'il est seul. Un rival peut toutefois bloquer longtemps cette remontée. Mesurer les tours consécutifs à 0. |
 | Quatre Foules gagnent et trois permettent déjà d'utiliser les Artisans avant la Résolution. Deux donnent accès au Forum sans le disputer. | Avantage cumulatif. Mesurer la conversion de la première Foule en victoire et les pertes avant le décompte. |
-| Avec 7 Fidèles, Suprématie et deux jetons 3 et 2, trois poses donnent 19 à la Faille. Minerve passe son seuil de 14, Saturne rate celui de 21. Leurs seconds seuils sont 26 et 23. | La PD élevée aide aux égalités mais coûte cher à atteindre. Suivre séparément les deux franchissements, la place de départ et la rune. |
+| Avec 7 Fidèles, Suprématie et deux jetons 3 et 2, trois poses donnent 19 à la Faille. Arachné passe son seuil de 14, Cthulhu rate celui de 21. Leurs seconds seuils sont 26 et 23. | La PD élevée aide aux égalités mais coûte cher à atteindre. Suivre séparément les deux franchissements, la place de départ et la rune. |
 | Les Bas-fonds permettent de viser la Caserne pour 12 Pièces sans 7 Fidèles, mais exigent encore 2 Fidèles pour son effet. À la Faille, acheter la victoire locale ne garantit pas l'Invocation. | Tester le poids du Marché, des ventes à 13–15 et du Forum (+7), surtout en duel. |
 | À cinq, 13 Lieux actifs peuvent ouvrir 65 décisions avant même les effets. Les Autels pérennisent les fenêtres. La moitié des deux paquets secrets est scellée. | Compter les passes forcées, les changements de main sur mobile et les cartes inutilisables. Tester d'abord à 2–4. |
 | Construire cinq Autels immobilise cinq jetons. On commence avec trois. La voie demande donc au moins deux acquisitions si aucun Autel n'est perdu. | Comparer la vitesse des trois voies, les pénuries et la destruction d'Autels avant toute retouche. |
 
-**Exemple de premier tour** — Mercure et Mars posent chacun leur 3 aux Taudis, puis prient sans achat. Mercure gagne à égalité (20 contre 16), prend un Fidèle et passe à 3. Mars reçoit 1 Pièce et passe à 6. Les deux 3 reviennent. Mercure garde la main au tour 2 et peut désormais prêcher au Port. Si Mars avait ajouté son 1, il aurait gagné 4 à 3.
+**Exemple de premier tour** — Fafnir et Tiamat posent chacun leur 3 aux Taudis, puis prient sans achat. Fafnir gagne à égalité (20 contre 16), prend un Fidèle et passe à 3. Tiamat reçoit 1 Pièce et passe à 6. Les deux 3 reviennent. Fafnir garde la main au tour 2 et peut désormais prêcher au Port. Si Tiamat avait ajouté son 1, il aurait gagné 4 à 3.
 
 ## Glossaire
 
@@ -48,16 +48,16 @@ Chaque joueur commence en Lumière, avec ses jetons disponibles 1, 2 et 3, son P
 
 | Rune | Lumière | Ténèbres |
 |---|---:|---:|
-| Saturne | 21 | 23 |
-| Mercure | 20 | 22 |
-| Poseidon | 19 | 27 |
-| Fortuna | 18 | 24 |
-| Orcus | 17 | 29 |
-| Mars | 16 | 28 |
-| Uranus | 15 | 25 |
-| Minerve | 14 | 26 |
+| Cthulhu | 21 | 23 |
+| Fafnir | 20 | 22 |
+| Athéisme | 19 | 27 |
+| Nirriti | 18 | 24 |
+| Anubis | 17 | 29 |
+| Tiamat | 16 | 28 |
+| Janus | 15 | 25 |
+| Arachné | 14 | 26 |
 
-Ces 16 valeurs, déjà tirées par l'auteur, ne changent jamais avec la seed. Premières parties conseillées à 2 avec Mercure/Mars, à 3 avec Minerve/Saturne/Fortuna, à 4 avec Orcus/Poseidon/Saturne/Uranus. Garder 5 pour une table habituée.
+Ces 16 valeurs, déjà tirées par l'auteur, ne changent jamais avec la seed. Premières parties conseillées à 2 avec Fafnir/Tiamat, à 3 avec Arachné/Cthulhu/Nirriti, à 4 avec Anubis/Athéisme/Cthulhu/Janus. Garder 5 pour une table habituée.
 
 ## R02 · Force et matériel
 
@@ -136,8 +136,8 @@ Les cartes en main sont secrètes. La famille et le nombre sont publics, jamais 
 | I1 Chantage | 5 | Prendre la moitié supérieure des Pièces du plus riche unique. Si c'est soi, aucun transfert. |
 | I2 Exorcisme | 11 | Tous les jetons sur place perdent 2, minimum 1. Échange collectif obligatoire, même pour ses propres jetons. Aucun changement de Patriarche. |
 | I3 Complot déjoué | 15 | La plus grande main unique perd 1 Foule, un Autel de son choix sur le plateau et 2 Fidèles, dans la limite de ses possessions. |
-| I4 Massacre | 8 | Chaque rune présente perd jusqu'à 2 Fidèles. |
-| I5 Disperser les Fanatiques | 10 | Chaque rune présente perd 1 Foule si possible. |
+| I4 Massacre | 8 | Chaque divinité présente perd jusqu'à 2 Fidèles. |
+| I5 Disperser les Fanatiques | 10 | Chaque divinité présente perd 1 Foule si possible. |
 | I6 Larcin | 4 | Chaque adversaire avec Influence ≥ 1 ici donne une carte de sa main à l'auteur s'il en a. |
 | I7 Intimidation | 13 | Prendre un Privilège choisi chez le Patriarche le plus fort de toute la partie. Si c'est soi, aucun transfert. |
 | I8 Vandalisme | 7 | Détruire tous les Autels ici s'il y en a et qu'aucun ne subsiste à un numéro supérieur. |
@@ -166,40 +166,40 @@ Chaque ligne est une seule action. Payer d'abord. « Défausser » permet de cho
 
 | ID · Rune · Lumière | Coût | Effet |
 |---|---|---|
-| O1 Orcus · Rite d'initiation | Sacrifier un jeton ≥ 2 | Gagner autant de Fidèles que de Prêtres présents, toutes couleurs. |
+| O1 Anubis · Rite d'initiation | Sacrifier un jeton ≥ 2 | Gagner autant de Fidèles que de Prêtres présents, toutes couleurs. |
 | O2 Drain de vie | 1 Fidèle | Améliorer de 2 son jeton ici, le reprendre disponible, +2 Pièces. |
-| S1 Saturne · Rituel des Abysses | Sacrifier un jeton | Ajouter sa valeur à un de ses jetons ici, qui reste ici. C'est un sacrifice malgré le nom. |
+| S1 Cthulhu · Rituel des Abysses | Sacrifier un jeton | Ajouter sa valeur à un de ses jetons ici, qui reste ici. C'est un sacrifice malgré le nom. |
 | S2 Sanctification | 5 Fidèles et tous ses jetons disponibles, même zéro | Construire son Autel ici. |
-| E1 Mercure · Ode à la convoitise | 6 Pièces | Améliorer de 1 son jeton ici de valeur < 5 et le déplacer au numéro suivant. |
+| E1 Fafnir · Ode à la convoitise | 6 Pièces | Améliorer de 1 son jeton ici de valeur < 5 et le déplacer au numéro suivant. |
 | E2 Ode à la supercherie | Défausser 1 carte et payer 2 Pièces | Révéler la première Intrigue, gagner sa valeur de vente, la mettre dessous sans la jouer. |
-| U1 Uranus · Calice de clarté | Défausser 2 cartes | +1 Fidèle et inverser le classement ici selon R04. Le gain reste même face à une mise. |
+| U1 Janus · Calice de clarté | Défausser 2 cartes | +1 Fidèle et inverser le classement ici selon R04. Le gain reste même face à une mise. |
 | U2 Mystère des vertus | 7 Pièces | Piocher autant de Miracles que de Prêtres présents, toutes couleurs. |
-| F1 Fortuna · Voie de la loyauté | 2 Fidèles | Piocher 3 Miracles du dessous, dernier d'abord. |
+| F1 Nirriti · Voie de la loyauté | 2 Fidèles | Piocher 3 Miracles du dessous, dernier d'abord. |
 | F2 Chemin de la tentation | Défausser 2 cartes | Prendre gratuitement un Privilège visible de prix ≤ ses Pièces. |
-| MARS1 Mars · Duplicité | Défausser 1 carte et payer 3 Pièces | Jouer une autre carte de main à sceau noir, même en Lumière. |
+| MARS1 Tiamat · Duplicité | Défausser 1 carte et payer 3 Pièces | Jouer une autre carte de main à sceau noir, même en Lumière. |
 | MARS2 Incarnation | Rituel ≥ 3 | Rendre jusqu'à 3 jetons disponibles restants, puis prendre un 5 de réserve et le poser ici. |
-| N1 Minerve · Ordination d'un prêtre | 1 à 5 Fidèles | Prendre un jeton de même valeur que le paiement et le poser ici. |
+| N1 Arachné · Ordination d'un prêtre | 1 à 5 Fidèles | Prendre un jeton de même valeur que le paiement et le poser ici. |
 | N2 Veuve noire | Rituel exactement 3 | Déplacer un de ses Prêtres d'ici au numéro suivant, +1 Pièce. |
-| PSE1 Poseidon · Triomphe de la science | Rituel ≥ 4 | +1 Fidèle uniquement si aucun Prêtre adverse ici. Autel adverse admis. |
+| PSE1 Athéisme · Triomphe de la science | Rituel ≥ 4 | +1 Fidèle uniquement si aucun Prêtre adverse ici. Autel adverse admis. |
 | PSE2 Politique de la terreur | 2 Fidèles | Jouer une Intrigue de sa main puis piocher 1 Intrigue et gagner 3 Pièces. |
 
 | ID · Rune · Ténèbres | Coût | Effet |
 |---|---|---|
-| O3 Orcus · Momification | Sacrifier un jeton 1 | Chaque rune Lumière perd 1 Foule si possible. Piocher 1 Miracle. |
+| O3 Anubis · Momification | Sacrifier un jeton 1 | Chaque divinité Lumière perd 1 Foule si possible. Piocher 1 Miracle. |
 | O4 Résurrection des justes | 2 Fidèles | Gagner disponible un jeton valant le nombre de ses Prêtres disponibles avant le gain, Patriarche inclus. Voir A15. |
-| S3 Saturne · Le Réveil | Défausser 2 cartes | +2 Fidèles. Chaque joueur, auteur inclus, ayant ≥ 7 Pièces en rend exactement 7. |
+| S3 Cthulhu · Le Réveil | Défausser 2 cartes | +2 Fidèles. Chaque joueur, auteur inclus, ayant ≥ 7 Pièces en rend exactement 7. |
 | S4 Volonté de l'Ancien | 5 Fidèles | Chaque adversaire Lumière perd 1 Foule et donne une carte de son choix si possible. |
-| E3 Mercure · Raid | 2 Fidèles | Chaque adversaire Lumière donne à l'auteur jusqu'à 7 Pièces. |
+| E3 Fafnir · Raid | 2 Fidèles | Chaque adversaire Lumière donne à l'auteur jusqu'à 7 Pièces. |
 | E4 Saccage | 15 Pièces | +1 Foule et piocher 2 Miracles. |
-| U3 Uranus · Mystère des vices | Sacrifier un jeton | Piocher autant d'Intrigues que sa valeur. |
+| U3 Janus · Mystère des vices | Sacrifier un jeton | Piocher autant d'Intrigues que sa valeur. |
 | U4 Calice de la folie | Défausser 9 cartes | +2 Foules et détruire tous les Autels ici, y compris les siens. |
-| F3 Fortuna · Chemin de l'Iniquité | Sacrifier un jeton ≤ 4 | Révéler puis jouer une à une les 3 premières Intrigues. Sous la pile après chacune, même impossible, alors sans jeu ni bonus. |
+| F3 Nirriti · Chemin de l'Iniquité | Sacrifier un jeton ≤ 4 | Révéler puis jouer une à une les 3 premières Intrigues. Sous la pile après chacune, même impossible, alors sans jeu ni bonus. |
 | F4 Voie du triomphe | Rituel Patriarche ≥ 16 | Poser un 5 de réserve ici et gagner 1 Foule. |
-| MARS3 Mars · Attaque des dragons | Défausser 3 cartes | Chaque rune présente, Mars comprise, perd 1 Foule si possible. |
+| MARS3 Tiamat · Attaque des dragons | Défausser 3 cartes | Chaque divinité présente, Tiamat comprise, perd 1 Foule si possible. |
 | MARS4 Moisson du chaos | Rituel exactement 5 | Jouer un Miracle de main puis en piocher 2. |
-| N3 Minerve · Étreinte de l'araignée | 2 Pièces et défausser 2 cartes | Poser ici un sous-ensemble choisi de 4 à tous ses Prêtres disponibles. |
+| N3 Arachné · Étreinte de l'araignée | 2 Pièces et défausser 2 cartes | Poser ici un sous-ensemble choisi de 4 à tous ses Prêtres disponibles. |
 | N4 Touché par la déesse | Sacrifier un jeton ≥ 3 | +3 Pièces, piocher en ordre Intrigue, Miracle puis Privilège du dessus, poser ce dernier gratuitement. |
-| PSE3 Poseidon · Démystification | Rituel Patriarche ≥ 15 | Chaque adversaire Lumière donne une carte de son choix si possible. |
+| PSE3 Athéisme · Démystification | Rituel Patriarche ≥ 15 | Chaque adversaire Lumière donne une carte de son choix si possible. |
 | PSE4 Nihilisme | Défausser 3 cartes | Construire ici son Autel uniquement si aucun Autel, même adverse, n'y existe. |
 
 ## Arbitrages retenus pour prototype-1
@@ -213,9 +213,9 @@ Les clés A reprennent le §22 fourni. Les clés B couvrent les autres lacunes. 
 | A7–A9 | Victime choisit la carte donnée. Aucun numéro suivant à L13, donc E1 et N2 interdits. Sans vainqueur garder le PJ. |
 | A10–A12 | Inquisition conserve le vainqueur pour le PJ. Exilés et Magus seulement pour ses propres jeux. Suprématie conserve +7 et ne permet qu'une Célébration par acquisition. La reprendre à soi ne la réarme pas. |
 | A13 | Stocks finis, jamais de dette. Gains de Pièces et pioches limités au stock, y compris ventes et Aumônes. Pour une vente ou un gain simple, exiger au moins une unité disponible. Gains de Foules volontaires intégralement disponibles. Aucun jeton de substitution hors B3. |
-| A14–A16 | Personnalité sans effet sur Miracle. Résurrection consomme les 2 Fidèles même si valeur hors 1–5 ou stock absent. Incarnation exige le Rituel puis rend exactement min(3, jetons encore disponibles), choisis par Mars. |
+| A14–A16 | Personnalité sans effet sur Miracle. Résurrection consomme les 2 Fidèles même si valeur hors 1–5 ou stock absent. Incarnation exige le Rituel puis rend exactement min(3, jetons encore disponibles), choisis par Tiamat. |
 | A17–A18 | Aucun renforcement du Patriarche. La formulation littérale ferait perdre l'Aumône en cas de refus de Communauté. Retenir la lecture recommandée, renoncer préserve l'Aumône et accepter la remplace. |
-| B1 | Momification exige exactement 1 selon le texte détaillé. Mars subit sa propre Attaque. Les Autels d'un célébrant restent présents pour les attaques et le blocage de Vandalisme, exclus du classement. |
+| B1 | Momification exige exactement 1 selon le texte détaillé. Tiamat subit sa propre Attaque. Les Autels d'un célébrant restent présents pour les attaques et le blocage de Vandalisme, exclus du classement. |
 | B2 | Choix contraints, Dîmes multiples, distributions sur stock limité et réponses en ordre horaire depuis le PJ, puis par identifiant de carte. Larcin limité à la main. S4 et PSE3 acceptent aussi Privilèges et Suprématie. Un transfert public change immédiatement de détenteur. |
 | B3 | L'échange de support est gratuit. Le normaliser dans l'opération qui a besoin du stock, sans action répétable. Un échange sans conséquence sur la disponibilité d'une valeur n'ajoute pas de décision. Pour Exorcisme, rendre d'abord virtuellement tous les jetons à modifier et tester le lot entier, supports inclus. Voir le [modèle](game-model.md). |
 | B4 | Une ronde commencée se termine même si le Lieu se vide. Contrôle légal même sur Autel seul, le plus récent gagne. Inquisition bloque tout le Lieu, même un contrôleur absent. La dernière victoire antérieure reste mémorisée si le Lieu finit sans vainqueur. |

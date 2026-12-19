@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
   import Menu from '@lucide/svelte/icons/menu';
   import History from '@lucide/svelte/icons/history';
@@ -18,6 +19,7 @@
     board,
     projection,
     priority,
+    pieceLabel,
     countAltars,
     tokens,
   } from './board';
@@ -30,7 +32,7 @@
   import PlayerSheet from './PlayerSheet.svelte';
   import PlaceSheet from './PlaceSheet.svelte';
   import Folio from './layouts/Folio.svelte';
-  import Atlas from './layouts/Atlas.svelte';
+  import List from './layouts/List.svelte';
   import ThemePicker from './ThemePicker.svelte';
   import Grid from './layouts/Grid.svelte';
   import Sheet from './Sheet.svelte';
@@ -43,10 +45,9 @@
     screen,
     submit,
     cover,
-    ledger = $bindable(),
+
     changeTheme,
   }: {
-    ledger?: boolean;
     changeTheme?: (id: string | null) => void;
     screen: Screen;
     submit: (action: Action) => void;
@@ -86,7 +87,7 @@
     v.window === 'intention' && !target
       ? piece
         ? 'Choisissez un lieu au liseré coloré.'
-        : 'Sélectionnez un Prêtre pour préparer la pose.'
+        : 'Choisissez un lieu pour y poser un Prêtre.'
       : '',
   );
   let result = $derived(v.contest?.result);
@@ -95,13 +96,15 @@
     panel = 'player';
   }
   function choose(n: Place) {
-    if (
-      at === n ||
-      ((!folio || v.window !== 'intention') && !atAction(v.options, n, piece))
-    ) {
+    if (v.window === 'intention') {
+      selected = n;
+      panel = 'place';
+      return;
+    }
+    if (at === n || !atAction(v.options, n, piece)) {
       inspecting = n;
     }
-    if (v.window === 'intention' || atAction(v.options, n, piece)) selected = n;
+    if (atAction(v.options, n, piece)) selected = n;
   }
   function ask(a: Action) {
     pending = a;
@@ -130,7 +133,7 @@
     {impact}
     inspect={() => (panel = 'place')}
     {ask}
-    {submit}
+    submit={(a) => (projection(v, a)?.paid ? ask(a) : submit(a))}
     hand={() => (panel = 'hand')}
     options={() => (panel = 'options')}
     player={() => person(actor)}
@@ -144,7 +147,6 @@
     {piece}
     {choose}
     {dock}
-    bind:ledger
     bind:track
     open={(name) => (panel = name)}
     {person}
@@ -156,7 +158,7 @@
         class="logo title"
         aria-label="Menu de la partie"
         onclick={() => (panel = 'menu')}
-        ><img alt="" src="/rune.svg" width="21" />RUNE</button
+        ><img alt="" src="/rune.svg" width="21" />CULTE</button
       >
       <div class="phase fill ellipsis" aria-live="polite">
         Tour {v.turn} <span>◆</span>
@@ -298,6 +300,21 @@
         />
         <h3>{where(action.decision.at)}</h3>{/if}
       <h3>{label(v, action)}</h3>
+      {#if action.decision.kind === 'preach'}
+        {@const cost = projection(v, action)}
+        <strong>{pieceLabel(v, action.decision.piece)}</strong>
+        {#if cost}
+          {#if cost.paid}<p class="warning" role="alert">
+              Attention, cette {v.players[actor].placements + 1}ᵉ pose coûte {cost.paid}
+              Fidèle. Il vous restera {cost.followers} Fidèle(s).
+            </p>{/if}
+          <p>
+            Influence {cost.from} → {cost.to}{cost.tithe
+              ? ' · Dîme de ' + cost.tithe + ' pièce(s)'
+              : ''}
+          </p>
+        {/if}
+      {/if}
       {#if detail(v, action)}<p>{detail(v, action)}</p>{/if}
       {#if action.decision.kind === 'ability' || action.decision.kind === 'play'}<small
           >Après confirmation, les choix suivants seront obligatoires.</small
@@ -363,19 +380,13 @@
             {count > 1 ? 'lieux occupés' : 'lieu occupé'}
           {/if}
         </small>
-        {#if folio}<Atlas
+        {#if folio}<List {tiles} {screen} {track} {choose} />{:else}<Grid
             {tiles}
             {screen}
             overview
             {track}
-            choose={(n) => (inspecting = n)}
-          />
-        {:else}<Grid
-            {tiles}
-            {screen}
-            overview
-            {track}
-            choose={(n) => (inspecting = n)}
+            choose={(n) =>
+              v.window === 'intention' ? choose(n) : (inspecting = n)}
           />{/if}
       </div>
     {:else if panel === 'all'}
@@ -395,7 +406,7 @@
                 {screen.names[i]}{v.first === i ? ' · PJ' : ''}</strong
               >
               <p>
-                {p.rune} · {p.power} PD · {p.invocations
+                {deities[p.rune]} · {p.power} PD · {p.invocations
                   ? 'Ténèbres'
                   : 'Lumière'}
               </p>
@@ -426,7 +437,7 @@
         <small>Réserve · {v.bank} pièces · {v.crowds} Foules</small>
       </div>
     {:else if panel === 'place' && tile}
-      <PlaceSheet {screen} {tile} />
+      <PlaceSheet {screen} {tile} {ask} />
     {:else if panel === 'market' || panel === 'hand'}
       <HandSheet {v} market={panel === 'market'} {ask} />
     {:else if panel === 'log'}<EventLog log={screen.log} />

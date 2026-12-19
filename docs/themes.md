@@ -1,11 +1,11 @@
-# RUNE · Thèmes par joueur
+# CULTE · Thèmes par joueur
 
 **Neuf thèmes validés le 13 décembre 2026.** [Comparer les neuf vues](maquettes/comparatif-neuf.png) ou les consulter par série ([A à C](maquettes/comparatif.png), [D à F](maquettes/comparatif-DEF.png), [G à I](maquettes/comparatif-GHI.png)). Le choix appartient à la personne qui regarde l'écran. Il couvre tout ce qu'elle voit, y compris les éléments des adversaires. Deux joueurs peuvent choisir le même thème. Une rune, une couleur ou une place à table ne détermine jamais le thème.
 
 | Identifiant stable | Nom affiché | Disposition du plateau | Accès aux treize Lieux |
 |---|---|---|---|
 | `obsidienne` | [Tablettes d'obsidienne](maquettes/A-obsidienne.png) | `grid` | Grille numérotée, détail sous la grille, Faille sur toute la largeur. |
-| `registre` | [Registre de la cité](maquettes/B-registre.png) | `list` | Plan illustré à treize repères et registre détaillé. Onglets sur téléphone, double page sur grand écran. |
+| `registre` | [Registre de la cité](maquettes/B-registre.png) | `list` | Liste continue des treize lieux, sans plan ni boutons de navigation par groupe. |
 | `astrale` | [Procession astrale](maquettes/C-astrale.png) | `constellation` | Scène centrée sur un Lieu, précédent, suivant et bouton permanent « Tous les lieux ». |
 | `archipel` | [Archipel d'écume](maquettes/D-archipel.png) | `map` | Carte par secteurs, repères numérotés et index « Tous les lieux ». |
 | `arcade` | [Arcade du couchant](maquettes/E-arcade.png) | `keypad` | Pavé des treize numéros et touche d’index. |
@@ -31,7 +31,7 @@ Dans toutes les vues, consulter un autre Lieu conserve le Prêtre choisi et ne v
 - **Accueil → Apparence.** Proposer un thème par défaut pour cet appareil. Montrer les vignettes dans la même situation publique du Port, avec nom, description de la navigation et coche sur le choix actuel. À la première visite, proposer tous les thèmes découverts sans imposer de décision. En l'absence de préférence, utiliser la grille Obsidienne qui montre toute la cité.
 - **Configuration locale.** Chaque ligne humaine propose « Thème de l'appareil » ou un thème précis. Les réglages suivent la personne lors d'une réorganisation des sièges. Une fois la partie démarrée, les sièges restent fixes. Une IA ne possède aucun réglage visuel.
 - **En cours de partie → Menu → Mon thème.** « Aperçu » utilise la scène d'exemple, hors session. « Appliquer » change uniquement la préférence de la personne concernée. « Annuler » la laisse intacte. « Thème de l'appareil » supprime la personnalisation. Ne modifier le défaut de l'appareil que sur demande explicite dans Apparence.
-- **Même décideur.** Si Mercure a sélectionné son Prêtre 2 puis le Port, passer de la grille à la constellation centre la scène sur L9. Le coût, la sélection, la confirmation en attente, le panneau ouvert et la révision restent identiques. Replacer le focus sur le même contrôle logique. Ne rien soumettre. Si une nouvelle décision arrive pendant l'aperçu, fermer celui-ci et respecter la nouvelle projection.
+- **Même décideur.** Si Fafnir a sélectionné son Prêtre 2 puis le Port, passer de la grille à la constellation centre la scène sur L9. Le coût, la sélection, la confirmation en attente, le panneau ouvert et la révision restent identiques. Replacer le focus sur le même contrôle logique. Ne rien soumettre. Si une nouvelle décision arrive pendant l'aperçu, fermer celui-ci et respecter la nouvelle projection.
 - **Téléphone partagé.** Au changement d'humain, retirer toutes les données privées et la sélection locale de l'ancien écran avant de montrer le rideau. Celui-ci utilise le défaut de l'appareil, indique le prochain nom et propose « Mon thème ». À la confirmation d'identité seulement, appliquer le thème du nouveau siège et afficher sa projection. Répéter pour un don imposé, même en dehors de son tour. En revenant au premier siège, restaurer sa décision engagée depuis le moteur. Ne jamais restituer une ancienne vue privée depuis le thème.
 - **Solo et IA.** Conserver l'affichage du dernier humain confirmé pendant les décisions automatiques. Si aucun humain n'a encore confirmé, utiliser le défaut de l'appareil et une vue publique. Ne pas changer de thème pour une passe automatique.
 - **En ligne.** Chaque client conserve son propre affichage pendant toute la partie, y compris quand un autre joueur décide. L'hôte ne fixe aucun thème à la salle. Un changement d'apparence ne modifie ni les confirmations du salon ni le trafic de jeu. Voir [Colyseus](multiplayer.md).
@@ -66,7 +66,7 @@ Le répertoire `src/lib/ui/themes/` contient le schéma, le registre, les préf�
 | `id`, `name`, `description`, `order` | Identifiant ASCII stable en minuscules avec chiffres et tirets, identique au dossier et unique. Nom et résumé en français, ordre entier. Les lettres A à I sont des repères de maquette. |
 | `layout` | Identifiant d'une disposition existante. Les neuf premières sont décrites en tête du document. |
 | `scheme` | La valeur `light` applique le papier et les encres aux contrôles. Le défaut est sombre. |
-| `sharedArt` | La valeur `true` permet aux vues communes de réutiliser les illustrations de référence. Le plan du Registre et ses extraits utilisent la planche de la cité. |
+| `sharedArt` | La valeur `true` permet aux vues communes de réutiliser les illustrations de référence. Les vignettes du Registre utilisent la planche de la cité. |
 | `preview` | Chemin relatif vers une vignette publique de la scène du Port. |
 | `colors` | Valeurs hexadécimales pour fond, surface, texte, texte secondaire, accent, cible, texte sur cible, bordure de contrôle et focus. Hériter des signes distinctifs des joueurs. |
 | `fonts` | Familles titre et texte, replis système obligatoires. Pour une police locale supplémentaire, inclure fichiers et licence. |

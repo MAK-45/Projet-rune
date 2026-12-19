@@ -1,4 +1,4 @@
-# RUNE · Consignes pour Codex
+# CULTE · Consignes pour Codex
 
 Projet francophone. Lire [PLAN.md](PLAN.md) et le document du jalon avant toute modification. Le socle SvelteKit est installé. Le moteur de jeu reste à développer.
 

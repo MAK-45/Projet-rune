@@ -79,16 +79,16 @@ it('TH05 carte et registre montrent les treize lieux, les mêmes cibles et les f
     expect(body).toContain('Sam influence 1');
     expect(body).not.toContain('I2a');
   }
-  for (const ledger of [false, true]) {
+  {
     const body = render(Board, {
-      props: { screen, cover: noop, submit: noop, ledger },
+      props: { screen, cover: noop, submit: noop },
     }).body;
-    expect(body).toContain('Vue d’ensemble');
-    expect(body).toContain('Plan des treize lieux');
+    expect(body).not.toContain('Aller aux lieux');
+    expect(body).not.toContain('Plan des treize lieux');
     expect(body).toContain('Registre des lieux');
     expect(body).not.toContain('class="board ');
     expect(body).toContain('Repérer Sam');
-    expect(body).toContain('Agrandir le plateau');
+    expect(body).not.toContain('Agrandir le plateau');
   }
   expect(store.getItem(key)).toBe(before);
 });

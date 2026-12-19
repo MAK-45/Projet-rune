@@ -60,7 +60,7 @@ export function issue(players: Identity[], seed: string) {
     return 'Profil inconnu.';
   const fixed = players.map((p) => p.rune).filter((r) => r !== 'random');
   if (new Set(fixed).size !== fixed.length)
-    return 'Choisissez une rune différente pour chaque joueur.';
+    return 'Choisissez une divinité différente pour chaque joueur.';
   if (seed && (!/^\d+$/.test(seed) || Number(seed) > 0xffffffff))
     return 'La graine doit être un entier de 0 à 4 294 967 295.';
   return '';

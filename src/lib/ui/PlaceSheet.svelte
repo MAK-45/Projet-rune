@@ -5,7 +5,13 @@
   import { pieceLabel, priority, type Tile } from './board';
   import type { Screen } from './controller';
   import Card from './Card.svelte';
-  let { screen, tile }: { screen: Screen; tile: Tile } = $props();
+  import type { Action } from '../engine';
+  import { projection } from './board';
+  let {
+    screen,
+    tile,
+    ask,
+  }: { screen: Screen; tile: Tile; ask?: (a: Action) => void } = $props();
   let v = $derived(screen.view);
   let at = $derived(tile.at);
   let place = $derived(data.places[at]);
@@ -28,6 +34,24 @@
       : place.minCrowds + ' Foule(s) minimum'}</small
   >
   {#if v.contest?.at === at}<p class="aqua">{priority(v, screen.names)}</p>{/if}
+  {#if ask && v.window === 'intention'}
+    <h3>Choisir un Prêtre</h3>
+    {#each v.options.filter((a) => a.decision.kind === 'preach' && a.decision.at === at) as action (action)}
+      {#if action.decision.kind === 'preach'}
+        {@const impact = projection(v, action)}
+        <button class="secondary between" onclick={() => ask?.(action)}>
+          <strong>{pieceLabel(v, action.decision.piece)}</strong>
+          {#if impact}<span
+              >Influence {impact.from} → {impact.to}{impact.paid
+                ? ' · −1 Fidèle'
+                : ''}</span
+            >{/if}
+        </button>
+      {/if}
+    {:else}<p class="warning">
+        Aucune pose possible ici après paiement.
+      </p>{/each}
+  {/if}
   <h3>Influence</h3>
   {#each tile.people as p (p.seat)}
     <div class="pane stack">

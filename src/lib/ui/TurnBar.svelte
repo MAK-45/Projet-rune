@@ -3,8 +3,6 @@
   import { resolve } from '$app/paths';
   import type { Screen } from './controller';
   import { labels } from './session';
-  import Atlas from './layouts/Atlas.svelte';
-  import { board } from './board';
   import { portrait } from './library';
   let {
     screen,
@@ -31,13 +29,6 @@
 <svelte:document onvisibilitychange={schedule} />
 {#if screen.theme.layout === 'list'}
   <div class="watch">
-    <div inert>
-      <Atlas
-        {screen}
-        tiles={board(screen.view, screen.names, screen.visited)}
-        overview
-      />
-    </div>
     <section class="center">
       <div class="eyebrow divider">
         Tour {screen.view.turn} · {labels[turn.role]}
@@ -67,7 +58,6 @@
     align-content: center;
     justify-items: center;
   }
-  .watch > div,
   .watch section {
     width: min(100%, 58dvh, 680px);
   }

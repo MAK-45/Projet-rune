@@ -1,12 +1,12 @@
-# RUNE · Interface mobile
+# CULTE · Interface mobile
 
 ## Registre de la cité · 14 décembre 2026
 
 Depuis **Apparence**, sélectionner l’aperçu du Port puis **Appliquer** pour choisir le thème de l’appareil. Au démarrage, chaque humain peut conserver ce défaut ou choisir son propre thème. Le bouton **Mon thème** reste accessible sur l’écran de transmission et dans le menu du plateau. Les IA ne choisissent pas de thème.
 
-Le Registre s’ouvre sur un **plan illustré de la cité**. Les treize repères sont ancrés aux bâtiments, depuis la Caserne au nord jusqu’au Port au sud. Les distances et le fleuve sont décoratifs. Chaque sceau indique le symbole, la couleur et l’influence d’un joueur. Son nom apparaît aussi quand il est seul au lieu. Toucher un pseudo dans le bandeau pour repérer les positions de cette personne, puis sa fiche pour voir ses ressources. **Tous** compare les sièges. **Vue d’ensemble** permet de consulter les lieux sans modifier sa cible.
+Le Registre présente les treize lieux dans une seule liste défilante. Toucher le nom d’un joueur met ses présences en évidence. Le symbole ⛩ identifie un Autel.
 
-Sur téléphone, **Plan** et **Registre** alternent entre la carte et les entrées détaillées. Dès 900 pixels de large, les deux pages s’affichent côte à côte. Les raccourcis 1–3, 4–6, 7–9 et 10–13 rejoignent directement chaque groupe. À la phase d’intention, toucher un lieu pour le sélectionner, puis une deuxième fois pour ouvrir la fiche. Le Prêtre sélectionné et la cible sont communs aux deux vues. Seule la commande de pose valide le coup.
+Dans tous les thèmes, toucher un lieu ouvre sa fiche avec les Prêtres autorisés et leur influence projetée. Toute pose payante demande confirmation et annonce le nombre de Fidèles restant. La résolution présente les actions publiques et leurs conséquences, puis un bilan par lieu. Chaque écran attend **OK**, même sans animations.
 
 La [planche originale](../src/lib/ui/themes/packs/registre/cite.webp) fournit aussi les vues rapprochées du registre, la couverture et le fond de la configuration. Les titres utilisent Fraunces et le texte Source Sans 3. Les repères disponibles sont vert pin. Les lieux inaccessibles affichent un cadenas. Un sceau frappe la position jouée sur le plan, une carte publique se déploie et les effets s’inscrivent sous le plan. Les contrôles de réduction des mouvements et de passage des animations restent communs aux thèmes.
 
@@ -35,7 +35,7 @@ La [planche originale](../src/lib/ui/themes/packs/registre/cite.webp) fournit au
 
 ![G, rosace en vitrail avec les treize Lieux. H, planche de bande dessinée pop. I, photo monochrome et réglette orange.](maquettes/comparatif-GHI.png)
 
-**Même décision au tour 2.** Mars a 3 Fidèles et a posé un Prêtre de 1 au Port. Mercure, avec 3 Fidèles et 5 Pièces, sélectionne son Prêtre de 2. La pose est gratuite. Elle porterait son Influence locale de 0 à 2, devant Mars à 1. Les deux tarifs du Port s'appliquent seulement si Mercure bénéficie ensuite de son effet.
+**Même décision au tour 2.** Tiamat a 3 Fidèles et a posé un Prêtre de 1 au Port. Fafnir, avec 3 Fidèles et 5 Pièces, sélectionne son Prêtre de 2. La pose est gratuite. Elle porterait son Influence locale de 0 à 2, devant Tiamat à 1. Les deux tarifs du Port s'appliquent seulement si Fafnir bénéficie ensuite de son effet.
 
 Ces maquettes statiques au format 412 × 916 sont exportées en triple résolution. Elles comparent la présentation du même état avant confirmation. Les panneaux secondaires, le défilement et les interactions tactiles sont décrits plus bas. **Les neuf thèmes A à I sont validés.** Chaque humain choisit son affichage, y compris sur un appareil partagé. Voir [choix, stockage et ajout d’un thème](themes.md).
 
@@ -125,7 +125,7 @@ Le contrôleur traduit les options du [moteur](game-model.md) en boutons, cibles
 | Prier | Afficher ce qui devient indisponible, puis uniquement les Lieux d'effet autorisés et « Sans bénéfice ». L2 montre les destinations avec prix et collision. L7 indique les jetons retournables. |
 | Transactions | Valoriser les Intrigues vendables, y compris scellées, et les Privilèges achetables. Recalcul après chaque achat ou vente. « Terminer » reste accessible. |
 | Résolution | Cadrer le Lieu actif, annoncer le décideur même absent. Mettre en avant cartes, aptitudes et « Passer ». Montrer pourquoi une priorité (mise, Calice, contrôle, Inquisition) change le résultat. |
-| Choix successifs | Afficher source, coût, choix déjà faits, compteur et prochain champ. Cibles valides seules entourées, sélection cochée. Pour une réponse imposée, masquer la main précédente et indiquer le destinataire. Une carte révélée par Fortuna apparaît seule. |
+| Choix successifs | Afficher source, coût, choix déjà faits, compteur et prochain champ. Cibles valides seules entourées, sélection cochée. Pour une réponse imposée, masquer la main précédente et indiquer le destinataire. Une carte révélée par Nirriti apparaît seule. |
 | Effet et clôture | Afficher vainqueur, calcul et éventuel départage, accepter ou renoncer. Communauté montre explicitement « Effet à la place de N Pièces » ou « Garder l'Aumône ». Journaliser gains réels, pertes, retours, nouveau PJ et contrôle des victoires. |
 
 Confirmer avant d'envoyer un début d'action impliquant paiement, révélation ou fin de participation. Permettre l'annulation de toute sélection purement locale. Expliquer qu'une première décision déjà envoyée engage sa suite. Aucun double envoi pendant la transition. Avancer automatiquement les transitions internes, les passes seules et les choix forcés sans alternative, avec trace lisible. Ne pas interrompre un humain pour une passe automatique. Une perte de focus recouvre immédiatement les informations privées.

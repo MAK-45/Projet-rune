@@ -86,7 +86,7 @@ export const abilities: Record<
   O3: {
     name: 'Momification',
     cost: 'Sacrifier un jeton 1',
-    text: 'Chaque rune Lumière perd 1 Foule si possible. Piocher 1 Miracle.',
+    text: 'Chaque divinité Lumière perd 1 Foule si possible. Piocher 1 Miracle.',
   },
   O4: {
     name: 'Résurrection des justes',
@@ -136,7 +136,7 @@ export const abilities: Record<
   MARS3: {
     name: 'Attaque des dragons',
     cost: 'Défausser 3 cartes',
-    text: 'Chaque rune présente, Mars comprise, perd 1 Foule si possible.',
+    text: 'Chaque divinité présente, Tiamat comprise, perd 1 Foule si possible.',
   },
   MARS4: {
     name: 'Moisson du chaos',
@@ -188,8 +188,8 @@ export const effects: Record<string, string> = {
   I1: "Prendre la moitié supérieure des Pièces du plus riche unique. Si c'est soi, aucun transfert.",
   I2: 'Tous les jetons sur place perdent 2, minimum 1. Échange collectif obligatoire, même pour ses propres jetons. Aucun changement de Patriarche.',
   I3: 'La plus grande main unique perd 1 Foule, un Autel de son choix sur le plateau et 2 Fidèles, dans la limite de ses possessions.',
-  I4: "Chaque rune présente perd jusqu'à 2 Fidèles.",
-  I5: 'Chaque rune présente perd 1 Foule si possible.',
+  I4: "Chaque divinité présente perd jusqu'à 2 Fidèles.",
+  I5: 'Chaque divinité présente perd 1 Foule si possible.',
   I6: "Chaque adversaire avec Influence ≥ 1 ici donne une carte de sa main à l'auteur s'il en a.",
   I7: "Prendre un Privilège choisi chez le Patriarche le plus fort de toute la partie. Si c'est soi, aucun transfert.",
   I8: "Détruire tous les Autels ici s'il y en a et qu'aucun ne subsiste à un numéro supérieur.",

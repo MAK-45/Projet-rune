@@ -1,8 +1,5 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import Book from '@lucide/svelte/icons/book-open-text';
-  import Compass from '@lucide/svelte/icons/compass';
-  import Expand from '@lucide/svelte/icons/maximize-2';
   import Menu from '@lucide/svelte/icons/menu';
   import Scroll from '@lucide/svelte/icons/scroll-text';
   import Users from '@lucide/svelte/icons/users';
@@ -14,7 +11,6 @@
   import { phase } from '../decisions';
   import { effects } from '../descriptions';
   import { priority, type Tile } from '../board';
-  import Atlas from './Atlas.svelte';
   import List from './List.svelte';
 
   let {
@@ -23,7 +19,6 @@
     selected,
     piece,
     choose,
-    ledger = $bindable(),
     track = $bindable(),
     open,
     person,
@@ -34,7 +29,6 @@
     selected?: Place;
     piece?: string;
     choose: (place: Place) => void;
-    ledger?: boolean;
     track?: number;
     open: (name: 'menu' | 'log' | 'all' | 'overview' | 'place') => void;
     person: (i: number) => void;
@@ -52,7 +46,7 @@
     <button aria-label="Menu" onclick={() => open('menu')}
       ><Menu size={21} /></button
     >
-    <div class="fill"><b>RUNE</b> <span>Registre de la cité</span></div>
+    <div class="fill"><b>CULTE</b> <span>Registre de la cité</span></div>
     <div class="when">
       <strong>Tour {v.turn}</strong><span>{phase(v)}</span>
     </div>
@@ -60,7 +54,11 @@
       ><Scroll size={22} /></button
     >
   </div>
-  <div class="firms" role="group" aria-label="Repérer un joueur sur le plan">
+  <div
+    class="firms"
+    role="group"
+    aria-label="Repérer un joueur dans le registre"
+  >
     {#each v.players as p, i (p.color)}
       {@const color = colors[p.color]}
       <button
@@ -72,7 +70,6 @@
         aria-pressed={i === track}
         onclick={() => {
           track = track === i ? undefined : i;
-          ledger = false;
         }}
       >
         <b>{color.symbol}</b><span class="ellipsis">{screen.names[i]}</span>
@@ -85,31 +82,10 @@
       aria-label="Comparer tous les joueurs"><Users size={19} />Tous</button
     >
   </div>
-  <div class="spread" class:reading={ledger}>
-    <section class="plan" aria-label="Plan de la cité">
-      <Atlas {screen} {tiles} {selected} {piece} {choose} {track} />
-    </section>
-    <section class="entries scroll" aria-label="Registre des lieux">
-      <h2 class="divider">Registre des lieux</h2>
-      {#key ledger}<List {screen} {tiles} {selected} {piece} {choose} />{/key}
-    </section>
-  </div>
-  <div class="ribbon">
-    <div class="tabs">
-      <button aria-pressed={!ledger} onclick={() => (ledger = false)}
-        ><Compass size={18} />Plan</button
-      >
-      <button aria-pressed={!!ledger} onclick={() => (ledger = true)}
-        ><Book size={18} />Registre</button
-      >
-    </div>
-    <button
-      class="enlarge"
-      aria-label="Agrandir le plateau"
-      onclick={() => open('overview')}
-      ><Expand size={17} /><span>Vue d’ensemble</span></button
-    >
-  </div>
+  <section class="entries scroll" aria-label="Registre des lieux">
+    <h2 class="divider">Registre des lieux</h2>
+    <List {screen} {tiles} {selected} {piece} {choose} {track} />
+  </section>
   <div class="desk scroll">
     {#if track !== undefined}
       {@const index = track}
@@ -158,12 +134,11 @@
     max-width: 680px;
     margin: auto;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
     background: var(--paper);
     box-shadow: 0 0 42px #37230b40;
   }
-  .mast,
-  .ribbon {
+  .mast {
     display: flex;
     align-items: center;
     color: #fff4d8;
@@ -184,8 +159,7 @@
     font: 700 0.94rem var(--title);
     margin-left: 10px;
   }
-  .mast button,
-  .enlarge {
+  .mast button {
     color: var(--brass);
   }
   .when {
@@ -197,8 +171,7 @@
   .when span {
     color: var(--brass);
   }
-  .mast button:focus-visible,
-  .ribbon button:focus-visible {
+  .mast button:focus-visible {
     outline-color: var(--brass);
   }
   .firms {
@@ -258,15 +231,6 @@
     color: var(--accent);
     border-left: 1px solid var(--line);
   }
-  .spread {
-    min-height: 0;
-    overflow: auto;
-    position: relative;
-  }
-  .plan {
-    height: 100%;
-    min-height: 380px;
-  }
   .entries {
     height: 100%;
     padding: 0 12px 12px;
@@ -274,23 +238,6 @@
   .entries h2 {
     padding-top: 14px;
     color: var(--accent);
-  }
-  .ribbon {
-    border-block: 3px double var(--brass);
-    justify-content: space-between;
-  }
-  .tabs {
-    display: flex;
-    gap: 2px;
-  }
-  .tabs button,
-  .enlarge {
-    padding: 0 10px;
-    font-weight: bold;
-  }
-  .tabs [aria-pressed='true'] {
-    color: var(--brass);
-    box-shadow: inset 0 -3px var(--brass);
   }
   .desk {
     border-top: 1px solid var(--border);
@@ -336,80 +283,25 @@
     .firms:has(button:nth-child(5)) small {
       display: none;
     }
-    .enlarge {
-      font-size: 0.84rem;
-      padding: 0 5px;
-    }
-  }
-  @media (max-width: 368px) {
-    .enlarge span {
-      display: none;
-    }
-  }
-  @media (max-width: 899px) {
-    .reading .plan,
-    .spread:not(.reading) .entries {
-      display: none;
-    }
   }
   @media (min-width: 900px) {
     .folio {
-      max-width: min(1380px, max(980px, 144dvh));
-      grid-template-columns: minmax(0, 1.58fr) minmax(350px, 1fr);
-      grid-template-rows: auto auto minmax(0, 1fr) auto;
-      column-gap: 0;
+      max-width: 1120px;
+      grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+      grid-template-rows: auto auto 1fr;
     }
-    .mast {
-      grid-column: 1/-1;
-      padding-inline: 16px;
-      min-height: 58px;
-    }
-    .mast b {
-      font-size: 1.75rem;
-    }
+    .mast,
     .firms {
-      grid-column: 1;
-      grid-row: 2;
-      min-height: 58px;
-    }
-    .spread {
-      display: contents;
-    }
-    .plan {
-      grid-column: 1;
-      grid-row: 3/5;
-      min-height: 0;
-      overflow: auto;
+      grid-column: 1/-1;
     }
     .entries {
-      grid-column: 2;
-      grid-row: 2/4;
-      border-left: 5px double var(--border);
-      padding-inline: 20px;
-      box-shadow: inset 12px 0 18px -16px #674d22;
+      grid-column: 1;
+      border-right: 4px double var(--border);
     }
     .desk {
       grid-column: 2;
-      grid-row: 4;
-      max-height: 52dvh;
-      padding: 8px 18px 14px;
-      border: 3px double var(--border);
-    }
-    .ribbon {
-      grid-column: 1;
-      grid-row: 3/5;
-      align-self: start;
-      justify-self: center;
-      z-index: 2;
-      border-radius: 0 0 10px 10px;
-      border-top: 0;
-    }
-    .tabs {
-      display: none;
-    }
-    .enlarge {
-      font-size: 0.9rem;
-      min-height: 48px;
+      max-height: none;
+      min-height: 0;
     }
   }
 </style>

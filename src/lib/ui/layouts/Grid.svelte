@@ -52,7 +52,13 @@
         where(at),
         tile.status,
         locked ? 'indisponible' : on ? 'accessible' : '',
-        ...tile.people.map((p) => p.name + ' influence ' + p.influence),
+        ...tile.people.map(
+          (p) =>
+            p.name +
+            ' influence ' +
+            p.influence +
+            (p.hasAltar ? ' avec autel' : ''),
+        ),
       ].join(' ')}
       onclick={() => choose(at)}
     >
@@ -67,9 +73,9 @@
         <span
           class={['presence', { marked: p.seat === track }]}
           style:--tone={p.tone}
-          ><span>{p.symbol}</span><b class="ellipsis">{p.name}</b><strong
-            >{p.influence}</strong
-          ></span
+          ><span>{p.hasAltar ? '⛩' : p.symbol}</span><b class="ellipsis"
+            >{p.name}</b
+          ><strong>{p.influence}</strong></span
         >
       {/each}
       <span class="label">{short(at)}</span>

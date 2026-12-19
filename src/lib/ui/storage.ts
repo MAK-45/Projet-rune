@@ -4,6 +4,7 @@ import { assertInvariants } from '../engine/invariants';
 import type { Store } from './themes/preferences';
 
 export type Entry = {
+  resolution?: { at: number; finished: boolean; highlights: string[] };
   turn: number;
   revision: number;
   lines: string[];

@@ -57,7 +57,7 @@
 </script>
 
 <svelte:head>
-  <title>RUNE · La Cité éternelle</title>
+  <title>CULTE · La Cité éternelle</title>
   <meta
     name="description"
     content="Un jeu de stratégie et d’influence pour 2 à 5 joueurs sur le même appareil. Explorez la cité et choisissez votre voie de victoire."
@@ -85,7 +85,7 @@
         onclick={() => (page = 'settings')}><Settings size={22} /></button
       >
       <section class={['center', { saved: !!resume }]}>
-        <h1>RUNE</h1>
+        <h1>CULTE</h1>
         <div class="subtitle title divider"><span>La Cité éternelle</span></div>
         {#if warning}<p class="warning">{warning}</p>{/if}
         <div class="start">

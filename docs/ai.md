@@ -87,9 +87,9 @@ La [campagne complémentaire](../scripts/campaign.ts) conserve la seed 1. Les 28
 
 | Trace du lot | Sièges dans l’ordre | Décisions | Tours sans progression | Débuts de tour répétés |
 |---|---|---|---|---|
-| 56.json | Mars, Mercure | 4 696 | 199 | 3 |
-| 64.json | Mars, Mercure, Fortuna | 6 681 | 194 | 0 |
+| 56.json | Tiamat, Fafnir | 4 696 | 199 | 3 |
+| 64.json | Tiamat, Fafnir, Nirriti | 6 681 | 194 | 0 |
 
 Les deux parties aléatoires atteignent 200 tours sans vainqueur. Les états restent valides et rejouables. Ces observations ne démontrent ni une boucle infinie ni un nul. La politique uniforme reste un diagnostic.
 
-Les Foules interviennent dans 97 des 100 victoires standard. Mars gagne 29 fois en 39 participations, Mercure 2 fois en 44. Ces écarts justifient d’étudier les décisions et la corrélation entre PD et premier siège avec davantage de seeds avant toute modification. Le catalogue reste provisoire. Les scores de Lieu et le coût d’accès futur du profil expert sont des estimations. Les essais entre profils homogènes ne démontrent aucun avantage de l’expert sur des humains ou sur les autres profils.
+Les Foules interviennent dans 97 des 100 victoires standard. Tiamat gagne 29 fois en 39 participations, Fafnir 2 fois en 44. Ces écarts justifient d’étudier les décisions et la corrélation entre PD et premier siège avec davantage de seeds avant toute modification. Le catalogue reste provisoire. Les scores de Lieu et le coût d’accès futur du profil expert sont des estimations. Les essais entre profils homogènes ne démontrent aucun avantage de l’expert sur des humains ou sur les autres profils.

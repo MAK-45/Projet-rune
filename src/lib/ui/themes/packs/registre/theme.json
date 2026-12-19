@@ -2,7 +2,7 @@
   "id": "registre",
   "name": "Registre de la cité",
   "order": 2,
-  "description": "Plan gravé, sceaux d’influence et registre des treize lieux.",
+  "description": "Les treize lieux en liste continue, avec leurs effets et les forces en présence.",
   "layout": "list",
   "scheme": "light",
   "sharedArt": true,

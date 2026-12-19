@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { SvelteMap } from 'svelte/reactivity';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import Chevron from '@lucide/svelte/icons/chevron-right';
   import { playable, atAction, projection, type Tile } from '../board';
@@ -13,48 +12,22 @@
     tiles,
     selected,
     piece,
+    track,
     choose,
   }: {
     screen: Screen;
     tiles: Tile[];
     selected?: Place;
     piece?: string;
+    track?: number;
     choose: (at: Place) => void;
   } = $props();
   let v = $derived(screen.view);
-  const rows = new SvelteMap<number, HTMLElement>();
-  const groups = [
-    [1, 3],
-    [4, 6],
-    [7, 9],
-    [10, 13],
-  ];
-  function jump(first: number) {
-    const row = rows.get(first);
-    row?.focus({ preventScroll: true });
-    row?.scrollIntoView({ block: 'start' });
-  }
-  function register(at: number, open: boolean) {
-    return (node: HTMLElement) => {
-      rows.set(at, node);
-      if (open) node.scrollIntoView({ block: 'nearest' });
-      return () => {
-        rows.delete(at);
-      };
-    };
+  function reveal(node: HTMLElement) {
+    node.scrollIntoView({ block: 'nearest' });
   }
 </script>
 
-<nav aria-label="Aller aux lieux">
-  {#each groups as [first, last] (first)}
-    <button
-      class={selected && selected >= first && selected <= last
-        ? 'primary'
-        : 'secondary'}
-      onclick={() => jump(first)}>{first} – {last}</button
-    >
-  {/each}
-</nav>
 <div>
   {#each tiles as tile (tile.at)}
     {@const at = tile.at}
@@ -73,10 +46,16 @@
         tile.status,
         locked ? 'indisponible' : legal ? 'accessible' : '',
         effects['L' + at],
-        ...tile.people.map((p) => p.name + ' influence ' + p.influence),
+        ...tile.people.map(
+          (p) =>
+            p.name +
+            ' influence ' +
+            p.influence +
+            (p.hasAltar ? ' avec autel' : ''),
+        ),
       ].join(' ')}
       onclick={() => choose(at)}
-      {@attach register(at, open)}
+      {@attach open ? reveal : undefined}
     >
       <span class="engraving" style={vignette(at)}></span>
       <b class="number">{String(at).padStart(2, '0')}</b>
@@ -91,8 +70,12 @@
       {#if locked}<Lock size={16} />{:else}<Chevron size={18} />{/if}
       {#if tile.people.length || impact}
         <span class="forces line wrap">
-          {#each tile.people as p (p.seat)}<b style:color={p.tone}
-              >{p.symbol} {p.name} {p.influence}</b
+          {#each tile.people as p (p.seat)}<b
+              class:tracked={p.seat === track}
+              style:color={p.tone}
+              >{p.symbol}
+              {p.hasAltar ? '⛩ Autel · ' : ''}{p.name}
+              {p.influence}</b
             >{/each}
           {#if impact}<b class="aqua">Vous {impact.from} → {impact.to}</b>{/if}
         </span>
@@ -103,19 +86,9 @@
 </div>
 
 <style>
-  nav {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background: var(--base);
-    padding: 6px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  nav button {
-    padding-inline: 1px;
+  .tracked {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
   .row {
     width: 100%;
@@ -125,7 +98,7 @@
     padding: 10px 5px;
     text-align: left;
     border-bottom: 1px solid var(--line);
-    scroll-margin-top: 68px;
+
     position: relative;
   }
   .number {

@@ -1,3 +1,6 @@
+import { render } from 'svelte/server';
+import PlaceSheet from '../../src/lib/ui/PlaceSheet.svelte';
+import { reports } from '../../src/lib/ui/resolution';
 import { expect, it } from 'vitest';
 import { Table } from '../../src/lib/ui/controller';
 import { setup } from '../engine/ability-fixtures';
@@ -5,7 +8,7 @@ import { deal } from '../engine/card-fixtures';
 import { game, place } from '../engine/fixtures';
 import { fixture, memory } from './fixtures';
 import { key } from '../../src/lib/ui/storage';
-import { atAction, projection } from '../../src/lib/ui/board';
+import { atAction, board, projection } from '../../src/lib/ui/board';
 
 it('UI02 confirme une seule pose, masque la main en passant et refuse la décision périmée', () => {
   const s = game();
@@ -96,6 +99,17 @@ it('UI03 les passes seules sont publiques et automatiques', () => {
     (o) => o.decision.kind === 'takeEffect',
   )!;
   const after = table.submit(effect)!;
+  const pages = reports(after.log, result.view.revision);
+  expect(pages.at(-1)?.title).toMatch(/Bilan/);
+  expect(pages.at(-1)?.lines.join(' ')).toMatch(
+    /Alix remporte.*Alix .*\+1 Fidèle/,
+  );
+  expect(reports(after.log, after.view.revision)).toEqual([]);
+  expect(
+    reports(result.log, v.revision).filter((p) =>
+      p.lines.some((l) => l.includes('passe')),
+    ),
+  ).toHaveLength(2);
   expect(
     after.log.flatMap((e) => e.cues).find((c) => c.kind === 'effect'),
   ).toMatchObject({
@@ -162,4 +176,18 @@ it('TH05 le Port montre 2 contre 1 sans débiter le tarif de son effet', () => {
   });
   expect(table.read()).toEqual(screen);
   expect(screen.view.players[0].coins).toBe(5);
+});
+
+it('la fiche du lieu propose les Prêtres autorisés et annonce la pose payante', () => {
+  const state = game();
+  state.players[0].placements = 3;
+  const { table } = fixture(state);
+  const screen = table.reveal(0)!;
+  const tiles = board(screen.view, screen.names, []);
+  const sheet = (index: number) =>
+    render(PlaceSheet, { props: { screen, tile: tiles[index], ask: () => {} } })
+      .body;
+  expect(sheet(2)).toContain('Prêtre 2');
+  expect(sheet(2)).toContain('−1 Fidèle');
+  expect(sheet(3)).toContain('Aucune pose possible');
 });

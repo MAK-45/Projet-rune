@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { deities } from '$lib/ui/deities';
   import User from '@lucide/svelte/icons/user';
   import Coins from '@lucide/svelte/icons/coins';
   import Users from '@lucide/svelte/icons/users';
@@ -77,7 +78,7 @@
       <img class="avatar" src={portrait(p.rune)} alt="" />
       <span class="fill"
         ><strong class="ellipsis">{screen.names[actor]}</strong><small
-          class="ellipsis">{p.rune} · {p.power} PD</small
+          class="ellipsis">{deities[p.rune]} · {p.power} PD</small
         ></span
       >
     </button>

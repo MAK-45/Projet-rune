@@ -1,10 +1,12 @@
-# Contrat du moteur RUNE
+# Contrat du moteur CULTE
 
 Le répertoire `src/lib/engine/` est un module TypeScript strict, indépendant de Svelte, Node, du réseau, de l'IA et du stockage. [Règles et catalogue](rules.md) font partie du contrat. Les identifiants L, M, I, P et ceux des aptitudes y sont stables. Les blocs suivants spécifient des types, sans fournir d'implémentation.
 
 ## État canonique sérialisable
 
 [createGame](../src/lib/engine/setup.ts) attend `prototype-1` pour chacun des champs `rules` et `catalog`. La configuration conserve les choix `random` et la seed d’origine. Les runes attribuées figurent dans `players` et `rng` contient l’état du générateur après distribution.
+
+Les identifiants `Rune` restent stables pour les sauvegardes et les relectures. [Les noms affichés](../src/lib/ui/deities.ts) correspondent aux puissances du tableau 20 de la spécification.
 
 ```ts
 type Seat = 0 | 1 | 2 | 3 | 4
@@ -152,7 +154,7 @@ Aucun choix libre de montant hors tableau. Les différences de coût et de cible
 1. Initialiser une file horaire de sièges actifs pour l'Intention, puis empiler l'ouverture éventuelle. Vider les cadres terminés. À la fin des transactions du dernier siège, passer à `scan(1)`.
 2. `scan(n)` saute les Lieux non activés. Pour un Lieu actif, créer le concours et empiler au-dessus de `scan(n+1)` le nettoyage puis la ronde. Une ronde vidée fige le résultat R04 et empile les Communautés puis le vainqueur si non bloqué. Chaque effet consomme son entrée avant de suspendre la file. Le nettoyage verse les Aumônes et libère les pièces.
 3. `resolve` conserve le programme par ID, l'étape, les cartes en cours et les paramètres. Une carte quitte sa main à l'engagement, après évaluation du maximum de I3. Pour un don, figer la file des victimes, ignorer celles sans carte admissible, dépiler au dernier transfert. Un effet suspendu ne redémarre jamais. Pour L11, les cartes en attente ne sont dans aucune main. Ne jamais exposer les options d'un autre siège.
-4. Exemple — Poseidon lance PSE2 avec I6. Après paiement, I6 attend les dons en ordre PJ. Le dernier don remet I6 sous la pile, déclenche éventuellement Exilés, puis Poseidon pioche et gagne 3. La ronde reprend au siège suivant, même si ce siège vient de donner.
+4. Exemple — Athéisme lance PSE2 avec I6. Après paiement, I6 attend les dons en ordre PJ. Le dernier don remet I6 sous la pile, déclenche éventuellement Exilés, puis Athéisme pioche et gagne 3. La ronde reprend au siège suivant, même si ce siège vient de donner.
 5. `scan(14)` exécute R06. En cas de victoire, pile vide, résultat permanent et `getLegalActions` vide. Sinon nouvelle ouverture. La normalisation automatique ne traverse jamais une décision volontaire de Prier ou de passer une ronde. L'adaptateur peut soumettre une unique option forcée et doit alors la journaliser.
 
 ### Résolution à l’étape 3.6
@@ -219,19 +221,19 @@ Vandalisme exige au moins un Autel sur le Lieu actif et aucun sur les Lieux suiv
 
 Inquisition ne peut bloquer le même Lieu qu’une fois. Elle supprime les bénéfices, les Communautés et les aumônes, mais conserve le vainqueur pour la désignation du Premier Joueur. Prise de contrôle libère immédiatement les Prêtres du Lieu avec perte des mises et bonus locaux. Les Autels restent en place. Tant que la ronde est ouverte, même après le départ du dernier Prêtre, la dernière Prise de contrôle détermine le [vainqueur](../src/lib/engine/contest.ts) avant les mises et le Calice de clarté.
 
-### Orcus et Saturne (3.16)
+### Anubis et Cthulhu (3.16)
 
 La [ronde](../src/lib/engine/abilities/index.ts) propose les aptitudes de la face courante. Les choix de sacrifice, de cible et de défausse restent privés jusqu’à l’engagement. Pour le Rituel des Abysses, le moteur ne propose un sacrifice que si au moins un jeton local peut ensuite être amélioré. Sanctification rend automatiquement tous les jetons disponibles et conserve le Patriarche.
 
-[Orcus](../src/lib/engine/abilities/orcus.ts) compte les Prêtres du Lieu pour le Rite d’initiation et ses seuls Prêtres disponibles pour Résurrection. Cette dernière débite les deux Fidèles même si le gain échoue (A15). Pour Momification, si la pile de Miracles est vide, le moteur exige au moins une Foule à retirer en Lumière.
+[Anubis](../src/lib/engine/abilities/orcus.ts) compte les Prêtres du Lieu pour le Rite d’initiation et ses seuls Prêtres disponibles pour Résurrection. Cette dernière débite les deux Fidèles même si le gain échoue (A15). Pour Momification, si la pile de Miracles est vide, le moteur exige au moins une Foule à retirer en Lumière.
 
-[Saturne](../src/lib/engine/abilities/saturne.ts) paie la Volonté de l’Ancien avant les pertes et les [dons obligatoires](../src/lib/engine/responses.ts). La file part du Premier Joueur et inclut le célébrant admissible. Seuls les détenteurs de cartes répondent. Les transferts de Privilèges et de Suprématie sont publics, les dons de main restent privés entre les deux sièges.
+[Cthulhu](../src/lib/engine/abilities/saturne.ts) paie la Volonté de l’Ancien avant les pertes et les [dons obligatoires](../src/lib/engine/responses.ts). La file part du Premier Joueur et inclut le célébrant admissible. Seuls les détenteurs de cartes répondent. Les transferts de Privilèges et de Suprématie sont publics, les dons de main restent privés entre les deux sièges.
 
 ### Aptitudes et projections (3.17 à 3.20)
 
-Mercure vérifie la pile après défausse avant de révéler une Intrigue. Uranus applique le Calice de clarté au classement et garde le gain de Fidèle même si un porteur ou une Prise de contrôle l’emporte. Le Calice de la folie sélectionne neuf cartes une par une.
+Fafnir vérifie la pile après défausse avant de révéler une Intrigue. Janus applique le Calice de clarté au classement et garde le gain de Fidèle même si un porteur ou une Prise de contrôle l’emporte. Le Calice de la folie sélectionne neuf cartes une par une.
 
-Les [jeux imbriqués](../src/lib/engine/abilities/nested.ts) de Mars et Poseidon recalculent les paramètres sur le coût projeté avant de l’engager. Fortuna consomme au plus trois révélations. Le cadre parent reprend après les réponses, la remise sous la pile et les passifs de la carte courante. Une Intrigue impossible rejoint directement le dessous. Minerve clôt son ensemble ordonné de quatre Prêtres ou plus avec `finishSelection`.
+Les [jeux imbriqués](../src/lib/engine/abilities/nested.ts) de Tiamat et Athéisme recalculent les paramètres sur le coût projeté avant de l’engager. Nirriti consomme au plus trois révélations. Le cadre parent reprend après les réponses, la remise sous la pile et les passifs de la carte courante. Une Intrigue impossible rejoint directement le dessous. Arachné clôt son ensemble ordonné de quatre Prêtres ou plus avec `finishSelection`.
 
 La [vue par siège](../src/lib/engine/view.ts) et les [événements filtrés](../src/lib/engine/events.ts) acceptent aussi `null` pour le public. Le moteur de décision complet est exporté sous le nom `engine`. Les [projections de choix](../src/lib/engine/preview.ts) utilisent uniquement la vue du décideur et anonymisent les pioches.
 

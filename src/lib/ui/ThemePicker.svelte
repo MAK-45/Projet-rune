@@ -32,7 +32,7 @@
           : 'background-image:url(' + placeArt(9, theme) + ')'}
       ></span>
       <span class="caption"
-        ><b>09 · Le Port</b> <span>▲ Mars 1 · ≈ Vous 2</span></span
+        ><b>09 · Le Port</b> <span>▲ Tiamat 1 · ≈ Vous 2</span></span
       >
       <strong>{theme.name} {choice === theme.id ? '✓' : ''}</strong>
       <span>{theme.description}</span>

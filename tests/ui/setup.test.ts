@@ -23,6 +23,6 @@ it('refuse les doublons et les graines hors plage', () => {
   expect(issue(p, '')).toMatch(/pseudo/);
   p[0].name = '';
   p[1].rune = p[0].rune;
-  expect(issue(p, '')).toMatch(/rune/);
+  expect(issue(p, '')).toMatch(/divinité différente/);
   expect(issue(seats(2), '4294967296')).toMatch(/graine/);
 });

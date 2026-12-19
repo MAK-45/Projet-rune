@@ -2,7 +2,7 @@ import { getCatalog } from '../engine/catalog';
 import type { Place, Rune } from '../engine/types';
 import { themeFor } from './themes/registry';
 import { effects } from './descriptions';
-import { runes } from './setup';
+import { deities } from './deities';
 
 export const data = getCatalog('prototype-1');
 export const locations = Object.keys(data.places).map(Number) as Place[];
@@ -19,7 +19,9 @@ export function placeArt(at: number, theme = themeFor()) {
 }
 export const portrait = (rune: Rune | 'random') =>
   '/obsidienne/portrait-' +
-  (rune === 'random' ? 16 : runes.indexOf(rune) + 1) +
+  (rune === 'random'
+    ? 16
+    : deities[rune].normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()) +
   '.webp';
 export const cards = [...data.miracles, ...data.intrigues, ...data.privileges];
 const byId = new Map(cards.map((c) => [c.id, c]));

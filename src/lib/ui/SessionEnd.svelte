@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
   import type { Screen } from './controller';
   import { colors } from './setup';
@@ -25,7 +26,7 @@
   {#each seats as { p, i } (p.color)}
     <article class="pane stack">
       <strong style:color={colors[p.color].tone}
-        >{screen.names[i]} · {p.rune} · {p.power} PD</strong
+        >{screen.names[i]} · {deities[p.rune]} · {p.power} PD</strong
       >
       <p>
         {countAltars(v, i)}/5 Autels · {p.crowds}/4 Foules · {p.invocations}/2

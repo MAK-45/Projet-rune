@@ -27,7 +27,7 @@
     </p>
     <h3>1 · Prêcher ou prier</h3>
     <p>
-      Sélectionnez un Prêtre, touchez un lieu accessible et confirmez la pose.
+      Touchez un lieu, choisissez un Prêtre dans sa fiche et confirmez la pose.
       Votre influence y augmente de sa force. Les trois premières poses sont
       gratuites, les suivantes coûtent un Fidèle sauf Sauf-conduit.
     </p>
@@ -44,7 +44,8 @@
     <p>
       Quand tout le monde a prié, parcourez les lieux occupés du 1 au 13. À
       chaque ronde, même absent, jouez une carte, utilisez une aptitude ou
-      passez. Les décisions uniques sont automatiques.
+      passez. Les décisions uniques sont automatiques. Validez chaque action et
+      le bilan de chaque lieu avec OK.
     </p>
     <p>
       Le total des forces départage les joueurs présents, puis la PD. Une Prise
@@ -54,13 +55,13 @@
     </p>
     <h3>3 · Préparer la suite</h3>
     <p>
-      Les Prêtres reviennent après chaque lieu. Les Autels restent et valent 4.
-      Le Patriarche vaut vos Fidèles plus ses bonus. Le dernier vainqueur de
+      Les Prêtres reviennent après chaque lieu. Les Autels ⛩ restent et valent
+      4. Le Patriarche vaut vos Fidèles plus ses bonus. Le dernier vainqueur de
       lieu commence le tour suivant.
     </p>
     <p>
-      La première Invocation retourne votre rune côté Ténèbres, change votre PD
-      et vos aptitudes, et déverrouille les cartes à sceau noir.
+      La première Invocation retourne votre divinité côté Ténèbres, change votre
+      PD et vos aptitudes, et déverrouille les cartes à sceau noir.
     </p>
     <p class="muted">
       Sur un appareil partagé, passez l’écran au pseudo indiqué. Les mains sont

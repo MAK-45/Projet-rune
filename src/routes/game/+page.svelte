@@ -9,9 +9,10 @@
   import Board from '$lib/ui/Board.svelte';
   import PassScreen from '$lib/ui/PassScreen.svelte';
   import SessionEnd from '$lib/ui/SessionEnd.svelte';
-  import Dispatch from '$lib/ui/layouts/Dispatch.svelte';
   import Moment from '$lib/ui/Moment.svelte';
   import { variables } from '$lib/ui/themes/registry';
+  import { reports, type Report } from '$lib/ui/resolution';
+  let pages = $state.raw<Report[]>([]);
   const table = getTable();
   let screen = $state.raw<Screen | null>(null),
     moment = $state.raw<Cue | null>(null);
@@ -19,7 +20,7 @@
     problem = $state('');
   let animationTheme = $state.raw<Screen['theme']>();
   let theme = $derived(
-    moment && animationTheme ? animationTheme : screen?.theme,
+    (moment || pages.length) && animationTheme ? animationTheme : screen?.theme,
   );
   let timer: ReturnType<typeof setTimeout>;
   function stopAnimation() {
@@ -38,7 +39,7 @@
     stopAnimation();
     if (screen) screen = table.cover();
   }
-  let ledger = $state<Record<number, boolean>>({});
+
   function changeTheme(id: string | null) {
     screen = table.setSeatTheme(id);
   }
@@ -53,6 +54,8 @@
       animationTheme = screen.theme;
       screen = move();
       const recent = screen?.log.filter((e) => e.revision > revision) ?? [];
+      pages = reports(screen?.log ?? [], revision);
+      if (pages.length) return;
       if (
         !document.documentElement.classList.contains('still') &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -73,7 +76,7 @@
   });
 </script>
 
-<svelte:head><title>La cité · RUNE</title></svelte:head>
+<svelte:head><title>La cité · CULTE</title></svelte:head>
 <svelte:window onblur={cover} onpagehide={cover} />
 <svelte:document
   onvisibilitychange={() => {
@@ -85,12 +88,25 @@
   >{/if}
 {#if screen && theme}
   <div class="skin game" data-scheme={theme.scheme} style={variables(theme)}>
-    {#if moment}{#key moment}{#if theme.layout === 'list'}
-          <Dispatch {screen} cue={moment} skip={stopAnimation} />
-        {:else}<Moment
-            cue={moment}
-            skip={stopAnimation}
-          />{/if}{/key}{:else if screen.view.outcome}
+    {#if pages.length}
+      {#key pages[0]}
+        <main class="report stack" aria-live="polite">
+          <div class="eyebrow">
+            Tour {pages[0].turn} · Résolution · Lieu {pages[0].at}
+          </div>
+          <h1>{pages[0].title}</h1>
+          <div class="scroll stack">
+            {#each pages[0].lines as line, i (i)}<p>{line}</p>{/each}
+          </div>
+          <button class="primary full" onclick={() => (pages = pages.slice(1))}
+            >OK</button
+          >
+        </main>
+      {/key}
+    {:else if moment}{#key moment}<Moment
+          cue={moment}
+          skip={stopAnimation}
+        />{/key}{:else if screen.view.outcome}
       <SessionEnd {screen} />
     {:else if screen.bot}
       {@const turn = screen.bot}
@@ -116,13 +132,12 @@
           {submit}
           {cover}
           {changeTheme}
-          bind:ledger={ledger[screen.view.actor!]}
         />{/key}
     {/if}
   </div>
 {:else if ready}
   <section class="stack center">
-    <h1>RUNE</h1>
+    <h1>CULTE</h1>
     <p>{table.warning || 'Aucune partie en cours sur cet appareil.'}</p>
     <a class="primary" href={resolve('/setup')}>Nouvelle partie</a><a
       href={resolve('/')}>Accueil</a
@@ -137,5 +152,32 @@
     align-content: center;
     max-width: 420px;
     padding: 20px;
+  }
+
+  .report {
+    max-width: 620px;
+    margin: auto;
+    padding: clamp(16px, 5vw, 36px);
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .report .scroll {
+    align-content: start;
+  }
+  .report p {
+    line-height: 1.55;
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+  }
+  .report p:first-child {
+    font-weight: bold;
+    font-size: 1.22rem;
+  }
+  .report button {
+    min-height: 54px;
   }
 </style>

@@ -1,6 +1,8 @@
-# RUNE · Plan d'implémentation
+# CULTE · Plan d'implémentation
 
-**Jalons 1 à 4 et 6 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé les thèmes A et B du jalon 5. La [version HTML autonome](docs/RUNE.html) de `new_3` ouvre le Registre de la cité en l’absence de préférence enregistrée.
+**Jalons 1 à 4 et 6 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé les thèmes A et B du jalon 5. La [version HTML autonome](docs/CULTE.html) de `new_3` ouvre le Registre de la cité en l’absence de préférence enregistrée.
+
+**Mise à jour validée par l’auteur sur `new_3`.** Le jeu prend le nom de CULTE. La validation couvre les noms et portraits des huit divinités, le Registre en liste continue, le choix du Prêtre depuis le lieu, la confirmation des poses payantes, le symbole des Autels et la résolution pas à pas avec bilan par lieu. Les 613 tests ont réussi.
 
 ## Mode d'emploi
 
@@ -32,7 +34,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 [Référence des règles](docs/rules.md) · [Contrat du moteur](docs/game-model.md). Tester les effets en isolation sur des états construits avant de brancher leurs dépendances. Aucun module de simulation, d'UI de jeu ou de réseau à ce jalon.
 
-**3.1 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`a68f8bb`).** L’auteur a accepté le catalogue provisoire `prototype-1` et les arbitrages A1–A18 et B1–B10. Les 14 tests du catalogue et le test de rendu passent, ainsi que `check`, `lint` et `build`. D03 suit R01 à quatre joueurs (Saturne, 21 en Lumière). La création effective des parties de D03 et la distribution de D04 avec trois cartes visibles sont testées en 3.2.
+**3.1 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`a68f8bb`).** L’auteur a accepté le catalogue provisoire `prototype-1` et les arbitrages A1–A18 et B1–B10. Les 14 tests du catalogue et le test de rendu passent, ainsi que `check`, `lint` et `build`. D03 suit R01 à quatre joueurs (Cthulhu, 21 en Lumière). La création effective des parties de D03 et la distribution de D04 avec trois cartes visibles sont testées en 3.2.
 
 **3.2 · Étape validée par l’auteur le 13 décembre 2026 (`7370b52`).** D01–05 et D07 passent pour la création de partie. Les 63 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. D06 et le contrôle de D07 après une décision sont traités en 3.4.
 
@@ -52,7 +54,7 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **3.10 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`ec4961a`).** Les 264 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. L10–13, P3 et T10 couvrent les derniers Lieux, les douze Communautés, la pioche privée et les seuils des deux faces des huit runes.
 
-**3.11 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`18e0342`).** Les 284 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. V01–05, A13, C09 et l’exemple Mercure contre Mars couvrent la clôture et la reprise. Les effets adverses de V02 et V05 restent à vérifier par jeu réel aux étapes 3.14 et 3.15.
+**3.11 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`18e0342`).** Les 284 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. V01–05, A13, C09 et l’exemple Fafnir contre Tiamat couvrent la clôture et la reprise. Les effets adverses de V02 et V05 restent à vérifier par jeu réel aux étapes 3.14 et 3.15.
 
 **3.12 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`f44b1c5`).** Les 302 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. D04, P1–7 et SUP couvrent les sceaux, les piles, les coûts mixtes et les passifs. Les effets individuels des cartes restent à brancher aux étapes 3.13 à 3.15.
 
@@ -62,13 +64,13 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 **3.15 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`5f04891`).** Les 481 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. I8–11, L2d, C04–05, C10, V02 et V05 utilisent les cartes réelles. Le Calice de clarté reste simulé avant la 3.17.
 
-**3.16 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`20f1bc6`).** Les 503 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. O1–4, S1–4 et SUP couvrent les aptitudes d’Orcus et de Saturne. Si la pile de Miracles est vide, Momification exige une Foule à retirer en Lumière.
+**3.16 · Étape validée explicitement par l’auteur le 13 décembre 2026 (`20f1bc6`).** Les 503 tests passent, ainsi que `npm run check`, `npm run lint` et `npm run build`. O1–4, S1–4 et SUP couvrent les aptitudes d’Anubis et de Cthulhu. Si la pile de Miracles est vide, Momification exige une Foule à retirer en Lumière.
 
-**3.17 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 512 tests, typage, lint et build réussis. Résoudre les aptitudes de Mercure et Uranus.
+**3.17 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 512 tests, typage, lint et build réussis. Résoudre les aptitudes de Fafnir et Janus.
 
-**3.18 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 524 tests, typage, lint et build réussis. Résoudre Fortuna et Mars avec reprise des cartes imbriquées.
+**3.18 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 524 tests, typage, lint et build réussis. Résoudre Nirriti et Tiamat avec reprise des cartes imbriquées.
 
-**3.19 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 537 tests, typage, lint et build réussis. Gérer les sélections de Minerve et les dons de Poseidon.
+**3.19 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 537 tests, typage, lint et build réussis. Gérer les sélections d’Arachné et les dons d’Athéisme.
 
 **3.20 · 13 décembre 2026** — Enchaînement validé au préalable par l’auteur. 542 tests, typage, lint et build réussis. Isoler les vues privées et rejouer les trois voies de victoire.
 
@@ -89,10 +91,10 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 | ☑ 3.13 Jouer les Miracles | E `miracles.ts`. Sept types, variantes imprimées, ciblage et durée. | M1–7 sur les quatre copies, T07, L2d et A14 des règles. |
 | ☑ 3.14 Résoudre les Intrigues de ressources | E `intrigues.ts`, `responses.ts`. I1–7, maxima, dons et destruction choisie. | I1–7, INT03, A12. Sérialiser pendant une réponse. |
 | ☑ 3.15 Résoudre les Intrigues de contrôle | E `intrigues.ts`, `contest.ts`. I8–11, priorités et blocage. | I8–11, L2d, C04–05, C10, V02 et V05 par jeu réel de cartes. |
-| ☑ 3.16 Orcus et Saturne | E `abilities/orcus.ts`, `abilities/saturne.ts`. Sacrifices, retours, gains et réponses. | O1–4, S1–4, SUP. |
-| ☑ 3.17 Mercure et Uranus | E `abilities/mercure.ts`, `abilities/uranus.ts`. Déplacements, révélations et Calices. | E1–4, U1–4, C04 et INT04 pour U4. |
-| ☑ 3.18 Fortuna et Mars | E `abilities/fortuna.ts`, `abilities/mars.ts`. Cartes imbriquées, révélation et Rituels. | F1–4, MARS1–4, INT02 et INT05. |
-| ☑ 3.19 Minerve et Poseidon | E `abilities/minerve.ts`, `abilities/poseidon.ts`. Choix multiples et dons. | N1–4, PSE1–4, INT01, INT04. |
+| ☑ 3.16 Anubis et Cthulhu | E `abilities/orcus.ts`, `abilities/saturne.ts`. Sacrifices, retours, gains et réponses. | O1–4, S1–4, SUP. |
+| ☑ 3.17 Fafnir et Janus | E `abilities/mercure.ts`, `abilities/uranus.ts`. Déplacements, révélations et Calices. | E1–4, U1–4, C04 et INT04 pour U4. |
+| ☑ 3.18 Nirriti et Tiamat | E `abilities/fortuna.ts`, `abilities/mars.ts`. Cartes imbriquées, révélation et Rituels. | F1–4, MARS1–4, INT02 et INT05. |
+| ☑ 3.19 Arachné et Athéisme | E `abilities/minerve.ts`, `abilities/poseidon.ts`. Choix multiples et dons. | N1–4, PSE1–4, INT01, INT04. |
 | ☑ 3.20 Auditer le moteur | E `view.ts`, `events.ts`, T `integration.test.ts`. Projections et replays de parties préparées pour les trois voies. | Tous les cas D à INT, dont B08–12, et UI01 avec règles branchées. Aucun effet factice, état non terminal bloqué ou fuite privée. |
 
 ## 4 · Simulation sans interface

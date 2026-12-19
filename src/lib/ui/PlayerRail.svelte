@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { deities } from '$lib/ui/deities';
   import User from '@lucide/svelte/icons/user';
   import Coins from '@lucide/svelte/icons/coins';
   import Users from '@lucide/svelte/icons/users';
@@ -47,8 +48,8 @@
             />{p.crowds}<Cards size={14} />{p.miracles + p.intrigues}</span
           >
           <small
-            >{p.rune} · {p.invocations ? 'Ténèbres' : 'Lumière'} · {p.power} PD<br
-            />{countAltars(v, i)}/5 Autels · {p.invocations}/2 Inv.</small
+            >{deities[p.rune]} · {p.invocations ? 'Ténèbres' : 'Lumière'} · {p.power}
+            PD<br />{countAltars(v, i)}/5 Autels · {p.invocations}/2 Inv.</small
           >
         </div>
       </button>

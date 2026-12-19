@@ -16,7 +16,14 @@ export function board(view: View, names: string[], visited: number[]) {
           piece.seat === i && 'at' in piece.zone && piece.zone.at === at,
       );
       return [
-        { ...totals, name: names[i], seat: i, markers, ...colors[p.color] },
+        {
+          ...totals,
+          name: names[i],
+          seat: i,
+          markers,
+          hasAltar: markers.some(([, p]) => p.zone.kind === 'altar'),
+          ...colors[p.color],
+        },
       ];
     });
     const status =
@@ -100,7 +107,7 @@ export function pieceLabel(view: View, id: string) {
     value === 'patriarch'
       ? 'Patriarche (' + view.players[p.seat].patriarch + ')'
       : zone.kind === 'altar'
-        ? 'Autel (jeton ' + value + ')'
+        ? '⛩ Autel (jeton ' + value + ')'
         : 'Prêtre ' + value;
   return (
     name +

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { deities } from '$lib/ui/deities';
   import type { Screen } from './controller';
   import { colors } from './setup';
   import { countAltars, pieceLabel, tokens } from './board';
@@ -20,7 +21,9 @@
     <img class="avatar" alt="" src={portrait(p.rune)} />
     <div>
       <h3 style:color={color.tone}>{color.symbol} {screen.names[index]}</h3>
-      <p>{p.rune} · {p.invocations ? 'Ténèbres' : 'Lumière'} · {p.power} PD</p>
+      <p>
+        {deities[p.rune]} · {p.invocations ? 'Ténèbres' : 'Lumière'} · {p.power} PD
+      </p>
     </div>
   </div>
   <small
