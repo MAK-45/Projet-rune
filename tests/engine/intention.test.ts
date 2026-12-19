@@ -24,7 +24,7 @@ function targets(state: GameState) {
     )
     .sort((a, b) => a - b);
 }
-it('A01 et A03 · alterne, accepte plusieurs poses ici et vérifie le seuil après le coût', () => {
+it('A01 et A03 · alterne, accepte plusieurs poses ici et vérifie le seuil avant le coût', () => {
   let s = game();
   expect(targets(s)).toEqual([1, 2, 3, 4, 5, 6]);
   expect(getLegalActions(s)).toHaveLength(25);
@@ -34,7 +34,7 @@ it('A01 et A03 · alterne, accepte plusieurs poses ici et vérifie le seuil apr�
   expect(() => preach(s, '0:P')).toThrow(IllegalAction);
   s = preach(preach(s, '0:1:a'), '0:2:a');
   expect(s.players[0].followers).toBe(2);
-  expect(() => preach(s, '0:3:a', 4)).toThrow(IllegalAction);
+  expect(preach(s, '0:3:a', 4).players[0].followers).toBe(1);
   s = preach(s, '0:3:a');
   expect(s.players[0]).toMatchObject({ followers: 1, placements: 4 });
   expect(getLegalActions(s).map((a) => a.decision)).toEqual([{ kind: 'pray' }]);
@@ -170,4 +170,44 @@ it('A06 · ne propose que le bénéfice réalisable et reprend les transactions 
     { code: 'benefit', values: [0, 3], audience: 'public' },
   ]);
   expect(result.state.stack.at(-1)).toEqual({ kind: 'trade', queue: [0] });
+});
+
+it('La prière adverse ne modifie aucun des treize accès du joueur restant', () => {
+  for (const followers of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+    const s = game();
+    s.players[0].followers = followers;
+    let active = preach(s, '0:1:a');
+    active = prayAndFinish(active);
+    for (const piece of ['0:2:a', '0:3:a', '0:P']) {
+      const other = game();
+      other.players[0].followers = followers;
+      other.players[0].placements = active.players[0].placements;
+      expect(targets(active)).toEqual(targets(other));
+      expect(active.players[0].prayed).toBe(false);
+      expect(active.players[1].prayed).toBe(true);
+      if (!targets(active).length) break;
+      active = preach(active, piece, targets(active).includes(8) ? 8 : 1);
+    }
+  }
+});
+
+it('A03 · chaque seuil est inclusif avant la dépense, même après la prière adverse', () => {
+  for (const [i, minimum] of [
+    0, 0, 0, 2, 2, 2, 3, 3, 3, 5, 5, 7, 7,
+  ].entries()) {
+    const at = (i + 1) as Place;
+    const initial = game();
+    initial.players[0].followers = Math.max(1, minimum);
+    const s = preach(
+      preach(prayAndFinish(preach(initial, '0:1:a')), '0:2:a'),
+      '0:3:a',
+    );
+    expect(targets(s)).toContain(at);
+    const next = preach(s, '0:P', at);
+    expect(next.players[0].followers).toBe(initial.players[0].followers - 1);
+    expect(next.pieces['0:P'].zone).toMatchObject({ kind: 'board', at });
+    const below = structuredClone(s);
+    below.players[0].followers--;
+    expect(targets(below)).not.toContain(at);
+  }
 });

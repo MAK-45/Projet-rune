@@ -1,7 +1,13 @@
 <script lang="ts">
   import { themes, variables } from './themes/registry';
-  import { vignette } from './layouts/atlas';
-  import { placeArt } from './library';
+  const previews = import.meta.glob<string>(
+    './themes/packs/*/*.{webp,png,svg}',
+    {
+      eager: true,
+      query: '?url',
+      import: 'default',
+    },
+  );
   let {
     current,
     apply,
@@ -25,17 +31,12 @@
       aria-pressed={choice === theme.id}
       onclick={() => (draft = theme.id)}
     >
-      <span
-        class={['port', { paperArt: theme.scheme === 'light' }]}
-        style={theme.layout === 'list'
-          ? vignette(9)
-          : 'background-image:url(' + placeArt(9, theme) + ')'}
-      ></span>
-      <span class="caption"
-        ><b>09 · Le Port</b> <span>▲ Tiamat 1 · ≈ Vous 2</span></span
-      >
+      <img
+        src={previews[`./themes/packs/${theme.id}/${theme.preview}`] ??
+          `/${theme.id}/${theme.preview}`}
+        alt=""
+      />
       <strong>{theme.name} {choice === theme.id ? '✓' : ''}</strong>
-      <span>{theme.description}</span>
     </button>
   {/each}
   {#if personal}<button
@@ -55,7 +56,7 @@
 <style>
   .sample {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     text-align: left;
     overflow: hidden;
     border: 2px solid var(--border);
@@ -64,33 +65,20 @@
     background: var(--base);
     font-family: var(--body);
     gap: 0;
-    padding-bottom: 10px;
+    padding: 0;
   }
   .sample[aria-pressed='true'] {
     border-color: var(--target);
     box-shadow: 0 0 0 2px var(--target);
   }
-  .sample > span:not(.port),
-  strong {
-    padding: 4px 12px;
-  }
-  .port {
-    height: clamp(54px, 10svh, 98px);
-    background: center 54% / cover;
-  }
-  .paperArt {
-    border-bottom: 3px double var(--accent);
-  }
-  .caption {
-    display: flex;
-    justify-content: space-between;
-    gap: 4px;
-    flex-wrap: wrap;
-    background: var(--surface);
-    font-size: 0.91rem;
-    color: var(--target);
+  img {
+    width: 100%;
+    height: clamp(94px, 19svh, 180px);
+    object-fit: cover;
+    object-position: center;
   }
   strong {
+    padding: 12px 14px;
     font: 700 1.1rem var(--title);
     color: var(--accent);
   }

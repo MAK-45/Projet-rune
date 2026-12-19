@@ -206,6 +206,7 @@ function freeze<T extends object>(data: T): Immutable<T> {
 const prototype = freeze({
   version: 'prototype-1' as const,
   provisionalPrivilegeDistribution: true,
+  placement: { freeCount: 3, followerCost: 1 },
   power,
   places,
   miracles,

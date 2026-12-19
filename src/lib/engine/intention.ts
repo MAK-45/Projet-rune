@@ -74,29 +74,43 @@ function collectTithes(
   }
 }
 
-function preachOptions(state: GameState, actor: Seat): Option[] {
-  const { places } = getCatalog(state.config.catalog);
+export function placementTerms(state: GameState, actor: Seat) {
+  const { places, placement } = getCatalog(state.config.catalog);
   const player = state.players[actor];
   const rank = player.placements + 1;
   const owned = ownedPrivileges(state, actor);
   const free =
-    rank <= 3 || owned.some((c) => c.effect === 'P2' && c.rank === rank);
-  const followers = player.followers - (free ? 0 : 1);
-  if (followers < 0) return [];
+    rank <= placement.freeCount ||
+    owned.some((c) => c.effect === 'P2' && c.rank === rank);
+  const cost = free ? 0 : placement.followerCost;
+  const minimum = (at: Place) =>
+    owned.some((c) => c.effect === 'P1' && c.place === at)
+      ? 0
+      : places[at].minFollowers;
+  return { rank, cost, minimum };
+}
+
+function preachOptions(state: GameState, actor: Seat): Option[] {
+  const player = state.players[actor];
+  const { rank, cost, minimum } = placementTerms(state, actor);
+  if (player.followers < cost) return [];
   const options: Option[] = [];
   const priests = readyPriests(state, actor);
   for (const at of locations(state)) {
-    if (
-      followers < places[at].minFollowers &&
-      !owned.some((c) => c.effect === 'P1' && c.place === at)
-    )
-      continue;
+    // A03 : le seuil porte sur les Fidèles présents avant la pose.
+    if (player.followers < minimum(at)) continue;
     for (const piece of priests) {
       options.push({
         decision: { kind: 'preach', piece, at },
         apply(state) {
-          const players = state.players.slice();
-          players[actor] = { ...player, placements: rank, followers };
+          const placed = placePriest(state, actor, piece, at);
+          if (!placed) throw new Error('Prêtre indisponible');
+          const players = placed.players.slice();
+          players[actor] = {
+            ...player,
+            placements: rank,
+            followers: player.followers - cost,
+          };
           const events: EventRecord[] = [
             {
               code: 'preach',
@@ -105,10 +119,8 @@ function preachOptions(state: GameState, actor: Seat): Option[] {
             },
           ];
           collectTithes(state, players, actor, at, events);
-          const placed = placePriest({ ...state, players }, actor, piece, at);
-          if (!placed) throw new Error('Prêtre indisponible');
           return {
-            state: advanceQueue(placed, true),
+            state: advanceQueue({ ...placed, players }, true),
             events,
           };
         },

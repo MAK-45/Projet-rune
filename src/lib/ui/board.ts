@@ -1,3 +1,4 @@
+import { placementTerms } from '../engine/intention';
 import type { Action, View } from '../engine';
 import type { Place, Seat } from '../engine/types';
 import { position, preview, previewOptions, ranking } from '../engine/preview';
@@ -7,6 +8,11 @@ import { colors } from './setup';
 export function board(view: View, names: string[], visited: number[]) {
   const s = position(view, view.actor ?? 0);
   const current = view.contest?.at;
+  const terms =
+    view.window === 'intention' && view.actor !== undefined
+      ? placementTerms(s, view.actor)
+      : undefined;
+  const followers = view.players[view.actor ?? 0].followers;
   return locations.map((at) => {
     const people = view.players.flatMap((p, i) => {
       const totals = localInfluence(s, i as Seat, at);
@@ -34,7 +40,13 @@ export function board(view: View, names: string[], visited: number[]) {
             ? 'Résolu'
             : 'Ignoré'
           : 'À venir';
-    return { at, people, status };
+    const placement = terms && {
+      rank: terms.rank,
+      cost: terms.cost,
+      followers,
+      minimum: terms.minimum(at),
+    };
+    return { at, people, status, placement };
   });
 }
 export type Tile = ReturnType<typeof board>[number];
@@ -133,4 +145,50 @@ export function priority(v: View, names: string[]) {
   return c.invert
     ? 'Calice · influence puis PD les plus faibles'
     : 'Influence puis PD les plus fortes';
+}
+
+export function readyCount(view: View, seat: number) {
+  return Object.values(view.pieces).filter(
+    (p) => p.seat === seat && p.zone.kind === 'ready',
+  ).length;
+}
+
+export function placementWarning(tile: Tile) {
+  const p = tile.placement;
+  if (!p) return '';
+  if (p.followers < p.cost) return 'Il faut 1 Fidèle pour payer cette pose.';
+  if (p.followers < p.minimum)
+    return (
+      p.followers +
+      ' Fidèle' +
+      (p.followers === 1 ? '' : 's') +
+      ' sur ' +
+      p.minimum +
+      ' requis.'
+    );
+  return 'Aucun Prêtre disponible pour cette pose.';
+}
+
+export function placementSummary(tile: Tile) {
+  const p = tile.placement;
+  if (!p) return '';
+  if (!p.cost)
+    return (
+      'Pose gratuite · ' +
+      p.followers +
+      ' Fidèle' +
+      (p.followers === 1 ? '' : 's')
+    );
+  if (p.followers < p.cost) return 'Coût de la pose · ' + p.cost + ' Fidèle';
+  const left = p.followers - p.cost;
+  return (
+    'Après la pose · ' +
+    p.followers +
+    ' − ' +
+    p.cost +
+    ' = ' +
+    left +
+    ' Fidèle' +
+    (left === 1 ? '' : 's')
+  );
 }

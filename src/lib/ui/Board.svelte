@@ -19,6 +19,7 @@
     board,
     projection,
     priority,
+    placementWarning,
     pieceLabel,
     countAltars,
     tokens,
@@ -27,6 +28,7 @@
   import { effects } from './descriptions';
   import { data, placeArt, portrait, where } from './library';
   import { colors } from './setup';
+  import RoundScreen from './RoundScreen.svelte';
   import ActionDock from './ActionDock.svelte';
   import PlayerRail from './PlayerRail.svelte';
   import PlayerSheet from './PlayerSheet.svelte';
@@ -57,12 +59,11 @@
     actor = $derived(v.actor!);
   let folio = $derived(screen.theme.layout === 'list');
   let tiles = $derived(board(v, screen.names, screen.visited));
-  let piece = $state<string>();
+
   let selected = $state<Place>();
   let at = $derived(selected ?? v.contest?.at);
   let tile = $derived(tiles.find((t) => t.at === at));
-  let target = $derived(at ? atAction(v.options, at, piece) : undefined);
-  let impact = $derived(target ? projection(v, target) : undefined);
+  let target = $derived(at ? atAction(v.options, at) : undefined);
   let seat = $state(0);
   let track = $state<number>();
   let inspecting = $state<Place>();
@@ -84,10 +85,8 @@
   let panel = $state<keyof typeof titles | null>(null);
   let pending = $state.raw<Action | null>(null);
   let hint = $derived(
-    v.window === 'intention' && !target
-      ? piece
-        ? 'Choisissez un lieu au liseré coloré.'
-        : 'Choisissez un lieu pour y poser un Prêtre.'
+    v.window === 'intention'
+      ? 'Choisissez un lieu pour y poser un Prêtre.'
       : '',
   );
   let result = $derived(v.contest?.result);
@@ -101,10 +100,10 @@
       panel = 'place';
       return;
     }
-    if (at === n || !atAction(v.options, n, piece)) {
+    if (at === n || !atAction(v.options, n)) {
       inspecting = n;
     }
-    if (atAction(v.options, n, piece)) selected = n;
+    if (atAction(v.options, n)) selected = n;
   }
   function ask(a: Action) {
     pending = a;
@@ -127,24 +126,27 @@
 {#snippet dock()}
   <ActionDock
     {screen}
-    {piece}
-    pick={(id) => (piece = id)}
     {target}
-    {impact}
-    inspect={() => (panel = 'place')}
     {ask}
-    submit={(a) => (projection(v, a)?.paid ? ask(a) : submit(a))}
     hand={() => (panel = 'hand')}
     options={() => (panel = 'options')}
     player={() => person(actor)}
   />
 {/snippet}
-{#if folio}
+{#if tile && (v.window === 'round' || v.window === 'winner' || v.window === 'community')}
+  <RoundScreen
+    {screen}
+    {tile}
+    {ask}
+    {submit}
+    menu={() => (panel = 'menu')}
+    overview={() => (panel = 'overview')}
+  />
+{:else if folio}
   <Folio
     {screen}
     {tiles}
     selected={at}
-    {piece}
     {choose}
     {dock}
     bind:track
@@ -193,7 +195,7 @@
             ><span class="ellipsis">PJ · {screen.names[v.first]}</span></button
           >
         </div>
-        <Grid {screen} {tiles} selected={at} {piece} {choose} />
+        <Grid {screen} {tiles} selected={at} {choose} />
       </div>
       <div class="side">
         <div class="summary">
@@ -211,19 +213,8 @@
                     >
                   </div>
                   <p>{effects['L' + at]}</p>
-                  {#if impact}
-                    <strong class="aqua"
-                      >Influence {impact.from} → {impact.to}
-                      {impact.lead ? '· En tête' : ''}</strong
-                    >
-                    <small
-                      >Coût · {impact.paid} Fidèle · {impact.tithe} Dîme(s) · Reste
-                      {impact.followers}
-                      Fidèle(s)</small
-                    >
-                  {:else if v.window === 'intention' && !v.options.some(({ decision: d }) => d.kind === 'preach' && d.at === at)}
-                    <small class="gold">Pose indisponible après paiement.</small
-                    >
+                  {#if v.window === 'intention' && !v.options.some(({ decision: d }) => d.kind === 'preach' && d.at === at)}
+                    <small class="gold">{placementWarning(tile)}</small>
                   {:else if tile.people.length}
                     <p class="line wrap">
                       {#each tile.people as p (p.seat)}<b style:color={p.tone}
@@ -437,7 +428,11 @@
         <small>Réserve · {v.bank} pièces · {v.crowds} Foules</small>
       </div>
     {:else if panel === 'place' && tile}
-      <PlaceSheet {screen} {tile} {ask} />
+      <PlaceSheet
+        {screen}
+        {tile}
+        ask={(a) => (projection(v, a)?.paid ? ask(a) : submit(a))}
+      />
     {:else if panel === 'market' || panel === 'hand'}
       <HandSheet {v} market={panel === 'market'} {ask} />
     {:else if panel === 'log'}<EventLog log={screen.log} />
@@ -570,7 +565,6 @@
     padding: 10px 11px 9px 5px;
   }
   .detail p,
-  .detail strong,
   .detail small {
     display: block;
     margin-top: 5px;
@@ -641,58 +635,17 @@
   }
   @media (min-width: 1000px) {
     main {
-      max-width: 1450px;
-      padding: 0 2vw 18px;
-      grid-template-columns: minmax(225px, 1fr) minmax(390px, 2.4fr) minmax(
-          320px,
-          1.25fr
-        );
-      grid-template-rows: auto minmax(0, 1fr);
-      gap: 18px;
-    }
-    header {
-      grid-column: 1/-1;
-      height: 72px;
-      padding: 0;
-    }
-    .logo {
-      font-size: 1.75rem;
-    }
-    .phase {
-      font-size: 1.2rem;
+      max-width: 1150px;
+      padding-inline: 2vw;
     }
     .city {
-      display: contents;
-    }
-
-    main {
-      grid-template-rows: auto auto 1fr;
-      overflow: auto;
-      align-content: start;
-    }
-    main :global(aside) {
-      grid-column: 1;
-      grid-row: 2/4;
-    }
-    .centerpart {
-      grid-column: 2;
-      grid-row: 2/4;
-      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
     }
     .side {
-      grid-column: 3;
-      grid-row: 3;
-      min-width: 0;
-    }
-    footer {
-      grid-column: 3;
-      grid-row: 2;
-      align-self: start;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      max-height: none;
-      padding: 14px;
-      overflow: visible;
+      padding-top: 48px;
     }
     .summary {
       margin-top: 0;
@@ -707,8 +660,7 @@
     .detail > .fill {
       padding: 14px;
     }
-    .detail p,
-    .detail strong {
+    .detail p {
       font-size: 1rem;
     }
   }

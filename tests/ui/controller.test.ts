@@ -1,3 +1,7 @@
+import Board from '../../src/lib/ui/Board.svelte';
+import { label } from '../../src/lib/ui/decisions';
+import PhaseScreen from '../../src/lib/ui/PhaseScreen.svelte';
+import ActionReport from '../../src/lib/ui/ActionReport.svelte';
 import { render } from 'svelte/server';
 import PlaceSheet from '../../src/lib/ui/PlaceSheet.svelte';
 import { reports } from '../../src/lib/ui/resolution';
@@ -5,7 +9,7 @@ import { expect, it } from 'vitest';
 import { Table } from '../../src/lib/ui/controller';
 import { setup } from '../engine/ability-fixtures';
 import { deal } from '../engine/card-fixtures';
-import { game, place } from '../engine/fixtures';
+import { game, place, grant } from '../engine/fixtures';
 import { fixture, memory } from './fixtures';
 import { key } from '../../src/lib/ui/storage';
 import { atAction, board, projection } from '../../src/lib/ui/board';
@@ -24,7 +28,7 @@ it('UI02 confirme une seule pose, masque la main en passant et refuse la décisi
     paid: 1,
     followers: 1,
   });
-  expect(atAction(view.options, 4, '0:2:a')).toBeUndefined();
+  expect(atAction(view.options, 4, '0:2:a')).toBeDefined();
   const next = table.submit(a)!;
   expect(next.covered).toBe(true);
   expect(next.view.actor).toBe(1);
@@ -99,7 +103,19 @@ it('UI03 les passes seules sont publiques et automatiques', () => {
     (o) => o.decision.kind === 'takeEffect',
   )!;
   const after = table.submit(effect)!;
-  const pages = reports(after.log, result.view.revision);
+  const timeline = reports(after.log, result.view.revision);
+  const pages = timeline.filter((p) => !p.phase);
+  expect(timeline.slice(-2).map((p) => p.phase?.kind)).toEqual([
+    'end',
+    'placement',
+  ]);
+  expect(timeline.at(-1)?.turn).toBe(v.turn + 1);
+  const opening = reports(result.log, v.revision);
+  expect(opening.slice(0, 2).map((p) => p.phase?.kind)).toEqual([
+    'trade',
+    'resolution',
+  ]);
+  expect(opening[1].phase?.at).toBe(3);
   expect(pages.at(-1)?.title).toMatch(/Bilan/);
   expect(pages.at(-1)?.lines.join(' ')).toMatch(
     /Alix remporte.*Alix .*\+1 Fidèle/,
@@ -109,7 +125,8 @@ it('UI03 les passes seules sont publiques et automatiques', () => {
     reports(result.log, v.revision).filter((p) =>
       p.lines.some((l) => l.includes('passe')),
     ),
-  ).toHaveLength(2);
+  ).toHaveLength(0);
+  expect(opening.at(-1)?.lines.join(' ')).toContain('Alix remporte');
   expect(
     after.log.flatMap((e) => e.cues).find((c) => c.kind === 'effect'),
   ).toMatchObject({
@@ -189,5 +206,174 @@ it('la fiche du lieu propose les Prêtres autorisés et annonce la pose payante'
       .body;
   expect(sheet(2)).toContain('Prêtre 2');
   expect(sheet(2)).toContain('−1 Fidèle');
-  expect(sheet(3)).toContain('Aucune pose possible');
+  expect(sheet(3)).toContain('Prêtre 2');
 });
+
+it.each(['registre', 'obsidienne'])(
+  'Résumé illustré du coup sans carte privée · %s',
+  (theme) => {
+    const state = game();
+    deal(state, 0, 'M1a');
+    const { table } = fixture(state);
+    table.setDeviceTheme(theme);
+    const { view } = table.reveal(0)!;
+    const screen = table.submit(atAction(view.options, 3, '0:2:a')!)!;
+    const entry = screen.log.at(-1)!;
+    expect(entry.influence).toEqual({ before: 0, after: 2 });
+    const [page] = reports(
+      [
+        {
+          ...entry,
+          actor: 0,
+          opponent: 'Alix',
+          resources: { followers: 2, coins: 3, crowds: 0, cards: 1 },
+        },
+      ],
+      view.revision,
+    );
+    const props = { screen, theme: screen.theme, page, next: () => {} };
+    const html = render(ActionReport, { props }).body;
+    expect(html).toContain('lieu-3.webp');
+    expect(html).toContain('Influence sur ce lieu');
+    expect(html).toContain('Après le coup');
+    expect(html).toContain('Effet du lieu');
+    expect(html).not.toContain('M1a');
+    const noPlace = render(ActionReport, {
+      props: {
+        ...props,
+        page: {
+          ...page,
+          at: undefined,
+          influence: undefined,
+          lines: ['Alix prie.'],
+        },
+      },
+    }).body;
+    expect(noPlace).toContain('portrait-');
+    expect(noPlace).not.toContain('Effet du lieu');
+  },
+);
+
+it('Les poses successives restent dans la même phase de placement', () => {
+  const { table } = fixture(game());
+  const screen = table.reveal(0)!;
+  expect(screen.phase).toMatchObject({ kind: 'placement', actor: 0 });
+  const next = table.submit(atAction(screen.view.options, 3, '0:2:a')!)!;
+  expect(reports(next.log, screen.view.revision)).toEqual([]);
+  expect(next.phase).toMatchObject({ kind: 'placement', actor: 1 });
+});
+
+it('Les phases sans lieu restent visibles et attendent OK avant le nouveau tour', () => {
+  const state = game();
+  state.players.forEach((p) => (p.coins = 0));
+  state.stack = [{ kind: 'intention', queue: [0] }];
+  const { table } = fixture(state);
+  const { view } = table.reveal(0)!;
+  const next = table.submit(
+    view.options.find((o) => o.decision.kind === 'pray')!,
+  )!;
+  const notices = reports(next.log, view.revision).flatMap((p) =>
+    p.phase ? [p.phase] : [],
+  );
+  expect(notices.map((p) => p.kind)).toEqual([
+    'trade',
+    'resolution',
+    'end',
+    'placement',
+  ]);
+  for (const phase of notices) {
+    const body = render(PhaseScreen, {
+      props: { phase, names: next.names, next: () => {} },
+    }).body;
+    expect(body).toContain('OK');
+    expect(body).toContain('Tour ' + phase.turn);
+    if (phase.kind === 'resolution')
+      expect(body).toContain('Aucun lieu à disputer');
+  }
+});
+
+it.each(['obsidienne', 'registre'])(
+  'Ronde · tous les choix légaux sans bandeau sur %s',
+  (theme) => {
+    const state = setup('Poseidon');
+    place(state, '2:1:a');
+    state.players[0].followers = 4;
+    deal(state, 0, 'I6a', 'I4a', 'M1a');
+    const { table } = fixture(state);
+    table.setDeviceTheme(theme);
+    const screen = table.reveal(0)!;
+    const { view } = screen;
+    const html = render(Board, {
+      props: { screen, submit: () => {}, cover: () => {} },
+    }).body;
+    expect(html).toContain('Voulez-vous intervenir');
+    expect(html).toContain('Passer mon tour sur ce lieu');
+    expect(html).not.toContain('class="dock');
+    expect(view.options.map((a) => a.decision.kind)).toEqual(
+      expect.arrayContaining(['play', 'ability', 'pass']),
+    );
+    for (const action of view.options)
+      if (action.decision.kind !== 'pass')
+        expect(html).toContain(label(view, action));
+  },
+);
+
+it.each(['obsidienne', 'registre'])(
+  'Académie après la prière adverse · %s',
+  (theme) => {
+    const state = game();
+    state.players[0].followers = 3;
+    state.players[1].coins = 0;
+    const { table } = fixture(state);
+    table.setDeviceTheme(theme);
+    const first = table.reveal(0)!;
+    table.submit(atAction(first.view.options, 1, '0:1:a')!);
+    const other = table.reveal(1)!;
+    table.submit(other.view.options.find((a) => a.decision.kind === 'pray')!);
+    let screen = table.reveal(0)!;
+    const sheet = () =>
+      render(PlaceSheet, {
+        props: {
+          screen,
+          tile: board(screen.view, screen.names, [])[7],
+          ask: () => {},
+        },
+      }).body;
+    expect(sheet()).toContain('Prêtre 2');
+    for (const piece of ['0:2:a', '0:3:a'])
+      screen = table.submit(atAction(screen.view.options, 8, piece)!)!;
+    expect(sheet()).toContain('3 − 1 = 2 Fidèles');
+    const fourth = atAction(screen.view.options, 8, '0:P')!;
+    expect(projection(screen.view, fourth)).toMatchObject({
+      paid: 1,
+      followers: 2,
+    });
+    expect(screen.view.players[0].followers).toBe(3);
+    expect(table.submit(fourth)!.view.players[0].followers).toBe(2);
+    expect(atAction(screen.view.options, 4, '0:P')).toBeDefined();
+  },
+);
+it.each(['', 'P1-08', 'P2-04'])(
+  'Académie · seuil, coût et exception %s',
+  (id) => {
+    const state = game();
+    if (id) grant(state, 0, id);
+    state.players[0].placements = id === 'P2-04' ? 3 : 0;
+    state.players[0].followers = id === 'P2-04' ? 3 : 2;
+    const { table } = fixture(state);
+    const screen = table.reveal(0)!;
+    const html = render(PlaceSheet, {
+      props: {
+        screen,
+        tile: board(screen.view, screen.names, [])[7],
+        ask: () => {},
+      },
+    }).body;
+    if (id) expect(html).toContain('Prêtre 2');
+    else {
+      expect(html).toContain('Pose gratuite');
+      expect(html).toContain('2 Fidèles sur 3 requis');
+      expect(html).not.toContain('après paiement');
+    }
+  },
+);

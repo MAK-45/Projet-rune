@@ -6,7 +6,7 @@
   import type { Screen } from './controller';
   import Card from './Card.svelte';
   import type { Action } from '../engine';
-  import { projection } from './board';
+  import { placementSummary, placementWarning, projection } from './board';
   let {
     screen,
     tile,
@@ -28,15 +28,25 @@
   </div>
   <p>{effects['L' + at]}</p>
   <small
-    >Prêcher · {place.minFollowers} Fidèles minimum<br />Prier · {place.minCrowds ===
+    >Prêcher · {tile.placement?.minimum === 0 && place.minFollowers
+      ? 'Seuil levé par votre Personnalité'
+      : place.minFollowers + ' Fidèles minimum avant la pose'}<br />Prier · {place.minCrowds ===
     null
       ? 'indisponible'
       : place.minCrowds + ' Foule(s) minimum'}</small
   >
   {#if v.contest?.at === at}<p class="aqua">{priority(v, screen.names)}</p>{/if}
   {#if ask && v.window === 'intention'}
-    <h3>Choisir un Prêtre</h3>
-    {#each v.options.filter((a) => a.decision.kind === 'preach' && a.decision.at === at) as action (action)}
+    {@const choices = v.options.filter(
+      (a) => a.decision.kind === 'preach' && a.decision.at === at,
+    )}
+    {#if choices.length}<h3>Choisir un Prêtre</h3>{/if}
+    {#if tile.placement}<strong
+        >{tile.placement.rank}{tile.placement.rank === 1 ? 'ʳᵉ' : 'ᵉ'} pose · {placementSummary(
+          tile,
+        )}</strong
+      >{/if}
+    {#each choices as action (action)}
       {#if action.decision.kind === 'preach'}
         {@const impact = projection(v, action)}
         <button class="secondary between" onclick={() => ask?.(action)}>
@@ -49,8 +59,21 @@
         </button>
       {/if}
     {:else}<p class="warning">
-        Aucune pose possible ici après paiement.
-      </p>{/each}
+        {placementWarning(tile)}
+      </p>
+      {@const alternatives = [
+        ...new Set(
+          v.options.flatMap(({ decision: d }) =>
+            d.kind === 'preach' ? [d.at] : [],
+          ),
+        ),
+      ].sort((a, b) => a - b)}
+      {#if alternatives.length}<p>
+          Lieux encore accessibles · {alternatives
+            .map((n) => data.places[n].name)
+            .join(', ')}.
+        </p>{/if}
+    {/each}
   {/if}
   <h3>Influence</h3>
   {#each tile.people as p (p.seat)}

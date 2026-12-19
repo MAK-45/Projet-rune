@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte';
   import Menu from '@lucide/svelte/icons/menu';
   import Scroll from '@lucide/svelte/icons/scroll-text';
-  import Users from '@lucide/svelte/icons/users';
+  import PlayerRail from '../PlayerRail.svelte';
   import Chevron from '@lucide/svelte/icons/chevron-right';
   import type { Screen } from '../controller';
   import type { Place } from '../../engine/types';
@@ -17,7 +17,7 @@
     screen,
     tiles,
     selected,
-    piece,
+
     choose,
     track = $bindable(),
     open,
@@ -27,7 +27,7 @@
     screen: Screen;
     tiles: Tile[];
     selected?: Place;
-    piece?: string;
+
     choose: (place: Place) => void;
     track?: number;
     open: (name: 'menu' | 'log' | 'all' | 'overview' | 'place') => void;
@@ -54,37 +54,15 @@
       ><Scroll size={22} /></button
     >
   </div>
-  <div
-    class="firms"
-    role="group"
-    aria-label="Repérer un joueur dans le registre"
-  >
-    {#each v.players as p, i (p.color)}
-      {@const color = colors[p.color]}
-      <button
-        style:--tone={color.tone}
-        class:acting={i === v.actor}
-        aria-label={'Repérer ' +
-          screen.names[i] +
-          (i === v.first ? ' · Premier joueur' : '')}
-        aria-pressed={i === track}
-        onclick={() => {
-          track = track === i ? undefined : i;
-        }}
-      >
-        <b>{color.symbol}</b><span class="ellipsis">{screen.names[i]}</span>
-        <small>{p.power} PD{i === v.first ? ' · PJ' : ''}</small>
-      </button>
-    {/each}
-    <button
-      class="compare"
-      onclick={() => open('all')}
-      aria-label="Comparer tous les joueurs"><Users size={19} />Tous</button
-    >
-  </div>
+  <PlayerRail
+    {screen}
+    {track}
+    player={(i) => (track = track === i ? undefined : i)}
+    all={() => open('all')}
+  />
   <section class="entries scroll" aria-label="Registre des lieux">
     <h2 class="divider">Registre des lieux</h2>
-    <List {screen} {tiles} {selected} {piece} {choose} {track} />
+    <List {screen} {tiles} {selected} {choose} {track} />
   </section>
   <div class="desk scroll">
     {#if track !== undefined}
@@ -130,7 +108,7 @@
     --brass: #e8c788;
     display: grid;
     height: 100dvh;
-    min-height: 580px;
+
     max-width: 680px;
     margin: auto;
     grid-template-columns: minmax(0, 1fr);
@@ -174,63 +152,6 @@
   .mast button:focus-visible {
     outline-color: var(--brass);
   }
-  .firms {
-    display: flex;
-    gap: 2px;
-    align-items: stretch;
-    padding: 0 3px;
-    border-block: 1px solid var(--border);
-    background: var(--paper);
-  }
-  .firms button:not(.compare) {
-    position: relative;
-    display: grid;
-    grid-template-columns: auto minmax(0, auto);
-    align-content: center;
-    flex: 1;
-    gap: 0 5px;
-    color: var(--tone);
-    font-weight: bold;
-    font-size: 0.9rem;
-    min-width: 0;
-  }
-  .firms b {
-    grid-row: span 2;
-    display: grid;
-    place-items: center;
-    background: var(--tone);
-    color: var(--ink);
-    border: 3px double var(--base);
-    border-radius: 50%;
-    width: 29px;
-    height: 29px;
-  }
-  .firms small {
-    font-size: 0.77rem;
-  }
-  .firms button.acting:after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 8%;
-    right: 8%;
-    height: 3px;
-    background: var(--tone);
-  }
-  .firms button[aria-pressed='true']:not(.compare) {
-    background: var(--tone);
-    color: var(--ink);
-  }
-  .firms [aria-pressed='true'] small {
-    color: inherit;
-  }
-  .compare {
-    font-size: 0.78rem;
-    gap: 2px;
-    flex-direction: column;
-    color: var(--accent);
-    border-left: 1px solid var(--line);
-  }
   .entries {
     height: 100%;
     padding: 0 12px 12px;
@@ -267,41 +188,10 @@
     .mast .fill span {
       display: none;
     }
-    .firms:has(button:nth-child(5)) button:not(.compare) {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      font-size: 0.82rem;
-    }
-    .firms:has(button:nth-child(5)) b {
-      width: 24px;
-      height: 24px;
-    }
-    .firms:has(button:nth-child(5)) span {
-      max-width: 100%;
-    }
-    .firms:has(button:nth-child(5)) small {
-      display: none;
-    }
   }
   @media (min-width: 900px) {
     .folio {
-      max-width: 1120px;
-      grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
-      grid-template-rows: auto auto 1fr;
-    }
-    .mast,
-    .firms {
-      grid-column: 1/-1;
-    }
-    .entries {
-      grid-column: 1;
-      border-right: 4px double var(--border);
-    }
-    .desk {
-      grid-column: 2;
-      max-height: none;
-      min-height: 0;
+      max-width: 1000px;
     }
   }
 </style>

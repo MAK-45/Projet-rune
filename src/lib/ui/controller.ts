@@ -1,3 +1,4 @@
+import { currentPhase, phaseChanges } from './phases';
 import { decide } from './botController';
 import {
   createGame,
@@ -192,6 +193,7 @@ export class Table {
     );
     return {
       names: save.names,
+      phase: currentPhase(save.state),
       log: save.log,
       visited: save.visited,
       theme,
@@ -213,15 +215,29 @@ export class Table {
     this.#viewer = actor;
     return this.read();
   }
-  #step(action: Action, seats = this.#save?.participants) {
+  #step(action: Action, seats = this.#save?.participants, automatic = false) {
     const save = this.#save!;
     const { state, events } = engine.transition(save.state, action);
     const { entry, visited } = record(save.state, state, events, save.names);
+    if (automatic && action.decision.kind === 'pass') entry.forcedPass = true;
+    const phases = phaseChanges(save.state, state);
+    if (phases.length) entry.phases = phases;
+    const participant = seats?.[action.actor];
+    if (entry.resolution || (participant && participant.role !== 'human')) {
+      entry.actor = action.actor;
+      const { followers, coins, crowds, hand } = state.players[action.actor];
+      entry.resources = { followers, coins, crowds, cards: hand.length };
+    }
+    if (!entry.forcedPass && participant && participant.role !== 'human') {
+      entry.opponent = save.names[action.actor];
+      if (!entry.lines.length)
+        entry.lines.push(entry.opponent + ' a effectué un choix privé.');
+    }
     this.#save = {
       ...save,
       participants: seats,
       state,
-      log: entry.lines.length ? [...save.log, entry] : save.log,
+      log: entry.lines.length || entry.phases ? [...save.log, entry] : save.log,
       visited:
         state.turn === save.state.turn ? [...save.visited, ...visited] : [],
     };
@@ -233,7 +249,7 @@ export class Table {
       const options = engine.getLegalActions(this.#save.state);
       if (options.length !== 1) break;
       if (++count > 1000) throw new Error('Trop de décisions automatiques');
-      this.#step(options[0]);
+      this.#step(options[0], this.#save.participants, true);
     }
     if (!this.#bot() && this.#actor() !== this.#viewer) this.#viewer = null;
   }

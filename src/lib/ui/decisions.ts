@@ -6,7 +6,7 @@ import { cardInfo, data, where } from './library';
 
 export const phases = {
   celebration: 'Célébration',
-  intention: 'Intention',
+  intention: 'Placement',
   prayer: 'Prière',
   trade: 'Commerce',
   round: 'Ronde',

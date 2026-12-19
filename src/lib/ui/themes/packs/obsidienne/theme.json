@@ -4,7 +4,7 @@
   "description": "Treize lieux en grille, chaque présence repérée par son sceau.",
   "order": 1,
   "layout": "grid",
-  "preview": "lieu-9.webp",
+  "preview": "city.webp",
   "colors": {
     "base": "#151724",
     "surface": "#222536",

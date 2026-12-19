@@ -27,18 +27,20 @@
     </p>
     <h3>1 · Prêcher ou prier</h3>
     <p>
-      Touchez un lieu, choisissez un Prêtre dans sa fiche et confirmez la pose.
+      Touchez un lieu et choisissez un Prêtre. Confirmez si la pose est payante.
       Votre influence y augmente de sa force. Les trois premières poses sont
-      gratuites, les suivantes coûtent un Fidèle sauf Sauf-conduit.
+      gratuites, les suivantes coûtent un Fidèle sauf Sauf-conduit. Le seuil du
+      lieu est vérifié avant la pose. Avec 3 Fidèles, vous pouvez poser à
+      l’Académie puis payer 1 Fidèle.
     </p>
     <p>
       Pour commencer, tentez les Taudis. Un Fidèle de plus vous ouvre le Port et
       le quartier des artisans.
     </p>
     <p>
-      En priant, vous terminez vos poses. Vos Foules peuvent vous donner un
-      effet de lieu. Achetez ensuite des Privilèges ou vendez des Intrigues,
-      puis terminez le commerce.
+      En priant, vous terminez uniquement vos propres poses. Les autres joueurs
+      continuent. Vos Foules peuvent vous donner un effet de lieu. Achetez
+      ensuite des Privilèges ou vendez des Intrigues, puis terminez le commerce.
     </p>
     <h3>2 · Résoudre les lieux</h3>
     <p>

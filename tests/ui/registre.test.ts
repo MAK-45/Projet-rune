@@ -19,12 +19,16 @@ import ThemePicker from '../../src/lib/ui/ThemePicker.svelte';
 import Moment from '../../src/lib/ui/Moment.svelte';
 const noop = () => {};
 
-it('TH01 aperçu du Port public et choix persistant sans créer de partie', () => {
+it('TH01 illustrations des thèmes et choix persistant sans créer de partie', () => {
   const store = memory();
   const table = new Table(() => store);
   const preview = render(ThemePicker, {
     props: { current: table.deviceTheme().id, cancel: noop, apply: noop },
   }).body;
+  expect(preview.match(/<img /g)).toHaveLength(2);
+  expect(preview).toContain('/obsidienne/city.webp');
+  expect(preview).toContain('cite.webp');
+  expect(preview).not.toMatch(/Le Port|Tiamat|Mars|Vous 2/);
   expect(preview).toContain('Registre de la cité');
   expect(preview).toContain('Tablettes d’obsidienne');
   expect(table.deviceTheme().id).toBe('obsidienne');
@@ -163,3 +167,27 @@ it('le Forum garde les cinq forces visibles pendant le repérage', () => {
   expect(body).toContain('highlight');
   for (const name of screen.names) expect(body).toContain(name + ' influence ');
 });
+
+it.each(['obsidienne', 'registre'])(
+  'Bandeaux et pose depuis le lieu uniquement · %s',
+  (theme) => {
+    const { table } = fixture(game());
+    table.reveal(0);
+    const screen = table.setSeatTheme(theme)!;
+    const body = render(Board, {
+      props: { screen, cover: noop, submit: noop },
+    }).body;
+    const rail = body.split('<aside')[1].split('</aside>')[0];
+    expect(rail).toContain('Sam');
+    expect(rail).not.toContain('Alix');
+    expect(rail).toContain('Cartes');
+    const dock = body.split('class="dock')[1];
+    expect(dock).toContain('Alix');
+    expect(dock).toContain('Main');
+    for (const part of [rail, dock])
+      for (const label of ['Prêtres', 'Fidèles', 'Foules', 'Pièces'])
+        expect(part).toContain(label);
+    expect(dock).not.toContain('aria-label="Prêtre de force');
+    expect(dock).toContain('Touchez un lieu');
+  },
+);

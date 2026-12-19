@@ -5,13 +5,15 @@
   import type { Screen } from '$lib/ui/controller';
   import type { Action } from '$lib/engine';
   import type { Cue } from '$lib/ui/storage';
+  import PhaseScreen from '$lib/ui/PhaseScreen.svelte';
+  import ActionReport from '$lib/ui/ActionReport.svelte';
   import TurnBar from '$lib/ui/TurnBar.svelte';
   import Board from '$lib/ui/Board.svelte';
   import PassScreen from '$lib/ui/PassScreen.svelte';
   import SessionEnd from '$lib/ui/SessionEnd.svelte';
   import Moment from '$lib/ui/Moment.svelte';
   import { variables } from '$lib/ui/themes/registry';
-  import { reports, type Report } from '$lib/ui/resolution';
+  import { phaseReport, reports, type Report } from '$lib/ui/resolution';
   let pages = $state.raw<Report[]>([]);
   const table = getTable();
   let screen = $state.raw<Screen | null>(null),
@@ -49,7 +51,7 @@
   }
   function advance(move: () => Screen | null) {
     if (!screen || moment) return;
-    const revision = screen.view.revision;
+    const { revision } = screen.view;
     try {
       animationTheme = screen.theme;
       screen = move();
@@ -68,6 +70,7 @@
   }
   onMount(() => {
     screen = table.load();
+    if (screen?.phase) pages = [phaseReport(screen.phase)];
     ready = true;
     return () => {
       clearTimeout(timer);
@@ -90,18 +93,20 @@
   <div class="skin game" data-scheme={theme.scheme} style={variables(theme)}>
     {#if pages.length}
       {#key pages[0]}
-        <main class="report stack" aria-live="polite">
-          <div class="eyebrow">
-            Tour {pages[0].turn} · Résolution · Lieu {pages[0].at}
-          </div>
-          <h1>{pages[0].title}</h1>
-          <div class="scroll stack">
-            {#each pages[0].lines as line, i (i)}<p>{line}</p>{/each}
-          </div>
-          <button class="primary full" onclick={() => (pages = pages.slice(1))}
-            >OK</button
-          >
-        </main>
+        {#if pages[0].phase}
+          <PhaseScreen
+            phase={pages[0].phase}
+            names={screen.names}
+            next={() => (pages = pages.slice(1))}
+          />
+        {:else}
+          <ActionReport
+            page={pages[0]}
+            {screen}
+            {theme}
+            next={() => (pages = pages.slice(1))}
+          />
+        {/if}
       {/key}
     {:else if moment}{#key moment}<Moment
           cue={moment}
@@ -152,32 +157,5 @@
     align-content: center;
     max-width: 420px;
     padding: 20px;
-  }
-
-  .report {
-    max-width: 620px;
-    margin: auto;
-    padding: clamp(16px, 5vw, 36px);
-    height: 100dvh;
-    display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-    gap: 16px;
-  }
-  .report .scroll {
-    align-content: start;
-  }
-  .report p {
-    line-height: 1.55;
-    font-size: 1.1rem;
-    border-bottom: 1px solid var(--border);
-    padding: 12px 0;
-    overflow-wrap: anywhere;
-  }
-  .report p:first-child {
-    font-weight: bold;
-    font-size: 1.22rem;
-  }
-  .report button {
-    min-height: 54px;
   }
 </style>

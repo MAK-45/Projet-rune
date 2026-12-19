@@ -1,59 +1,67 @@
 <script lang="ts">
   import { deities } from '$lib/ui/deities';
-  import User from '@lucide/svelte/icons/user';
-  import Coins from '@lucide/svelte/icons/coins';
   import Users from '@lucide/svelte/icons/users';
-  import Cards from '@lucide/svelte/icons/gallery-vertical-end';
   import Crown from '@lucide/svelte/icons/crown';
   import { colors } from './setup';
   import { portrait } from './library';
   import type { Screen } from './controller';
-  import { countAltars } from './board';
+  import { countAltars, readyCount } from './board';
   let {
     screen,
     player,
+    track,
     all,
-  }: { screen: Screen; player: (i: number) => void; all: () => void } =
-    $props();
+  }: {
+    screen: Screen;
+    track?: number;
+    player: (i: number) => void;
+    all: () => void;
+  } = $props();
   let v = $derived(screen.view);
 </script>
 
-<aside aria-label="Joueurs">
+<aside aria-label="Adversaires">
   <button class="all" onclick={all}><Users size={20} />Tous</button>
   <div class="rail scroll">
     {#each v.players as p, i (p.color)}
-      {@const color = colors[p.color]}
-      <button
-        class={['person', { current: v.actor === i }]}
-        style:--tone={color.tone}
-        onclick={() => player(i)}
-        aria-label={'Voir la fiche de ' + screen.names[i]}
-      >
-        <img class="avatar" src={portrait(p.rune)} alt="" />
-        <div class="stack">
-          <strong class="ellipsis"
-            >{color.symbol}
-            {screen.names[
-              i
-            ]}{#if v.first === i && screen.theme.layout === 'list'}
-              · PJ{/if}
-            {#if v.supremacy?.owner === i}<Crown
-                color="var(--gold)"
-                size={14}
-              />{/if}</strong
-          >
-          <span class="line"
-            ><User size={14} />{p.followers}<Coins size={14} />{p.coins}<Users
-              size={14}
-            />{p.crowds}<Cards size={14} />{p.miracles + p.intrigues}</span
-          >
-          <small
-            >{deities[p.rune]} · {p.invocations ? 'Ténèbres' : 'Lumière'} · {p.power}
-            PD<br />{countAltars(v, i)}/5 Autels · {p.invocations}/2 Inv.</small
-          >
-        </div>
-      </button>
-    {/each}
+      {#if i !== v.actor}
+        {@const color = colors[p.color]}
+        <button
+          class={['person', { current: track === i }]}
+          style:--tone={color.tone}
+          onclick={() => player(i)}
+          title={(screen.theme.layout === 'list'
+            ? 'Repérer '
+            : 'Voir la fiche de ') + screen.names[i]}
+          aria-pressed={screen.theme.layout === 'list'
+            ? track === i
+            : undefined}
+        >
+          <img class="avatar" src={portrait(p.rune)} alt="" />
+          <div class="stack">
+            <strong class="ellipsis"
+              >{color.symbol}
+              {screen.names[i]}{#if v.first === i}
+                · PJ{/if}
+              {#if v.supremacy?.owner === i}<Crown
+                  color="var(--gold)"
+                  size={14}
+                />{/if}</strong
+            >
+            <span class="stats"
+              >{p.followers} Fidèles · {readyCount(v, i)} Prêtres · {p.miracles +
+                p.intrigues} Cartes</span
+            >
+            <span class="stats"
+              >{p.crowds} Foules · {p.coins} Pièces · {p.power} PD</span
+            >
+            <small
+              >{deities[p.rune]} · {countAltars(v, i)}/5 Autels · {p.invocations}/2
+              Inv.</small
+            >
+          </div>
+        </button>
+      {/if}{/each}
   </div>
 </aside>
 
@@ -71,7 +79,7 @@
     gap: 8px;
     padding: 5px 10px;
     scroll-snap-type: x proximity;
-    scrollbar-width: none;
+    scrollbar-width: thin;
   }
   .all {
     color: var(--gold);
@@ -82,7 +90,7 @@
     z-index: 1;
   }
   .person {
-    flex: 1 0 140px;
+    flex: 1 0 208px;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 3px 6px;
@@ -110,11 +118,10 @@
     width: 25px;
     height: 25px;
   }
-  .line {
-    font-size: 0.82rem;
+  .stats {
     grid-column: 1/-1;
-    justify-content: space-between;
-    gap: 2px;
+    font-size: 0.82rem;
+    line-height: 1.2;
   }
   strong {
     color: var(--tone);
@@ -123,40 +130,10 @@
     display: none;
   }
   @media (min-width: 1000px) {
-    aside,
-    .rail {
-      flex-direction: column;
-      border: none;
-      background: none;
-      gap: 10px;
-      padding: 0;
-    }
-    .all {
-      flex-direction: row;
-      gap: 8px;
-      border: 1px solid var(--line);
-      font-size: 1rem;
-      border-radius: 6px;
-    }
-    .person {
-      flex: 0 0 auto;
-      padding: 12px 9px;
-    }
-    .avatar {
-      grid-row: span 3;
-      width: 42px;
-      height: 42px;
-    }
-    .line {
-      grid-column: 2;
-      justify-content: start;
-      flex-wrap: wrap;
-      font-size: 1rem;
-      gap: 5px;
-    }
     small {
       display: block;
-      line-height: 1.45;
+      grid-column: 1/-1;
+      color: var(--muted);
     }
   }
 </style>

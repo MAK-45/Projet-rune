@@ -1,12 +1,20 @@
 # CULTE · Interface mobile
 
+## Plateau commun aux deux thèmes
+
+Au début ou à la reprise de la partie, puis à chaque changement de phase, un écran illustré rappelle le tour et la prochaine étape. Appuyer sur **OK** pour continuer. La célébration et la prière apparaissent quand elles sont proposées. La résolution est annoncée une seule fois avant les lieux. Le dernier bilan précède la fin du tour puis la prochaine phase ou le résultat final.
+
+En résolution, le joueur interrogé voit le lieu, les influences et ses cartes et pouvoirs jouables. Il peut agir ou passer. Une passe imposée reste dans le journal sans ouvrir de fenêtre. La ronde suit l’ordre des joueurs à partir du premier joueur, puis le décompte et les bénéfices du lieu sont présentés.
+
+En haut, le bandeau défilant présente les adversaires et leurs ressources publiques. En bas, le joueur actif retrouve ses Fidèles, Pièces, Foules de fanatiques, Prêtres prêts (Patriarche inclus) et sa main. Chaque décision IA ouvre un résumé illustré avec le portrait du joueur, ses ressources publiques après le coup, le lieu et son effet si applicable. La pose indique la variation d’influence. Seules les cartes publiques sont illustrées. Le bouton **OK** permet de poursuivre, même quand les animations sont désactivées.
+
 ## Registre de la cité · 14 décembre 2026
 
-Depuis **Apparence**, sélectionner l’aperçu du Port puis **Appliquer** pour choisir le thème de l’appareil. Au démarrage, chaque humain peut conserver ce défaut ou choisir son propre thème. Le bouton **Mon thème** reste accessible sur l’écran de transmission et dans le menu du plateau. Les IA ne choisissent pas de thème.
+Depuis **Apparence**, sélectionner l’illustration du thème puis **Appliquer** pour choisir le thème de l’appareil. Au démarrage, chaque humain peut conserver ce défaut ou choisir son propre thème. Le bouton **Mon thème** reste accessible sur l’écran de transmission et dans le menu du plateau. Les IA ne choisissent pas de thème.
 
 Le Registre présente les treize lieux dans une seule liste défilante. Toucher le nom d’un joueur met ses présences en évidence. Le symbole ⛩ identifie un Autel.
 
-Dans tous les thèmes, toucher un lieu ouvre sa fiche avec les Prêtres autorisés et leur influence projetée. Toute pose payante demande confirmation et annonce le nombre de Fidèles restant. La résolution présente les actions publiques et leurs conséquences, puis un bilan par lieu. Chaque écran attend **OK**, même sans animations.
+Dans tous les thèmes, toucher un lieu ouvre sa fiche avec les Prêtres autorisés et leur influence projetée. Le seuil est vérifié avant la pose. Toute pose payante demande confirmation et annonce le nombre de Fidèles restant. La résolution présente les actions publiques et leurs conséquences, puis un bilan par lieu. Chaque écran attend **OK**, même sans animations.
 
 La [planche originale](../src/lib/ui/themes/packs/registre/cite.webp) fournit aussi les vues rapprochées du registre, la couverture et le fond de la configuration. Les titres utilisent Fraunces et le texte Source Sans 3. Les repères disponibles sont vert pin. Les lieux inaccessibles affichent un cadenas. Un sceau frappe la position jouée sur le plan, une carte publique se déploie et les effets s’inscrivent sous le plan. Les contrôles de réduction des mouvements et de passage des animations restent communs aux thèmes.
 
@@ -18,7 +26,7 @@ La [planche originale](../src/lib/ui/themes/packs/registre/cite.webp) fournit au
 - Dans la configuration, saisir les pseudos de deux à cinq humains, choisir les couleurs et les runes, ajuster l’ordre des sièges. Chaque pseudo est distinct et limité à 16 caractères. Un champ vide devient « Joueur 1 », « Joueur 2 », etc.
 - Sur le plateau, la grille présente les treize Lieux et les présences par pseudo, signe, couleur et influence. Toucher **La cité éternelle** pour agrandir la grille puis un pseudo pour repérer les Lieux de cette personne. La vue agrandie permet aux pseudos longs de passer à la ligne. Les cases chargées peuvent augmenter la hauteur de la grille.
 - **Tous** compare les ressources, les cartes par famille, les Prêtres prêts et les seuils provisoires. Chaque fiche détaille aussi les positions, le Patriarche et ses bonus, les aptitudes et les Privilèges publics. Une fiche permet de passer directement au repérage sur le plateau.
-- Sans Prêtre sélectionné, toucher un Lieu ouvre sa fiche. Avec un Prêtre sélectionné, choisir une cible turquoise affiche le coût et la nouvelle influence à côté de la commande de pose. Une deuxième pression sur la cible ouvre sa fiche. Seule la commande de pose envoie la décision.
+- Toucher un Lieu puis choisir un Prêtre dans sa fiche est le seul mode de pose. Une pose gratuite est immédiate. Une pose payante demande confirmation.
 - Chaque Lieu a son illustration. Les exemplaires de cartes d’un même effet partagent une illustration ou reprennent celle du Lieu ou du personnage concerné. Le texte imprimé varie avec les valeurs, le prix ou le sceau de la carte. La main privée indique les actions proposées par le moteur.
 - Les animations publiques accompagnent la pose du jeton, les cartes jouées ou révélées, le décompte puis les effets de Lieu. Les mouvements durent 120 à 200 ms. La scène reste affichée 650 ms pour la pose et 1 s pour les autres événements. Le bouton « Passer l’animation » interrompt la séquence. La préférence système de réduction des mouvements ou le réglage de l’accueil supprime aussi cette attente.
 - La transmission, le retour après interruption et la perte de focus masquent les mains. La sauvegarde complète, y compris les décisions en cours, reste dans le stockage local de l’appareil sous `rune.game.local`. Le journal et les animations utilisent les événements publics. Le rideau suppose la confiance entre les joueurs, qui confirment leur identité à tour de rôle.
@@ -121,7 +129,7 @@ Le contrôleur traduit les options du [moteur](game-model.md) en boutons, cibles
 | Moment | Surbrillance et interaction |
 |---|---|
 | Ouverture | Détenteur éligible, récompenses disponibles et « Continuer sans célébrer ». Prévenir de la perte de tout le tour avant confirmation. |
-| Prêcher | Souligner les Prêtres ayant une destination puis encercler les seuls Lieux accessibles au Prêtre choisi. Afficher seuil, Fidèles après paiement, Dîmes et influence prévue. Confirmer « Poser … ». Désélection libre avant envoi. |
+| Prêcher | Souligner les Prêtres ayant une destination puis encercler les seuls Lieux accessibles au Prêtre choisi. Afficher seuil avant la pose, Fidèles après paiement, Dîmes et influence prévue. Confirmer « Poser … ». Désélection libre avant envoi. |
 | Prier | Afficher ce qui devient indisponible, puis uniquement les Lieux d'effet autorisés et « Sans bénéfice ». L2 montre les destinations avec prix et collision. L7 indique les jetons retournables. |
 | Transactions | Valoriser les Intrigues vendables, y compris scellées, et les Privilèges achetables. Recalcul après chaque achat ou vente. « Terminer » reste accessible. |
 | Résolution | Cadrer le Lieu actif, annoncer le décideur même absent. Mettre en avant cartes, aptitudes et « Passer ». Montrer pourquoi une priorité (mise, Calice, contrôle, Inquisition) change le résultat. |

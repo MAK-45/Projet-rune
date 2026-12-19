@@ -18,7 +18,7 @@
   let timer: ReturnType<typeof setTimeout>;
   function schedule() {
     clearTimeout(timer);
-    if (!document.hidden) timer = setTimeout(play, 550);
+    if (!document.hidden) timer = setTimeout(play, 3000);
   }
   onMount(() => {
     schedule();

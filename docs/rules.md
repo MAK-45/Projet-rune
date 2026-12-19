@@ -73,7 +73,7 @@ Avant toute pose, seul le détenteur d'une Suprématie inutilisée acquise avant
 
 Partir du PJ, puis tourner dans le sens horaire en sautant célébrant et joueurs ayant prié. À chaque passage choisir une seule option.
 
-1. **Prêcher** avec exactement un Prêtre disponible, y compris si d'autres sont déjà sur ce Lieu. Les trois premières poses sont gratuites. La pose de rang n ≥ 4 coûte 1 Fidèle sauf Sauf-conduit n. Vérifier le solde et l'accès **après coût** avant toute mutation. Une Personnalité dispense uniquement du seuil correspondant. Transférer ensuite les Dîmes dues, y compris pour le Patriarche. Si aucune pose n'est possible, Prier reste légal.
+1. **Prêcher** avec exactement un Prêtre disponible, y compris si d'autres sont déjà sur ce Lieu. Les trois premières poses sont gratuites. La pose de rang n ≥ 4 coûte 1 Fidèle sauf Sauf-conduit n. Vérifier le seuil avec les Fidèles disponibles **avant la pose** et vérifier que le coût est payable. Poser le Prêtre, puis retirer le Fidèle dû. Le nouveau solde sert pour la force du Patriarche et les poses suivantes. Une Personnalité dispense uniquement du seuil correspondant. Transférer ensuite les Dîmes dues, y compris pour le Patriarche. Si aucune pose n'est possible, Prier reste légal.
 2. **Prier** même sans pose préalable. Coucher le Patriarche où qu'il soit. Prendre au plus un effet de Lieu accessible par les Foules, sans les dépenser, sans seuil de Fidèles, sans confrontation, Communauté ni Aumône. Conserver les coûts et cibles propres à l'effet. Puis effectuer zéro à plusieurs achats et ventes, dans tout ordre. Chaque Intrigue vendue, même scellée, va sous la pile et rapporte sa valeur centrale. Chaque achat paie le prix d'un emplacement visible, laisse un trou et active immédiatement le Privilège. Terminer ses transactions exclut des passages suivants.
 
 Quand tous ont terminé ou célèbrent, relever tous les Patriarches.
@@ -208,7 +208,7 @@ Les clés A reprennent le §22 fourni. Les clés B couvrent les autres lacunes. 
 
 | Clé | Décision |
 |---|---|
-| A1–A3 | Transactions même à 0 Foule. Paliers cumulatifs, effet facultatif. Seuil vérifié après coût de pose. |
+| A1–A3 | Transactions même à 0 Foule. Paliers cumulatifs, effet facultatif. Seuil vérifié avant la pose, coût prélevé ensuite. |
 | A4–A6 | Retrait vers les disponibles. Exorcisme plancher 1. Complot compare uniquement les mains avant de sortir la carte jouée, égalité au maximum interdite. |
 | A7–A9 | Victime choisit la carte donnée. Aucun numéro suivant à L13, donc E1 et N2 interdits. Sans vainqueur garder le PJ. |
 | A10–A12 | Inquisition conserve le vainqueur pour le PJ. Exilés et Magus seulement pour ses propres jeux. Suprématie conserve +7 et ne permet qu'une Célébration par acquisition. La reprendre à soi ne la réarme pas. |

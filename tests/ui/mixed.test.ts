@@ -1,3 +1,4 @@
+import { reports } from '../../src/lib/ui/resolution';
 import { it, expect } from 'vitest';
 import { config, simulate } from '../../scripts/simulate';
 import { Table } from '../../src/lib/ui/controller';
@@ -79,6 +80,14 @@ it.each([
         expect(() => table.reveal(actor!)).toThrow();
         expect(() => table.submit(trace.actions[revision])).toThrow();
         screen = table.playBot(turn)!;
+        const pages = reports(screen.log, revision);
+        const entries = screen.log.filter((e) => e.revision > revision);
+        expect(entries[0].revision).toBe(revision + 1);
+        expect(pages[0].title).toBe(screen.names[actor!] + ' a joué');
+        expect(pages[0].lines).toEqual(entries[0].lines);
+        expect(
+          pages.filter((p) => p.title.endsWith(' a joué')).map((p) => p.lines),
+        ).toEqual(entries.filter((e) => e.opponent).map((e) => e.lines));
         expect(() => table.playBot(turn)).toThrow();
       }
       expect(screen.view.revision).toBeGreaterThan(revision);

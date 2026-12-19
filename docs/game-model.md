@@ -207,7 +207,7 @@ Pour un [coût mixte](../src/lib/engine/costs.ts), `discardPlan` prépare les ch
 
 Les [sept Miracles](../src/lib/engine/miracles.ts) utilisent la face actuelle du joueur. Pendant la ronde, `play` consomme le passage du siège. M6 se résout immédiatement. Pour les autres Miracles, le cadre privé `select` conserve la carte en main jusqu’au dernier choix obligatoire. Le moteur vérifie qu’il existe au moins une réalisation avant de proposer la carte. Pour M2, le siège choisit d’abord le Prêtre, puis le numéro de destination. Pour M7, le champ `variant` vaut `followers` ou `coins`. Les valeurs de M3 et M7 proviennent du catalogue provisoire `prototype-1`.
 
-La dernière sélection engage la carte, applique l’effet, puis rend la main au programme commun de remise sous la pile et de déclenchement des passifs. M1 et M2 vérifient le seuil sans Personnalité. Seul Prêcher augmente le rang et entraîne les Dîmes. M4 vérifie la banque après la libération éventuelle de la mise.
+La dernière sélection engage la carte, applique l’effet, puis rend la main au programme commun de remise sous la pile et de déclenchement des passifs. M1 et M2 vérifient le seuil sans Personnalité. Prêcher vérifie le seuil avant de débiter le coût de pose. Seul Prêcher augmente le rang et entraîne les Dîmes. M4 vérifie la banque après la libération éventuelle de la mise.
 
 ### Intrigues de ressources et réponses (3.14)
 

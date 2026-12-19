@@ -1,11 +1,17 @@
 <script lang="ts">
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import Chevron from '@lucide/svelte/icons/chevron-right';
-  import { playable, atAction, projection, type Tile } from '../board';
+  import {
+    placementWarning,
+    playable,
+    atAction,
+    projection,
+    type Tile,
+  } from '../board';
   import type { Screen } from '../controller';
   import type { Place } from '../../engine/types';
   import { vignette } from './atlas';
-  import { where, data } from '../library';
+  import { where } from '../library';
   import { effects } from '../descriptions';
   let {
     screen,
@@ -62,9 +68,7 @@
       <span class="copy">
         <strong>{where(at)}</strong>
         <span class="muted">{effects['L' + at]}</span>
-        {#if locked}<span class="gold"
-            >Pose indisponible · Seuil {data.places[at].minFollowers} Fidèles</span
-          >{/if}
+        {#if locked}<span class="gold">{placementWarning(tile)}</span>{/if}
         {#if tile.status !== 'À venir'}<b class="gold">{tile.status}</b>{/if}
       </span>
       {#if locked}<Lock size={16} />{:else}<Chevron size={18} />{/if}

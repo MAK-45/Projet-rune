@@ -1,4 +1,5 @@
-import { divinePower } from '../engine/influence';
+import type { Place } from '../engine/types';
+import { divinePower, localInfluence } from '../engine/influence';
 import { eventsFor, type EventRecord, type GameState } from '../engine';
 import { abilities, effects } from './descriptions';
 import { where, cardInfo } from './library';
@@ -34,7 +35,12 @@ export function record(
     switch (code) {
       case 'preach': {
         const p = before.pieces[b];
-        entry.at = Number(c);
+        const at = Number(c) as Place;
+        entry.at = at;
+        entry.influence = {
+          before: localInfluence(before, p.seat, at).influence,
+          after: localInfluence(after, p.seat, at).influence,
+        };
         text =
           who +
           ' pose ' +
@@ -129,6 +135,7 @@ export function record(
         text = who + ' active ' + where(b) + ' · ' + effects['L' + b];
         break;
       case 'declineEffect':
+        entry.at ??= Number(b);
         text = who + ' renonce à l’effet · ' + where(b);
         break;
       case 'alms':

@@ -1,6 +1,6 @@
 # CULTE · Plan d'implémentation
 
-**Jalons 1 à 4 et 6 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé les thèmes A et B du jalon 5. La [version HTML autonome](docs/CULTE.html) de `new_3` ouvre le Registre de la cité en l’absence de préférence enregistrée.
+**Jalons 1 à 6 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé les thèmes A et B du jalon 5. La [version HTML autonome](docs/CULTE.html) de `new_3` ouvre le Registre de la cité en l’absence de préférence enregistrée.
 
 **Mise à jour validée par l’auteur sur `new_3`.** Le jeu prend le nom de CULTE. La validation couvre les noms et portraits des huit divinités, le Registre en liste continue, le choix du Prêtre depuis le lieu, la confirmation des poses payantes, le symbole des Autels et la résolution pas à pas avec bilan par lieu. Les 613 tests ont réussi.
 
@@ -113,21 +113,23 @@ Abréviations de chemins dans les tableaux — E = `src/lib/engine/`, T = `tests
 
 ## 5 · Humains sur le même appareil
 
-**Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. L’auteur a validé cette première livraison le 13 décembre 2026 après 590 tests réussis, contrôle de types, lint et compilation. Les cases du jalon complet restent ouvertes pour les autres thèmes. Les jalons 6 et 7 étaient hors périmètre de cette livraison.
+**Périmètre du 13 décembre 2026.** Sur demande de l’auteur, les étapes 5.1 à 5.5 sont mises en œuvre ensemble pour [Tablettes d’obsidienne](docs/ui-spec.md) uniquement. L’auteur a validé cette première livraison le 13 décembre 2026 après 590 tests réussis, contrôle de types, lint et compilation. Les jalons 6 et 7 étaient hors périmètre de cette livraison.
 
-**Thème B · 14 décembre 2026.** [Registre de la cité](docs/ui-spec.md) remanié avec un plan illustré indépendant de la grille, treize repères, un registre en double page sur grand écran, le repérage des joueurs et des animations de sceaux. Le choix du thème existe par appareil et par humain. Les [tests du Registre](tests/ui/registre.test.ts) vérifient les deux vues, la projection du Port, la transmission et la reprise. Les 610 tests, les types, le lint et la compilation passent. Les contrôles incluent le placement de cinq joueurs au Forum et l’espacement des treize cibles sur petit écran. L’auteur a validé le thème B le 14 décembre 2026 (`238e866`). Les thèmes C à I restent ouverts.
+**Thème B · 14 décembre 2026.** [Registre de la cité](docs/ui-spec.md) remanié avec un plan illustré indépendant de la grille, treize repères, un registre en double page sur grand écran, le repérage des joueurs et des animations de sceaux. Le choix du thème existe par appareil et par humain. Les [tests du Registre](tests/ui/registre.test.ts) vérifient les deux vues, la projection du Port, la transmission et la reprise. Les 610 tests, les types, le lint et la compilation passent. Les contrôles incluent le placement de cinq joueurs au Forum et l’espacement des treize cibles sur petit écran. L’auteur a validé le thème B le 14 décembre 2026 (`238e866`). Les thèmes C à I sont abandonnés. Leurs maquettes restent archivées.
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
-| ☐ 5.1 Préparer les thèmes | U `themes/registry.ts`, `themes/schema.ts`, `themes/packs/`, `tests/ui/themes.test.ts`. Définir les neuf manifestes, polices, vignettes et couleurs. Découvrir les dossiers et valider le contrat. | TH03–04. Un thème de test supplémentaire réutilise une disposition sans modification du sélecteur. |
-| ☐ 5.2 Configurer la partie et les préférences | `src/routes/` accueil et setup, U `SeatEditor.svelte`, `ThemePicker.svelte`, `themes/preferences.ts`, `tests/ui/setup.test.ts`. Prévisualiser, choisir par appareil ou par humain et réinitialiser. | TH01–02, UI04 configuration de 2–5 humains, couleurs et runes distinctes, thèmes libres. |
-| ☐ 5.3 Présenter le même plateau de neuf façons | `src/routes/game/+page.svelte`, U `Board.svelte`, `layouts/`, `PlaceTile.svelte`, `PlayerRail.svelte`, panneaux et `tests/ui/view.test.ts`. Réaliser grille, registre, constellation, carte, pavé, éventail, rosace, planches de BD et réglette sur un modèle de vue commun. | UI01–02, TH05 et TH12–17. Accès aux 13 Lieux, mêmes données publiques, mêmes cibles, contraintes tactiles et contraste documentés. |
-| ☐ 5.4 Jouer localement | U `controller.ts`, `PassScreen.svelte`, `ActionDock.svelte`, `HandSheet.svelte`, `tests/ui/controller.test.ts`. Rendre chaque décision et basculer le thème sous le rideau lors des transmissions. | UI01–03, INT01, TH06–08. Toutes les fenêtres dans chaque thème, aucune fuite de main ni perte d'une décision engagée. |
-| ☐ 5.5 Reprendre et conclure | U `storage.ts`, `EventLog.svelte`, `ResultSheet.svelte`, `tests/ui/session.test.ts`. Séparer préférences locales, sauvegarde et résultat. | UI03–04 version humaine et TH09. Partie intégrale à deux puis cinq via contrôleur Node, reprise après interruption même si un thème manque. |
+| ☑ 5.1 Préparer les thèmes | U `themes/registry.ts`, `themes/schema.ts`, `themes/packs/`, `tests/ui/themes.test.ts`. Définir les deux manifestes, polices, vignettes et couleurs. Découvrir les dossiers et valider le contrat. | TH03–04. Un thème de test supplémentaire réutilise une disposition sans modification du sélecteur. |
+| ☑ 5.2 Configurer la partie et les préférences | `src/routes/` accueil et setup, U `SeatEditor.svelte`, `ThemePicker.svelte`, `themes/preferences.ts`, `tests/ui/setup.test.ts`. Prévisualiser, choisir par appareil ou par humain et réinitialiser. | TH01–02, UI04 configuration de 2–5 humains, couleurs et runes distinctes, thèmes libres. |
+| ☑ 5.3 Présenter le même plateau dans les deux thèmes | `src/routes/game/+page.svelte`, U `Board.svelte`, `layouts/`, `PlaceTile.svelte`, `PlayerRail.svelte`, panneaux et `tests/ui/view.test.ts`. Réaliser la grille et le registre sur un modèle de vue commun. | UI01–02, TH05. Accès aux 13 Lieux, mêmes données publiques, mêmes cibles, contraintes tactiles et contraste documentés. |
+| ☑ 5.4 Jouer localement | U `controller.ts`, `PassScreen.svelte`, `ActionDock.svelte`, `HandSheet.svelte`, `tests/ui/controller.test.ts`. Rendre chaque décision et basculer le thème sous le rideau lors des transmissions. | UI01–03, INT01, TH06–08. Toutes les fenêtres dans chaque thème, aucune fuite de main ni perte d'une décision engagée. |
+| ☑ 5.5 Reprendre et conclure | U `storage.ts`, `EventLog.svelte`, `ResultSheet.svelte`, `tests/ui/session.test.ts`. Séparer préférences locales, sauvegarde et résultat. | UI03–04 version humaine et TH09. Partie intégrale à deux puis cinq via contrôleur Node, reprise après interruption même si un thème manque. |
+
+**Validation de l’auteur du 19 décembre 2026 · étapes 5.1 à 5.5 sur new_3.** Les deux thèmes retenus, les bandeaux, la pose depuis les lieux, les annonces de phase, les résumés illustrés, les choix de résolution et le délai IA de trois secondes sont validés. Le seuil de Fidèles est vérifié avant le coût de pose sur les treize lieux. Les 628 tests, le contrôle des types, le lint et la compilation passent. La version HTML autonome est à jour.
 
 ## 6 · IA dans l'interface
 
-L’auteur a validé le 14 décembre 2026 l’enchaînement des deux étapes sur Obsidienne avec [trois difficultés par IA](docs/ai.md). Les autres thèmes restent au jalon 5.
+L’auteur a validé le 14 décembre 2026 l’enchaînement des deux étapes sur Obsidienne avec [trois difficultés par IA](docs/ai.md).
 
 | Étape et objectif | Fichiers et tâches | Acceptation et tests |
 |---|---|---|
