@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Reserve from './Reserve.svelte';
   import Crown from '@lucide/svelte/icons/crown';
   import { playerBalances } from './balances';
   import { colors } from './setup';
@@ -54,6 +55,12 @@
             {/if}
           {/each}
         </dl>
+        {#if totals?.[seat]?.reserve}<Reserve
+            {screen}
+            {seat}
+            snapshot={totals[seat].reserve}
+            size={31}
+          />{/if}
         {#if notes.length}<p>
             {notes.map((n) => n.text).join(' · ')}
           </p>{/if}

@@ -4,13 +4,13 @@ import { catalog } from '../../src/lib/ui/themes/schema';
 import { themes, themeFor } from '../../src/lib/ui/themes/registry';
 import { preference, setPreference } from '../../src/lib/ui/themes/preferences';
 const base = themeFor();
-it('TH03 découvre Obsidienne et accepte un autre dossier en grille', () => {
-  expect(themes.map((t) => t.id)).toEqual(['obsidienne', 'registre', 'cite']);
+it('TH03 découvre La Cité et accepte un autre dossier en grille', () => {
+  expect(themes.map((t) => t.id)).toEqual(['cite']);
   expect(placeArt(9, { ...base, id: 'test', art: {} })).toBe('/rune.svg');
   expect(
     catalog({
       './packs/test/theme.json': { ...base, id: 'test', order: 2 },
-      './packs/obsidienne/theme.json': base,
+      './packs/cite/theme.json': base,
     })[0],
   ).toBe(base);
 });
@@ -24,12 +24,12 @@ it('TH04 signale la propriété fautive', () => {
     { colors: { ...base.colors, text: base.colors.base } },
   ])
     expect(() =>
-      catalog({ './obsidienne/theme.json': { ...base, ...patch } }),
-    ).toThrow('obsidienne');
+      catalog({ './cite/theme.json': { ...base, ...patch } }),
+    ).toThrow('cite');
   expect(() =>
     catalog({
-      'a/obsidienne/theme.json': base,
-      'b/obsidienne/theme.json': base,
+      'a/cite/theme.json': base,
+      'b/cite/theme.json': base,
     }),
   ).toThrow('id');
 });

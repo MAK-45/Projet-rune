@@ -1,8 +1,9 @@
 <script lang="ts">
+  import Reserve from './Reserve.svelte';
   import { deities } from '$lib/ui/deities';
   import type { Screen } from './controller';
   import { colors } from './setup';
-  import { countAltars, pieceLabel, tokens } from './board';
+  import { countAltars, pieceLabel } from './board';
   import { portrait, ways } from './library';
   import { abilities } from './descriptions';
   import Card from './Card.svelte';
@@ -45,16 +46,7 @@
     </p>
   {/if}
   <h3 class="gold">Prêtres</h3>
-  <div class="line wrap">
-    Disponibles
-    {#each tokens(v, index) as [value, ids] (value)}
-      <b
-        >{value === 'P' ? 'P' + p.patriarch : value}{ids.length > 1
-          ? ' ×' + ids.length
-          : ''}</b
-      >
-    {:else}· Aucun{/each}
-  </div>
+  <Reserve {screen} seat={index} size={42} />
   <p>Patriarche {p.lying ? 'couché' : 'debout'} · {p.patriarch} de force</p>
   <small
     >{p.followers} Fidèles + {p.patriarch - p.followers - (crown ? 7 : 0)} de Privilèges{crown
@@ -108,10 +100,5 @@
     display: block;
     color: var(--tone);
     font-size: 1.13rem;
-  }
-  b {
-    padding: 5px 10px;
-    border: 1px solid var(--tone);
-    border-radius: 8px;
   }
 </style>

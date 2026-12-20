@@ -224,7 +224,7 @@ Tester en Node avec Vitest, stockage simulé et projections contrôlées. Pour c
 
 | ID | État → action | Attendu |
 |---|---|---|
-| TH01 | Installation vierge → ouvrir Apparence, prévisualiser l’illustration du Registre, annuler puis le définir comme défaut | Le catalogue propose Obsidienne, Registre et La Cité Éternelle. Le thème initial du site reste Obsidienne jusqu’à validation. Le défaut persiste après rechargement. Aucun démarrage de partie. |
+| TH01 | Reprendre une partie avec un ancien thème | La Cité Éternelle sans sélecteur. Vérifier les jetons avant et après une pose, puis au bilan. |
 | TH02 | Défaut Registre, A choisit Obsidienne, B hérite, C choisit Obsidienne → réordonner les humains avant départ | Les choix suivent les personnes, doublons autorisés. Réinitialiser A rend le défaut à A sans changer C. |
 | TH03 | Ajouter un dossier de test Jade avec la disposition grille et sans illustration de L9 → découvrir les manifestes | Jade apparaît automatiquement dans le bon ordre et hérite du pictogramme du Port. Aucune inscription dans le sélecteur. |
 | TH04 | Injecter un doublon, une disposition inconnue, un champ obligatoire absent, un chemin hors dossier ou un contraste insuffisant → valider séparément | Échec explicite avec dossier et champ. Vérifier texte à 4,5:1 et contrôles à 3:1 sur les couples de couleurs réellement employés. |

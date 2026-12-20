@@ -49,7 +49,7 @@ it('UI01 plateau complet et pseudos sur les lieux, main privée et écran neutre
   });
   for (const tile of tiles) expect(body).toContain(placeArt(tile.at));
   expect(body).toContain('Sam influence 3');
-  expect(body).toContain('Agrandir le plateau');
+  expect(body).toContain('La Cité Éternelle');
   const rival = render(PlayerSheet, { props: { screen, index: 1 } }).body;
   expect(rival).toContain('1 Intrigue');
   expect(rival).not.toContain('Exorcisme');

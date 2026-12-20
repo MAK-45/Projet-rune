@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Reserve from './Reserve.svelte';
   import type { Action } from '../engine';
   import type { Screen } from './controller';
   import type { Tile } from './board';
@@ -100,6 +101,7 @@
     </section>
   </div>
   <footer>
+    <Reserve {screen} seat={actor} size={28} label={false} />
     <div class="line resources">
       <span title="Fidèles"><User size={17} /> {player.followers}</span>
       <span title="Pièces"><Coins size={17} /> {player.coins}</span>

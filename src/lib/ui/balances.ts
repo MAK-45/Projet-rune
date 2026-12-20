@@ -1,4 +1,5 @@
-import { divinePower } from '../engine/influence';
+import { reserve, type Reserve } from './priests';
+import { patriarchStrength, divinePower } from '../engine/influence';
 import type { Seat } from '../engine/types';
 import type { GameState } from '../engine';
 import type { Entry } from './storage';
@@ -15,7 +16,10 @@ export const labels = {
   supremacy: 'Suprématie',
 } as const;
 export type Resource = keyof typeof labels;
-export type Balance = Record<Resource, number> & { power: number };
+export type Balance = Record<Resource, number> & {
+  power: number;
+  reserve?: Reserve;
+};
 export type Change = { seat: number; key: Resource; amount: number };
 export const keys = Object.keys(labels) as Resource[];
 
@@ -54,6 +58,15 @@ export function movement(
       if (amount) changes.push({ seat, key, amount });
     }
   });
+  if (finished)
+    final.forEach(
+      (row, i) =>
+        (row.reserve = reserve(
+          after.pieces,
+          i,
+          patriarchStrength(after, i as Seat),
+        )),
+    );
   return { changes, totals: finished ? final : undefined };
 }
 

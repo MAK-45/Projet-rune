@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Reserve from './Reserve.svelte';
   import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
   import type { Screen } from './controller';
@@ -42,7 +43,10 @@
     <img class="avatar" src={portrait(player.rune, screen.theme)} alt="" />
     <h2 aria-live="polite">{screen.names[turn.actor]} joue…</h2>
   </div>
-  {#if tile}<Contest {screen} {tile} />{/if}
+  <Reserve {screen} seat={turn.actor} />{#if tile}<Contest
+      {screen}
+      {tile}
+    />{/if}
   {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
   <a class="gold" href={resolve('/')}>Accueil</a>
 </main>

@@ -1,8 +1,8 @@
 # CULTE · Interface mobile
 
-## Plateau et phases des trois thèmes
+## La Cité Éternelle
 
-**Apparence → thème → Appliquer** fixe le défaut de l’appareil. Chaque humain peut choisir son propre thème à la configuration ou via **Menu → Mon thème**. Voir le [contrat des thèmes](themes.md). Le rideau masque les mains et, en résolution, indique le lieu et l’étape en cours.
+Le [thème unique](themes.md) présente les Prêtres disponibles en jetons de couleur. Le chiffre indique la force, la couronne identifie le Patriarche et × indique la quantité. Chaque compte rendu conserve la réserve au moment du coup.
 
 Le bandeau du haut situe le tour et la phase. Les ressources publiques des autres cultes restent accessibles en haut sur téléphone. Le bandeau du bas rassemble les commandes du joueur actif. Toucher un lieu permet de consulter son effet et les Prêtres autorisés avec leur influence projetée. Le moteur vérifie le seuil avant la pose. Une pose payante demande confirmation et annonce le nombre de Fidèles restant.
 

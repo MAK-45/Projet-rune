@@ -1,5 +1,6 @@
 <script lang="ts">
   import Forces from './Forces.svelte';
+  import Priest from './Priest.svelte';
   import PlaceRecap from './PlaceRecap.svelte';
   import { vignette } from './layouts/atlas';
   import { data, placeArt } from './library';
@@ -62,7 +63,14 @@
     {#each choices as action (action)}
       {#if action.decision.kind === 'preach'}
         {@const impact = projection(v, action)}
+        {@const token = v.pieces[action.decision.piece]}
+        {@const owner = v.players[token.seat]}
         <button class="secondary between" onclick={() => ask?.(action)}>
+          <Priest
+            rune={owner.rune}
+            value={token.value === 'patriarch' ? owner.patriarch : token.value}
+            chief={token.value === 'patriarch'}
+          />
           <strong>{pieceLabel(v, action.decision.piece)}</strong>
           {#if impact}<span
               >Influence {impact.from} → {impact.to}{impact.paid

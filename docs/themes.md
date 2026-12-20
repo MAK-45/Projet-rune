@@ -1,22 +1,12 @@
-# CULTE · Thèmes par joueur
+# CULTE · La Cité Éternelle
 
-Chaque humain choisit son thème parmi trois présentations de la même partie.
+La Cité Éternelle est le seul thème disponible. Les anciennes préférences reviennent à cette présentation. Les sélecteurs sont masqués.
 
 | Identifiant stable | Nom affiché | Disposition du plateau | Accès aux treize Lieux |
 |---|---|---|---|
-| `obsidienne` | [Tablettes d'obsidienne](maquettes/A-obsidienne.png) | `grid` | Grille numérotée, détail sous la grille, Faille sur toute la largeur. |
-| `registre` | [Registre de la cité](maquettes/B-registre.png) | `list` | Liste continue des treize lieux, sans plan ni boutons de navigation par groupe. |
 | `cite` | [La Cité Éternelle](../static/cite/lieu-4.webp) | `gallery` | Treize tuiles illustrées, présences et effets sur le plateau, cultes et journal à droite sur grand écran. |
 
-## Choisir et changer d'avis
-
-- **Accueil → Apparence.** Proposer un thème par défaut pour cet appareil. Montrer une illustration et le nom de chaque thème. Une coche indique le choix actuel. À la première visite, proposer tous les thèmes découverts sans imposer de décision. Sans préférence, le site s’ouvre sur Obsidienne et le [fichier autonome](CULTE.html) sur Registre.
-- **Configuration locale.** Chaque ligne humaine propose « Thème de l'appareil » ou un thème précis. Les réglages suivent la personne lors d'une réorganisation des sièges. Une fois la partie démarrée, les sièges restent fixes. Une IA ne possède aucun réglage visuel.
-- **En cours de partie → Menu → Mon thème.** « Appliquer » change uniquement la préférence de la personne concernée. « Annuler » la laisse intacte. « Thème de l'appareil » supprime la personnalisation. Ne modifier le défaut de l'appareil que sur demande explicite dans Apparence.
-- **Même décideur.** Changer de thème conserve le lieu consulté. Le coût, la sélection, la confirmation en attente, le panneau ouvert et la révision restent identiques. Replacer le focus sur le même contrôle logique. Ne rien soumettre. Si une nouvelle décision arrive pendant l'aperçu, fermer celui-ci et respecter la nouvelle projection.
-- **Téléphone partagé.** Au changement d'humain, retirer toutes les données privées et la sélection locale de l'ancien écran avant de montrer le rideau. Celui-ci utilise le défaut de l'appareil, indique le prochain nom et masque la main. À la confirmation d'identité seulement, appliquer le thème du nouveau siège et afficher sa projection. Répéter pour un don imposé, même en dehors de son tour. En revenant au premier siège, restaurer sa décision engagée depuis le moteur. Ne jamais restituer une ancienne vue privée depuis le thème.
-- **Solo et IA.** Conserver l'affichage du dernier humain confirmé pendant les décisions automatiques. Si aucun humain n'a encore confirmé, utiliser le défaut de l'appareil et une vue publique. Ne pas changer de thème pour une passe automatique.
-- **En ligne.** Chaque client conserve son propre affichage pendant toute la partie, y compris quand un autre joueur décide. L'hôte ne fixe aucun thème à la salle. Un changement d'apparence ne modifie ni les confirmations du salon ni le trafic de jeu. Voir [Colyseus](multiplayer.md).
+Les sections suivantes décrivent le fonctionnement prévu pour de futurs thèmes.
 
 ## Préférences locales proposées
 

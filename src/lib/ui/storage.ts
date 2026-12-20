@@ -21,6 +21,7 @@ export type Entry = {
     coins: number;
     crowds: number;
     cards: number;
+    reserve?: import('./priests').Reserve;
   };
   opponent?: string;
   resolution?: {

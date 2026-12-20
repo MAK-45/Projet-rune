@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Reserve from './Reserve.svelte';
   import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
@@ -41,7 +42,12 @@
           <small>Résolution · {contest.result ? 'Bénéfices' : 'Ronde'}</small>
           <b>{contest.at} · {where(contest.at)}</b>
         {:else if last}
-          <b>{last.lines[0]}</b>
+          <b>{last.lines[0]}</b
+          >{#if last.actor !== undefined && last.resources?.reserve}<Reserve
+              {screen}
+              seat={last.actor}
+              snapshot={last.resources.reserve}
+            />{/if}
           {#if last.lines.length > 1}<small>{last.lines.at(-1)}</small>{/if}
         {/if}
       </div>

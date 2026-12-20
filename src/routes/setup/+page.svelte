@@ -173,7 +173,7 @@
             </select>
           </div>
           <SeatEditor position={i + 1} bind:role={player.role} />
-          {#if player.role === 'human'}
+          {#if themes.length > 1 && player.role === 'human'}
             <label class="line appearance"
               >Thème
               <select

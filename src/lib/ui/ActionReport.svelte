@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Reserve from './Reserve.svelte';
   import { vignette } from './layouts/atlas';
   import type { Place } from '../engine/types';
   import type { Report } from './resolution';
@@ -94,6 +95,12 @@
             <span><b>{page.resources.crowds}</b>Foules</span>
             <span><b>{page.resources.cards}</b>Cartes</span>
           </div>
+          <Reserve
+            {screen}
+            seat={page.actor}
+            snapshot={page.resources.reserve}
+            size={39}
+          />
         </div>
       {/if}
       {#if page.at && !page.lines.some( (line) => line.includes(effects['L' + page.at]) )}

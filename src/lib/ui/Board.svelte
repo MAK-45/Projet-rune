@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Reserve from './Reserve.svelte';
   import Forces from './Forces.svelte';
   import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
@@ -23,7 +24,6 @@
     placementWarning,
     pieceLabel,
     countAltars,
-    tokens,
   } from './board';
   import { label, phase, detail, optionCard, source } from './decisions';
   import { effects } from './descriptions';
@@ -38,6 +38,7 @@
   import GalleryTiles from './layouts/GalleryTiles.svelte';
   import Folio from './layouts/Folio.svelte';
   import List from './layouts/List.svelte';
+  import { themes } from './themes/registry';
   import ThemePicker from './ThemePicker.svelte';
   import Grid from './layouts/Grid.svelte';
   import Sheet from './Sheet.svelte';
@@ -443,13 +444,7 @@
                 >{countAltars(v, i)}/5 Autels · {p.crowds}/4 Foules · {p.invocations}/2
                 Inv.<br />{p.miracles} Miracle(s) · {p.intrigues} Intrigue(s)<br
                 />
-                Prêtres prêts · {tokens(v, i)
-                  .map(
-                    ([value, ids]) =>
-                      (value === 'P' ? 'P' + p.patriarch : value) +
-                      (ids.length > 1 ? ' ×' + ids.length : ''),
-                  )
-                  .join(' · ') || 'aucun'}
+                <Reserve {screen} seat={i} />
                 {#if p.thresholds.length}<br /><b class="aqua"
                     >Seuil provisoire atteint</b
                   >{/if}</small
@@ -477,9 +472,10 @@
     {:else}
       <div class="stack">
         <button class="primary" onclick={close}>Retour au plateau</button>
-        <button class="secondary" onclick={() => (panel = 'theme')}
-          >Mon thème</button
-        >
+        {#if themes.length > 1}<button
+            class="secondary full"
+            onclick={() => (panel = 'theme')}>Mon thème</button
+          >{/if}
         <button class="secondary" onclick={() => (panel = 'market')}
           >Marché du Palais</button
         >

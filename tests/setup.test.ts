@@ -40,7 +40,7 @@ test('chaque divinité a son propre portrait et le tirage aléatoire conserve le
   expect(new Set(paths).size).toBe(8);
   expect(portrait('random')).toBe('/obsidienne/portrait-16.webp');
   for (const path of paths) {
-    expect(path).toMatch(/^\/obsidienne\/portrait-[a-z]+\.webp$/);
+    expect(path).toMatch(/^\/(obsidienne|cite)\/portrait-[a-z]+\.webp$/);
     expect(existsSync('static' + path)).toBe(true);
   }
 });

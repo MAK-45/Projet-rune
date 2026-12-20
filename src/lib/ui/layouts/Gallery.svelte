@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Reserve from '../Reserve.svelte';
   import type { Snippet } from 'svelte';
   import Menu from '@lucide/svelte/icons/menu';
   import Book from '@lucide/svelte/icons/book-open';
@@ -18,7 +19,7 @@
   import { portrait } from '../library';
   import { deities } from '../deities';
   import { phase } from '../decisions';
-  import { countAltars, tokens, playable, type Tile } from '../board';
+  import { countAltars, playable, type Tile } from '../board';
   import GalleryTiles from './GalleryTiles.svelte';
   import PlayerRail from '../PlayerRail.svelte';
 
@@ -171,7 +172,8 @@
               <span title="Foules"><Crowd />{p.crowds}</span>
               <span title="Cartes"><Cards />{p.miracles + p.intrigues}</span>
             </span>
-          </button>
+            <Reserve {screen} seat={i} size={32} /></button
+          >
         {/each}
         <div class="journal">
           <div class="line between">
@@ -216,19 +218,7 @@
             >
           </button>
           <div class="line pieces scroll" aria-label="Prêtres disponibles">
-            {#each tokens(v, actor) as [value, ids] (value)}
-              <span
-                class="token"
-                title={value === 'P'
-                  ? 'Patriarche'
-                  : 'Prêtre de force ' + value}
-              >
-                {#if value === 'P'}<Crown
-                    size={19}
-                  />{self.patriarch}{:else}{value}{/if}
-                {#if ids.length > 1}<small>×{ids.length}</small>{/if}
-              </span>
-            {/each}
+            <Reserve {screen} seat={actor} label={false} size={43} />
           </div>
           <div class="line actions">
             <button
@@ -408,44 +398,6 @@
     padding: 12px 6px 6px;
     gap: 12px;
   }
-  .token {
-    cursor: default;
-    display: grid;
-    place-items: center;
-    flex: none;
-    position: relative;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    color: #fff9e7;
-    background: radial-gradient(
-      circle at 42% 15%,
-      #ddaf51,
-      #885e1e 58%,
-      #382408
-    );
-    text-shadow: 0 1px 2px #402100;
-    box-shadow:
-      0 2px 5px #0007,
-      inset 0 0 0 3px #5034168c;
-    border: 1px solid #f4d492;
-    font: bold 1.38rem var(--title);
-  }
-  .token :global(svg) {
-    position: absolute;
-    top: -11px;
-    color: #ffe1a0;
-    fill: #74532c;
-  }
-  .token small {
-    position: absolute;
-    bottom: -3px;
-    right: -4px;
-    background: var(--base);
-    border-radius: 6px;
-    color: white;
-    font: 0.78rem var(--body);
-  }
   .own {
     display: none;
   }
@@ -473,10 +425,6 @@
     }
     .heading {
       margin-bottom: 4px;
-    }
-    .token {
-      width: 48px;
-      height: 48px;
     }
     .pieces {
       gap: 8px;

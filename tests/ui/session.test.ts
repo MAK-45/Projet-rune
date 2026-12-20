@@ -31,7 +31,7 @@ it.each([2, 5])(
         expect(screen.view.hand).toEqual([]);
         screen = table.reveal(actor)!;
       }
-      expect(screen.theme.id).toBe('obsidienne');
+      expect(screen.theme.id).toBe('cite');
       const v = screen.view;
       expect(task(v, names)).toBeTruthy();
       for (const a of v.options) {

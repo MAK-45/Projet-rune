@@ -2,7 +2,7 @@
   "id": "cite",
   "name": "La Cité Éternelle",
   "description": "Un panorama illustré, des jetons d’influence et les effets sous chaque lieu.",
-  "order": 3,
+  "order": 1,
   "layout": "gallery",
   "scheme": "dark",
   "preview": "lieu-4.webp",

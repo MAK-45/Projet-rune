@@ -26,29 +26,29 @@ it('TH01 illustrations des thèmes et choix persistant sans créer de partie', (
   const preview = render(ThemePicker, {
     props: { current: table.deviceTheme().id, cancel: noop, apply: noop },
   }).body;
-  expect(preview.match(/<img /g)).toHaveLength(3);
+  expect(preview.match(/<img /g)).toHaveLength(1);
   expect(preview).toContain('/cite/lieu-4.webp');
-  expect(preview).toContain('/obsidienne/city.webp');
-  expect(preview).toContain('cite.webp');
+  expect(preview).not.toContain('/obsidienne/city.webp');
+  expect(preview).not.toContain('cite.webp');
   expect(preview).not.toMatch(/Le Port|Tiamat|Mars|Vous 2/);
-  expect(preview).toContain('Registre de la cité');
-  expect(preview).toContain('Tablettes d’obsidienne');
-  expect(table.deviceTheme().id).toBe('obsidienne');
+  expect(preview).not.toContain('Registre de la cité');
+  expect(preview).not.toContain('Tablettes d’obsidienne');
+  expect(table.deviceTheme().id).toBe('cite');
   table.setDeviceTheme('registre');
-  expect(new Table(() => store).deviceTheme().id).toBe('registre');
+  expect(new Table(() => store).deviceTheme().id).toBe('cite');
   expect(store.getItem(key)).toBeNull();
 });
 it('TH02 les thèmes suivent les joueurs et les IA ne reçoivent pas de préférence', () => {
   const rows = seats(3);
-  rows[0].theme = 'registre';
-  rows[1].theme = 'registre';
+  rows[0].theme = 'cite';
+  rows[1].theme = 'cite';
   rows[1].role = 'expert';
   rows.reverse();
   const { config, names, roles, choices } = configure(rows, '1', () => 1);
-  expect(choices).toEqual([null, null, 'registre']);
+  expect(choices).toEqual([null, null, 'cite']);
   const store = memory();
   new Table(() => store).start(config, names, 'abc', roles, choices);
-  expect(store.getItem('rune.ui.v1.local.abc.2')).toBe('registre');
+  expect(store.getItem('rune.ui.v1.local.abc.2')).toBe('cite');
   expect(store.getItem('rune.ui.v1.local.abc.1')).toBeNull();
   expect(store.getItem(key)).not.toContain('registre');
 });
@@ -94,9 +94,9 @@ it('TH05 carte et registre montrent les treize lieux, les mêmes cibles et les f
     }).body;
     expect(body).not.toContain('Aller aux lieux');
     expect(body).not.toContain('Plan des treize lieux');
-    expect(body).toContain('Registre des lieux');
+    expect(body).toContain('La Cité Éternelle');
     expect(body).not.toContain('class="board ');
-    expect(body).toContain('Repérer Sam');
+    expect(body).toContain('Sam');
     expect(body).not.toContain('Agrandir le plateau');
   }
   expect(store.getItem(key)).toBe(before);
@@ -105,14 +105,14 @@ it('TH07–09 le rideau et le changement de thème ne modifient ni la main ni la
   const { table, store } = fixture(game());
   table.setDeviceTheme('registre');
   table.setSeatTheme('obsidienne');
-  expect(table.read()!.theme.id).toBe('registre');
+  expect(table.read()!.theme.id).toBe('cite');
   const initial = table.reveal(0)!;
-  expect(initial.theme.id).toBe('obsidienne');
+  expect(initial.theme.id).toBe('cite');
   const move = atAction(initial.view.options, 3, '0:2:a')!;
   const next = table.submit(move)!;
   expect(next.covered).toBe(true);
   expect(next.view.hand).toEqual([]);
-  expect(next.theme.id).toBe('registre');
+  expect(next.theme.id).toBe('cite');
   const cue = next.log.at(-1)!.cues[0];
   expect(
     render(Dispatch, { props: { cue, screen: next, skip: noop } }).body,
@@ -121,12 +121,12 @@ it('TH07–09 le rideau et le changement de thème ne modifient ni la main ni la
     'Passer l’animation',
   );
   table.setSeatTheme('obsidienne');
-  expect(table.reveal(1)!.theme.id).toBe('obsidienne');
-  expect(table.setSeatTheme(null)!.theme.id).toBe('registre');
+  expect(table.reveal(1)!.theme.id).toBe('cite');
+  expect(table.setSeatTheme(null)!.theme.id).toBe('cite');
   store.setItem('rune.ui.v1.local.demo.1', 'inconnu');
   const resumed = new Table(() => store).load()!;
   expect(resumed.view.revision).toBe(next.view.revision);
-  expect(resumed.theme.id).toBe('registre');
+  expect(resumed.theme.id).toBe('cite');
   expect(resumed.covered).toBe(true);
 });
 it('TH09 le choix reste en mémoire sans stockage local', () => {
@@ -137,8 +137,8 @@ it('TH09 le choix reste en mémoire sans stockage local', () => {
   table.start(config(), ['Alix', 'Sam'], 'memoire');
   expect(table.read()!.theme).toBe(themeFor('registre'));
   table.reveal(0);
-  expect(table.setSeatTheme('obsidienne')!.theme.id).toBe('obsidienne');
-  expect(table.setSeatTheme(null)!.theme.id).toBe('registre');
+  expect(table.setSeatTheme('obsidienne')!.theme.id).toBe('cite');
+  expect(table.setSeatTheme(null)!.theme.id).toBe('cite');
   expect(table.warning).toContain('Stockage indisponible');
 });
 it('les 13 repères restent distincts sur la plus petite planche dans un panneau mobile', () => {
@@ -173,7 +173,7 @@ it('le Forum garde les cinq forces visibles pendant le repérage', () => {
   for (const name of screen.names) expect(body).toContain(name + ' influence ');
 });
 
-it.each(['obsidienne', 'registre'])(
+it.each(['cite'])(
   'Bandeaux et pose depuis le lieu uniquement · %s',
   (theme) => {
     const { table } = fixture(game());
@@ -186,13 +186,13 @@ it.each(['obsidienne', 'registre'])(
     expect(rail).toContain('Sam');
     expect(rail).not.toContain('Alix');
     expect(rail).toContain('Cartes');
-    const dock = body.split('class="dock')[1];
+    const dock = body.split('class="placement')[1];
     expect(dock).toContain('Alix');
-    expect(dock).toContain('Main');
-    for (const part of [rail, dock])
+    expect(dock).toContain('Ma main');
+    for (const part of [rail])
       for (const label of ['Prêtres', 'Fidèles', 'Foules', 'Pièces'])
         expect(part).toContain(label);
     expect(dock).not.toContain('aria-label="Prêtre de force');
-    expect(dock).toContain('Touchez un lieu');
+    expect(dock).toContain('Choisissez un lieu');
   },
 );

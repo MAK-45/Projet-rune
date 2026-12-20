@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Reserve from './Reserve.svelte';
   import { deities } from '$lib/ui/deities';
   import Users from '@lucide/svelte/icons/users';
   import Crown from '@lucide/svelte/icons/crown';
@@ -60,6 +61,9 @@
               Inv.</small
             >
           </div>
+          <span class="stats"
+            ><Reserve {screen} seat={i} size={27} label={false} /></span
+          >
         </button>
       {/if}{/each}
   </div>

@@ -1,3 +1,5 @@
+import { reserve } from './priests';
+import { patriarchStrength } from '../engine/influence';
 import { currentPhase, phaseChanges } from './phases';
 import { decide } from './botController';
 import {
@@ -223,10 +225,24 @@ export class Table {
     const phases = phaseChanges(save.state, state);
     if (phases.length) entry.phases = phases;
     const participant = seats?.[action.actor];
-    if (entry.resolution || (participant && participant.role !== 'human')) {
+    if (
+      entry.resolution ||
+      action.decision.kind === 'preach' ||
+      (participant && participant.role !== 'human')
+    ) {
       entry.actor = action.actor;
       const { followers, coins, crowds, hand } = state.players[action.actor];
-      entry.resources = { followers, coins, crowds, cards: hand.length };
+      entry.resources = {
+        followers,
+        coins,
+        crowds,
+        cards: hand.length,
+        reserve: reserve(
+          state.pieces,
+          action.actor,
+          patriarchStrength(state, action.actor),
+        ),
+      };
     }
     if (!entry.forcedPass && participant && participant.role !== 'human') {
       entry.opponent = save.names[action.actor];

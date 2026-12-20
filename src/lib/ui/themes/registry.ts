@@ -7,8 +7,7 @@ export const themes = catalog(
 );
 export function themeFor(id?: string | null) {
   return (
-    themes.find((t) => t.id === id) ??
-    themes.find((t) => t.id === 'obsidienne')!
+    themes.find((t) => t.id === id) ?? themes.find((t) => t.id === 'cite')!
   );
 }
 export function variables(t: Theme) {

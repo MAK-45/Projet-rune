@@ -12,7 +12,7 @@
   import Cover from '$lib/ui/layouts/Cover.svelte';
   import Guide from '$lib/ui/Guide.svelte';
   import ThemePicker from '$lib/ui/ThemePicker.svelte';
-  import { themeFor, variables } from '$lib/ui/themes/registry';
+  import { themes, themeFor, variables } from '$lib/ui/themes/registry';
   const table = browser ? getTable() : null;
   let theme = $state.raw(themeFor());
   const titles = {
@@ -116,18 +116,18 @@
     <Sheet title={titles[page]} close={() => (page = null)}>
       {#if page === 'settings'}
         <div class="stack">
-          <ThemePicker
-            current={theme.id}
-            cancel={() => (page = null)}
-            apply={(id) => {
-              if (id && table) {
-                theme = table.setDeviceTheme(id);
-                warning = table.warning;
-              }
-              page = null;
-            }}
-          />
-          <button class="secondary" aria-pressed={still} onclick={motion}
+          {#if themes.length > 1}<ThemePicker
+              current={theme.id}
+              cancel={() => (page = null)}
+              apply={(id) => {
+                if (id && table) {
+                  theme = table.setDeviceTheme(id);
+                  warning = table.warning;
+                }
+                page = null;
+              }}
+            />
+          {/if}<button class="secondary" aria-pressed={still} onclick={motion}
             >Réduire les animations · {still ? 'Oui' : 'Non'}</button
           >
           <small

@@ -38,7 +38,7 @@ it.each([
     expect(result.error).toBeUndefined();
     const store = memory();
     let table = new Table(() => store);
-    const theme = roles.length === 4 ? 'registre' : 'obsidienne';
+    const theme = 'cite';
     table.setDeviceTheme(theme);
     table.start(
       settings,

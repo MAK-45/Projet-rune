@@ -1,7 +1,7 @@
 import type { Rune } from '../../engine/types';
 import { deities } from '../deities';
-import type sample from './packs/obsidienne/theme.json';
-export type Theme = Omit<typeof sample, 'art'> & {
+import type sample from './packs/cite/theme.json';
+export type Theme = Omit<typeof sample, 'art' | 'portraits' | 'scheme'> & {
   portraits?: Partial<Record<Rune, string>>;
   sharedArt?: boolean;
   scheme?: 'light' | 'dark';

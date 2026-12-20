@@ -216,52 +216,56 @@ it('la fiche du lieu propose les Prêtres autorisés et annonce la pose payante'
   expect(sheet(3)).toContain('Prêtre 2');
 });
 
-it.each(['registre', 'obsidienne', 'cite'])(
-  'Résumé illustré du coup sans carte privée · %s',
-  (theme) => {
-    const state = game();
-    deal(state, 0, 'M1a');
-    const { table } = fixture(state);
-    table.setDeviceTheme(theme);
-    const { view } = table.reveal(0)!;
-    const screen = table.submit(atAction(view.options, 3, '0:2:a')!)!;
-    const entry = screen.log.at(-1)!;
-    expect(entry.influence).toEqual({ before: 0, after: 2 });
-    const [page] = reports(
-      [
-        {
-          ...entry,
-          actor: 0,
-          opponent: 'Alix',
-          resources: { followers: 2, coins: 3, crowds: 0, cards: 1 },
-        },
-      ],
-      view.revision,
-    );
-    const props = { screen, theme: screen.theme, page, next: () => {} };
-    const html = render(ActionReport, { props }).body;
-    expect(html).toContain(
-      theme === 'registre' ? vignette(3) : '/' + theme + '/lieu-3.webp',
-    );
-    expect(html).toContain('Influence sur ce lieu');
-    expect(html).toContain('Après le coup');
-    expect(html).toContain('Effet du lieu');
-    expect(html).not.toContain('M1a');
-    const noPlace = render(ActionReport, {
-      props: {
-        ...props,
-        page: {
-          ...page,
-          at: undefined,
-          influence: undefined,
-          lines: ['Alix prie.'],
+it.each(['cite'])('Résumé illustré du coup sans carte privée · %s', (theme) => {
+  const state = game();
+  deal(state, 0, 'M1a');
+  const { table } = fixture(state);
+  table.setDeviceTheme(theme);
+  const { view } = table.reveal(0)!;
+  const screen = table.submit(atAction(view.options, 3, '0:2:a')!)!;
+  const entry = screen.log.at(-1)!;
+  expect(entry.influence).toEqual({ before: 0, after: 2 });
+  expect(entry.resources?.reserve).toEqual({ values: [1, 3], patriarch: 2 });
+  const [page] = reports(
+    [
+      {
+        ...entry,
+        actor: 0,
+        opponent: 'Alix',
+        resources: {
+          followers: 2,
+          coins: 3,
+          crowds: 0,
+          cards: 1,
+          reserve: entry.resources?.reserve,
         },
       },
-    }).body;
-    expect(noPlace).toContain('portrait-');
-    expect(noPlace).not.toContain('Effet du lieu');
-  },
-);
+    ],
+    view.revision,
+  );
+  const props = { screen, theme: screen.theme, page, next: () => {} };
+  const html = render(ActionReport, { props }).body;
+  expect(html).toContain(
+    theme === 'registre' ? vignette(3) : '/' + theme + '/lieu-3.webp',
+  );
+  expect(html).toContain('Influence sur ce lieu');
+  expect(html).toContain('Après le coup');
+  expect(html).toContain('Effet du lieu');
+  expect(html).not.toContain('M1a');
+  const noPlace = render(ActionReport, {
+    props: {
+      ...props,
+      page: {
+        ...page,
+        at: undefined,
+        influence: undefined,
+        lines: ['Alix prie.'],
+      },
+    },
+  }).body;
+  expect(noPlace).toContain('portrait-');
+  expect(noPlace).not.toContain('Effet du lieu');
+});
 
 it('Les poses successives restent dans la même phase de placement', () => {
   const { table } = fixture(game());
@@ -301,7 +305,7 @@ it('Les phases sans lieu restent visibles et attendent OK avant le nouveau tour'
   }
 });
 
-it.each(['obsidienne', 'registre', 'cite'])(
+it.each(['cite'])(
   'Ronde · tous les choix légaux sans bandeau sur %s',
   (theme) => {
     const state = setup('Poseidon');
@@ -327,41 +331,38 @@ it.each(['obsidienne', 'registre', 'cite'])(
   },
 );
 
-it.each(['obsidienne', 'registre', 'cite'])(
-  'Académie après la prière adverse · %s',
-  (theme) => {
-    const state = game();
-    state.players[0].followers = 3;
-    state.players[1].coins = 0;
-    const { table } = fixture(state);
-    table.setDeviceTheme(theme);
-    const first = table.reveal(0)!;
-    table.submit(atAction(first.view.options, 1, '0:1:a')!);
-    const other = table.reveal(1)!;
-    table.submit(other.view.options.find((a) => a.decision.kind === 'pray')!);
-    let screen = table.reveal(0)!;
-    const sheet = () =>
-      render(PlaceSheet, {
-        props: {
-          screen,
-          tile: board(screen.view, screen.names, [])[7],
-          ask: () => {},
-        },
-      }).body;
-    expect(sheet()).toContain('Prêtre 2');
-    for (const piece of ['0:2:a', '0:3:a'])
-      screen = table.submit(atAction(screen.view.options, 8, piece)!)!;
-    expect(sheet()).toContain('3 − 1 = 2 Fidèles');
-    const fourth = atAction(screen.view.options, 8, '0:P')!;
-    expect(projection(screen.view, fourth)).toMatchObject({
-      paid: 1,
-      followers: 2,
-    });
-    expect(screen.view.players[0].followers).toBe(3);
-    expect(table.submit(fourth)!.view.players[0].followers).toBe(2);
-    expect(atAction(screen.view.options, 4, '0:P')).toBeDefined();
-  },
-);
+it.each(['cite'])('Académie après la prière adverse · %s', (theme) => {
+  const state = game();
+  state.players[0].followers = 3;
+  state.players[1].coins = 0;
+  const { table } = fixture(state);
+  table.setDeviceTheme(theme);
+  const first = table.reveal(0)!;
+  table.submit(atAction(first.view.options, 1, '0:1:a')!);
+  const other = table.reveal(1)!;
+  table.submit(other.view.options.find((a) => a.decision.kind === 'pray')!);
+  let screen = table.reveal(0)!;
+  const sheet = () =>
+    render(PlaceSheet, {
+      props: {
+        screen,
+        tile: board(screen.view, screen.names, [])[7],
+        ask: () => {},
+      },
+    }).body;
+  expect(sheet()).toContain('Prêtre 2');
+  for (const piece of ['0:2:a', '0:3:a'])
+    screen = table.submit(atAction(screen.view.options, 8, piece)!)!;
+  expect(sheet()).toContain('3 − 1 = 2 Fidèles');
+  const fourth = atAction(screen.view.options, 8, '0:P')!;
+  expect(projection(screen.view, fourth)).toMatchObject({
+    paid: 1,
+    followers: 2,
+  });
+  expect(screen.view.players[0].followers).toBe(3);
+  expect(table.submit(fourth)!.view.players[0].followers).toBe(2);
+  expect(atAction(screen.view.options, 4, '0:P')).toBeDefined();
+});
 it.each(['', 'P1-08', 'P2-04'])(
   'Académie · seuil, coût et exception %s',
   (id) => {

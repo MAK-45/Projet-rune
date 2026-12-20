@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Reserve from './Reserve.svelte';
   import { deities } from '$lib/ui/deities';
   import User from '@lucide/svelte/icons/user';
   import Coins from '@lucide/svelte/icons/coins';
@@ -85,6 +86,7 @@
       ><Cards size={18} />{v.hand.length}<small>Main</small></button
     >
   </div>
+  <Reserve {screen} seat={actor} size={29} label={false} />
   {#if !placement}<p class="instruction" aria-live="polite">
       {task(v, screen.names)}
     </p>{/if}
