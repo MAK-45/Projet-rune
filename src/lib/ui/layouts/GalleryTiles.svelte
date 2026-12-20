@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Forces from '../Forces.svelte';
   import PlaceBadge from '../PlaceBadge.svelte';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import Priest from '@lucide/svelte/icons/user-round';
@@ -80,6 +81,8 @@
             p.name +
             ' influence ' +
             p.influence +
+            ' · ' +
+            p.description +
             (p.hasAltar ? ' avec autel' : ''),
         ),
       ].join(' ')}
@@ -102,9 +105,10 @@
           <span
             class="chip"
             style:--tone={p.tone}
-            title={p.name + ' · ' + p.influence}
+            title={p.name + ' · ' + p.description}
           >
-            <span>{p.symbol}{p.hasAltar ? '⛩' : ''}</span>{p.influence}
+            <b>{p.name}</b>
+            <Forces {p} />
           </span>
         {/each}
       </span>
@@ -251,7 +255,15 @@
     text-shadow: 0 1px 3px #000;
     font-weight: bold;
   }
-  .chip span {
+  .chip {
+    flex-wrap: wrap;
+    max-width: 100%;
+    border-radius: 7px;
+    background: #0b0c13e8;
+  }
+  .chip b {
+    color: var(--tone);
+    overflow-wrap: anywhere;
     font-size: 0.77rem;
   }
   .tile:last-child {

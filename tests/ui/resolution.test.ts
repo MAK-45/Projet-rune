@@ -247,3 +247,30 @@ it.each(themes)(
     expect(html + sheet).not.toContain('M1a');
   },
 );
+
+it.each(themes)(
+  'Présences · $id affiche le nom, les deux forces et la mise du bon Prêtre',
+  (theme) => {
+    const state = round();
+    place(state, '0:2:a', 6, 6);
+    const screen = { ...fixture(state).table.read()!, theme };
+    const tiles = board(screen.view, names, [6]);
+    const p = tiles[5].people[0];
+    expect(p.parts.map((part) => [part.force, part.stake])).toEqual([
+      [2, 6],
+      [1, 0],
+    ]);
+    const component =
+      theme.layout === 'list'
+        ? List
+        : theme.layout === 'gallery'
+          ? GalleryTiles
+          : Grid;
+    const html = render(component, {
+      props: { tiles, screen, choose: noop },
+    }).body;
+    expect(html).toContain('Alix influence 3');
+    expect(html).toContain('Mise des Bas-fonds de 6 pièces');
+    expect(html.replace(/<[^>]*>/g, '')).toContain('+1');
+  },
+);

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Forces from './Forces.svelte';
   import PlaceRecap from './PlaceRecap.svelte';
   import { vignette } from './layouts/atlas';
   import { data, placeArt } from './library';
@@ -100,7 +101,7 @@
     <div class="pane stack">
       <strong style:color={p.tone}
         >{p.symbol}
-        {p.name} · {p.influence}
+        {p.name} · <Forces {p} total />
         {v.celebrating === p.seat ? '(en Célébration)' : ''}</strong
       >
       {#each p.markers as [id, piece] (id)}<span

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Forces from '../Forces.svelte';
   import PlaceBadge from '../PlaceBadge.svelte';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import Check from '@lucide/svelte/icons/check';
@@ -59,6 +60,8 @@
             p.name +
             ' influence ' +
             p.influence +
+            ' · ' +
+            p.description +
             (p.hasAltar ? ' avec autel' : ''),
         ),
       ].join(' ')}
@@ -76,9 +79,7 @@
         <span
           class={['presence', { marked: p.seat === track }]}
           style:--tone={p.tone}
-          ><span>{p.hasAltar ? '⛩' : p.symbol}</span><b class="ellipsis"
-            >{p.name}</b
-          ><strong>{p.influence}</strong></span
+          ><b class="ellipsis">{p.name}</b><strong><Forces {p} /></strong></span
         >
       {/each}
       <span class="label">{short(at)}</span>
@@ -180,6 +181,14 @@
     background: #080b17ed;
     padding: 2px 4px;
     animation: arrive 0.18s;
+  }
+  .presence b {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .presence {
+    flex-wrap: wrap;
   }
   .presence strong {
     margin-left: auto;

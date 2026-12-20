@@ -2,7 +2,7 @@
 
 ## Plateau et phases des trois thèmes
 
-**Apparence → thème → Appliquer** fixe le défaut de l’appareil. Chaque humain peut choisir son propre thème à la configuration, sur l’écran de transmission ou via **Menu → Mon thème**. Voir le [contrat des thèmes](themes.md). Le rideau masque les mains et, en résolution, indique le lieu et l’étape en cours.
+**Apparence → thème → Appliquer** fixe le défaut de l’appareil. Chaque humain peut choisir son propre thème à la configuration ou via **Menu → Mon thème**. Voir le [contrat des thèmes](themes.md). Le rideau masque les mains et, en résolution, indique le lieu et l’étape en cours.
 
 Le bandeau du haut situe le tour et la phase. Les ressources publiques des autres cultes restent accessibles en haut sur téléphone. Le bandeau du bas rassemble les commandes du joueur actif. Toucher un lieu permet de consulter son effet et les Prêtres autorisés avec leur influence projetée. Le moteur vérifie le seuil avant la pose. Une pose payante demande confirmation et annonce le nombre de Fidèles restant.
 
@@ -11,6 +11,8 @@ Au démarrage, à la reprise et aux changements de phase, une fenêtre illustré
 ## La Cité Éternelle
 
 Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. On peut présélectionner un Prêtre dans le bandeau du bas ou le choisir directement dans la fiche du lieu.
+
+Sur les trois plateaux, chaque présence affiche le nom du joueur et la force de chaque jeton, par exemple **2+1**. La pile dorée indique le montant de la mise des Bas-fonds à côté du Prêtre qui la porte.
 
 ## Résolution par lieu
 

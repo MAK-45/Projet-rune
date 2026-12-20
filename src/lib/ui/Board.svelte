@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Forces from './Forces.svelte';
   import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
   import Menu from '@lucide/svelte/icons/menu';
@@ -239,7 +240,7 @@
                   {:else if tile.people.length}
                     <p class="line wrap">
                       {#each tile.people as p (p.seat)}<b style:color={p.tone}
-                          >{p.name} {p.influence}</b
+                          >{p.name} <Forces {p} total /></b
                         >{/each}
                     </p>
                   {/if}

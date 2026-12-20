@@ -132,7 +132,6 @@
         {/key}{/if}
     {:else if screen.covered}
       <PassScreen
-        {changeTheme}
         {screen}
         reveal={() => {
           if (screen?.view.actor !== undefined)

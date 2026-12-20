@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Forces from './Forces.svelte';
   import type { Screen } from './controller';
   import { priority, type Tile } from './board';
   import { effects } from './descriptions';
@@ -35,7 +36,7 @@
         {#each tile.people as p (p.seat)}
           <span
             ><b style:color={p.tone}>{p.symbol} {p.name}</b>
-            {p.influence}
+            <Forces {p} total />
             <small
               >({v.players[p.seat].power} PD){p.seat === v.celebrating
                 ? ' · Célèbre'

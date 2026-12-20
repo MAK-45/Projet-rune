@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Forces from '../Forces.svelte';
   import PlaceBadge from '../PlaceBadge.svelte';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import Chevron from '@lucide/svelte/icons/chevron-right';
@@ -59,6 +60,8 @@
             p.name +
             ' influence ' +
             p.influence +
+            ' · ' +
+            p.description +
             (p.hasAltar ? ' avec autel' : ''),
         ),
       ].join(' ')}
@@ -79,10 +82,7 @@
         <span class="forces line wrap">
           {#each tile.people as p (p.seat)}<b
               class={{ tracked: p.seat === track }}
-              style:color={p.tone}
-              >{p.symbol}
-              {p.hasAltar ? '⛩ Autel · ' : ''}{p.name}
-              {p.influence}</b
+              style:color={p.tone}>{p.name} <Forces {p} /></b
             >{/each}
           {#if impact}<b class="aqua">Vous {impact.from} → {impact.to}</b>{/if}
         </span>

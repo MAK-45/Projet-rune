@@ -29,9 +29,34 @@ export function board(
         ([, piece]) =>
           piece.seat === i && 'at' in piece.zone && piece.zone.at === at,
       );
+      const parts = markers
+        .map(([id, { zone, value }]) => {
+          const force =
+            zone.kind === 'altar'
+              ? p.altar
+              : value === 'patriarch'
+                ? p.patriarch
+                : value + (zone.kind === 'board' ? zone.boost : 0);
+          const prefix =
+            zone.kind === 'altar' ? '⛩' : value === 'patriarch' ? '♛' : '';
+          const stake = zone.kind === 'board' ? zone.stake : 0;
+          return { id, force, label: prefix + force, stake };
+        })
+        .sort((a, b) => b.force - a.force);
+      const description = parts
+        .map(
+          (part) =>
+            part.label +
+            (part.stake
+              ? ' (mise des Bas-fonds de ' + part.stake + ' pièces)'
+              : ''),
+        )
+        .join('+');
       return [
         {
           ...totals,
+          parts,
+          description,
           name: names[i],
           seat: i,
           markers,

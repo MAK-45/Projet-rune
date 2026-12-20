@@ -62,6 +62,7 @@ it('UI01 plateau complet et pseudos sur les lieux, main privée et écran neutre
     props: { screen: table.cover()!, reveal: () => {} },
   }).body;
   expect(curtain).not.toContain('Poser');
+  expect(curtain).not.toContain('Mon thème');
   expect(curtain).not.toContain('Exorcisme');
 });
 it('UI01 L11 réserve les deux illustrations au décideur', () => {
