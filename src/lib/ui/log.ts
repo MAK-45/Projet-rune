@@ -1,9 +1,9 @@
 import type { Place } from '../engine/types';
-import { divinePower, localInfluence } from '../engine/influence';
+import { localInfluence } from '../engine/influence';
 import { eventsFor, type EventRecord, type GameState } from '../engine';
 import { abilities, effects } from './descriptions';
 import { where, cardInfo } from './library';
-import type { Entry } from './storage';
+import type { Entry, PlaceNote } from './storage';
 
 export function record(
   before: GameState,
@@ -17,25 +17,40 @@ export function record(
     lines: [],
     cues: [],
   };
-  const highlights: string[] = [];
+  const notes: PlaceNote[] = [];
+  function note(seat: number, text: string, kind: PlaceNote['kind'] = 'move') {
+    if (before.contest) notes.push({ seat, text, kind });
+  }
+  const alms = new Map<number, number>();
   if (before.contest)
     entry.resolution = {
       at: before.contest.at,
       finished:
         before.contest.at !== after.contest?.at || before.turn !== after.turn,
-      highlights,
+      notes,
+      highlights: [],
     };
   const visited: number[] = [];
   for (const {
     code,
+    score,
     values: [a, b, c],
   } of eventsFor(events, null)) {
     const who = names[Number(a)];
     let text = '';
+    if (
+      ['placeEffect', 'stake', 'collision'].includes(code) &&
+      (before.stack.at(-1)?.kind === 'community' ||
+        before.contest?.result?.usedCommunity.some(
+          (seat) => seat === Number(a),
+        ))
+    )
+      note(Number(a), 'Communauté');
     switch (code) {
       case 'preach': {
         const p = before.pieces[b];
         const at = Number(c) as Place;
+        entry.actor = p.seat;
         entry.at = at;
         entry.influence = {
           before: localInfluence(before, p.seat, at).influence,
@@ -86,6 +101,10 @@ export function record(
         break;
       case 'play':
       case 'reveal':
+        note(
+          Number(a),
+          (code === 'play' ? 'Joue ' : 'Révèle ') + cardInfo(String(b)).title,
+        );
         entry.card = String(b);
         text =
           who +
@@ -96,6 +115,7 @@ export function record(
         entry.cues.push({ kind: 'card', title: text, card: entry.card });
         break;
       case 'ability':
+        note(Number(a), abilities[b].name);
         text =
           who +
           ' utilise ' +
@@ -107,6 +127,10 @@ export function record(
         break;
       case 'give':
       case 'transferPrivilege':
+        note(
+          Number(a),
+          'Donne ' + cardInfo(String(c)).title + ' à ' + names[Number(b)],
+        );
         text =
           who +
           ' donne ' +
@@ -122,6 +146,7 @@ export function record(
         text = 'Ronde · ' + where(a);
         break;
       case 'score':
+        if (entry.resolution && score) entry.resolution.score = score;
         entry.at ??= Number(a);
         text =
           where(a) +
@@ -132,14 +157,35 @@ export function record(
         break;
       case 'placeEffect':
         entry.at = Number(b);
-        text = who + ' active ' + where(b) + ' · ' + effects['L' + b];
+        text =
+          who +
+          ' active l’effet du lieu « ' +
+          where(b) +
+          ' » · ' +
+          effects['L' + b];
         break;
       case 'declineEffect':
+        note(
+          Number(a),
+          before.contest?.result?.winner === Number(a)
+            ? 'Renonce à l’effet'
+            : 'Décline la Communauté',
+        );
         entry.at ??= Number(b);
         text = who + ' renonce à l’effet · ' + where(b);
         break;
       case 'alms':
-        text = who + ' reçoit une Aumône de ' + b + ' pièce(s).';
+        alms.set(Number(a), Number(b));
+        note(
+          Number(a),
+          'Aumône +' + b + ' pièce' + (b === 1 ? '' : 's'),
+          'alms',
+        );
+        text =
+          who +
+          ' reçoit une Aumône de ' +
+          b +
+          (b === 1 ? ' pièce.' : ' pièces.');
         break;
       case 'turnStarted':
         text = 'Tour ' + a + ' · ' + names[Number(b)] + ' commence.';
@@ -155,6 +201,10 @@ export function record(
         break;
       case 'collision':
       case 'stake':
+        note(
+          Number(a),
+          (code === 'collision' ? 'Collision' : 'Mise') + ' · ' + where(c),
+        );
         entry.at = Number(c);
         text =
           who +
@@ -165,6 +215,7 @@ export function record(
           where(c);
         break;
       case 'invocationFailed':
+        note(Number(a), 'Seuil d’Invocation non atteint');
         text = who + ' ne franchit pas le seuil d’Invocation.';
         break;
     }
@@ -174,80 +225,110 @@ export function record(
       entry.cues.push({ kind: 'score', title: text, at: Number(a) });
     if (text) {
       if (code === 'round' && before.contest) continue;
-      if (code === 'score') {
-        const result = (
-          after.contest?.at === Number(a) ? after.contest : before.contest
-        )?.result;
-        if (result)
-          text +=
-            '. Influence — ' +
-            result.eligible
-              .map(
-                (i) =>
-                  names[i] +
-                  ' ' +
-                  result.influence[i] +
-                  ' (' +
-                  divinePower(before, i) +
-                  ' PD)',
-              )
-              .join(', ');
-      }
-      entry.lines.push(text);
+      // Le détail du lieu complète les gains et le décompte sans répéter le journal.
       if (
+        entry.resolution &&
         [
-          'score',
-          'declineEffect',
-          'placeEffect',
-          'invocationFailed',
-          'alms',
-          'victory',
-          'loseAltar',
+          'play',
+          'reveal',
+          'ability',
           'transferPrivilege',
+          'give',
+          'placeEffect',
+          'stake',
+          'collision',
+          'claimStake',
+          'loseAltar',
+          'tithe',
         ].includes(code)
       )
-        highlights.push(text);
+        entry.resolution.highlights?.push(text);
+      if (score?.standings.length) {
+        text +=
+          '. Influence — ' +
+          score.standings
+            .map(
+              ({ seat, influence, power }) =>
+                names[seat] + ' ' + influence + ' (' + power + ' PD)',
+            )
+            .join(', ');
+      }
+      entry.lines.push(text);
     }
   }
-  const consequences = entry.lines.length;
   const finalCue = entry.cues.at(-1);
   after.players.forEach((p, i) => {
     const was = before.players[i];
     const delta: string[] = [];
+    function change(amount: number, noun: string) {
+      if (amount)
+        delta.push(
+          (amount > 0 ? '+' : '') +
+            amount +
+            ' ' +
+            noun +
+            (Math.abs(amount) > 1 ? 's' : ''),
+        );
+    }
     for (const [k, label] of [
-      ['coins', 'pièce(s)'],
-      ['followers', 'Fidèle(s)'],
-      ['crowds', 'Foule(s)'],
-      ['invocations', 'Invocation(s)'],
+      ['coins', 'pièce'],
+      ['followers', 'Fidèle'],
+      ['crowds', 'Foule'],
+      ['invocations', 'Invocation'],
     ] as const) {
-      const n = p[k] - was[k];
-      if (n) delta.push((n > 0 ? '+' : '') + n + ' ' + label);
+      change(p[k] - was[k] - (k === 'coins' ? (alms.get(i) ?? 0) : 0), label);
     }
     for (const id of p.privileges)
-      if (!was.privileges.includes(id))
+      if (!was.privileges.includes(id)) {
+        note(i, cardInfo(id).title, 'gain');
         entry.lines.push(
           names[i] + ' obtient le Privilège ' + cardInfo(id).title + '.',
         );
-    const change = p.hand.length - was.hand.length;
-    if (change) delta.push((change > 0 ? '+' : '') + change + ' carte(s)');
+      }
+    change(p.hand.length - was.hand.length, 'carte');
     if (delta.length) {
+      note(i, delta.join(', '), 'gain');
       const line = names[i] + ' · ' + delta.join(', ');
       if (finalCue && (!finalCue.gain || i === before.contest?.result?.winner))
         finalCue.gain = line;
       entry.lines.push(line);
     }
   });
-  if (after.supremacy?.owner !== before.supremacy?.owner)
+  if (after.supremacy?.owner !== before.supremacy?.owner) {
+    if (after.supremacy) note(after.supremacy.owner, 'Suprématie', 'gain');
     entry.lines.push(
       after.supremacy
         ? names[after.supremacy.owner] + ' détient la Suprématie.'
         : 'Suprématie rendue.',
     );
+  }
   for (const [id, { zone, seat }] of Object.entries(after.pieces)) {
     const prev = before.pieces[id].zone;
     const token = after.pieces[id].value;
     const priest =
       token === 'patriarch' ? 'son Patriarche' : 'un Prêtre de force ' + token;
+    if (zone.kind === 'altar' && prev.kind !== 'altar')
+      note(seat, 'Autel · ' + where(zone.at), 'gain');
+    if (prev.kind === 'altar' && zone.kind !== 'altar')
+      note(seat, '−1 Autel · ' + where(prev.at), 'gain');
+    if (
+      prev.kind === 'stock' &&
+      (zone.kind === 'ready' || zone.kind === 'board')
+    )
+      note(
+        seat,
+        'Prêtre de ' +
+          token +
+          (zone.kind === 'board' ? ' · ' + where(zone.at) : ''),
+        'gain',
+      );
+    if (
+      zone.kind === 'board' &&
+      prev.kind === 'board' &&
+      zone.at !== prev.at &&
+      !zone.stake
+    )
+      note(seat, 'Déplacement · ' + where(zone.at));
     if (zone.kind === 'ready' && prev.kind === 'stock')
       entry.lines.push(names[seat] + ' reçoit ' + priest + '.');
     if (zone.kind === 'stock' && prev.kind !== 'stock')
@@ -284,11 +365,6 @@ export function record(
         names[seat] + ' récupère ' + priest + ' de ' + where(prev.at),
       );
   }
-  highlights.push(
-    ...entry.lines
-      .slice(consequences)
-      .filter((line) => !line.includes(' récupère ')),
-  );
   if (before.contest && !entry.lines.length) {
     const frame = before.stack.at(-1);
     if (frame?.kind === 'keep')

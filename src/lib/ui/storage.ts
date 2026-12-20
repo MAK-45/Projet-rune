@@ -1,9 +1,15 @@
+import type { PublicScore } from '../engine/types';
 import type { PhaseNotice } from './phases';
 import { validTable, type Participant } from './session';
 import { engine, type GameState } from '../engine';
 import { assertInvariants } from '../engine/invariants';
 import type { Store } from './themes/preferences';
 
+export type PlaceNote = {
+  seat: number;
+  text: string;
+  kind: 'move' | 'gain' | 'alms';
+};
 export type Entry = {
   forcedPass?: boolean;
   phases?: PhaseNotice[];
@@ -16,7 +22,13 @@ export type Entry = {
     cards: number;
   };
   opponent?: string;
-  resolution?: { at: number; finished: boolean; highlights: string[] };
+  resolution?: {
+    at: number;
+    finished: boolean;
+    highlights?: string[];
+    score?: PublicScore;
+    notes?: PlaceNote[];
+  };
   turn: number;
   revision: number;
   lines: string[];

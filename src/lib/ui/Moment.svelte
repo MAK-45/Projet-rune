@@ -3,9 +3,11 @@
   import { colors } from './setup';
   import { placeArt, cardInfo } from './library';
   import type { Cue } from './storage';
-  let { cue, skip }: { cue: Cue; skip: () => void } = $props();
+  import type { Theme } from './themes/schema';
+  let { cue, skip, theme }: { cue: Cue; skip: () => void; theme?: Theme } =
+    $props();
   let art = $derived(
-    cue.card ? cardInfo(cue.card).art : placeArt(cue.at ?? 15),
+    cue.card ? cardInfo(cue.card).art : placeArt(cue.at ?? 15, theme),
   );
 </script>
 

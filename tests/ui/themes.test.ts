@@ -5,7 +5,7 @@ import { themes, themeFor } from '../../src/lib/ui/themes/registry';
 import { preference, setPreference } from '../../src/lib/ui/themes/preferences';
 const base = themeFor();
 it('TH03 découvre Obsidienne et accepte un autre dossier en grille', () => {
-  expect(themes.map((t) => t.id)).toEqual(['obsidienne', 'registre']);
+  expect(themes.map((t) => t.id)).toEqual(['obsidienne', 'registre', 'cite']);
   expect(placeArt(9, { ...base, id: 'test', art: {} })).toBe('/rune.svg');
   expect(
     catalog({

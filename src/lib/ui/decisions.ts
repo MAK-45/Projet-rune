@@ -221,11 +221,15 @@ export function task(v: View, names: string[]) {
     case 'celebration':
       return 'Célébrer vous fait renoncer au tour.';
     case 'winner':
-      return 'Vous remportez ' + where(v.contest!.at) + '.';
-    case 'community':
+      return 'Voulez-vous prendre l’effet du lieu ?';
+    case 'community': {
+      const amount = data.places[v.contest!.at].alms;
       return (
-        'Effet à la place de ' + data.places[v.contest!.at].alms + ' pièce(s).'
+        'Communauté · L’effet ou l’Aumône de ' +
+        amount +
+        (amount === 1 ? ' pièce ?' : ' pièces ?')
       );
+    }
     case 'prayer':
       return 'Choisissez un effet de lieu ou renoncez.';
     default:

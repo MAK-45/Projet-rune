@@ -66,7 +66,7 @@
 <div class="dock" style:--tone={color.tone}>
   <div class="line between">
     <button class="who fill" onclick={player}>
-      <img class="avatar" src={portrait(p.rune)} alt="" />
+      <img class="avatar" src={portrait(p.rune, screen.theme)} alt="" />
       <span class="fill"
         ><strong class="ellipsis">{screen.names[actor]}</strong><small
           class="ellipsis">{deities[p.rune]} · {p.power} PD</small

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlaceRecap from './PlaceRecap.svelte';
   import { vignette } from './layouts/atlas';
   import { data, placeArt } from './library';
   import { effects } from './descriptions';
@@ -11,7 +12,13 @@
     screen,
     tile,
     ask,
-  }: { screen: Screen; tile: Tile; ask?: (a: Action) => void } = $props();
+    preferred,
+  }: {
+    screen: Screen;
+    tile: Tile;
+    preferred?: string;
+    ask?: (a: Action) => void;
+  } = $props();
   let v = $derived(screen.view);
   let at = $derived(tile.at);
   let place = $derived(data.places[at]);
@@ -24,16 +31,23 @@
     ></div>{:else}
     <img src={placeArt(at, screen.theme)} alt="" />{/if}
   <div class="line between">
-    <b class="gold">{tile.status}</b><span>Aumône · {place.alms} pièce(s)</span>
+    <b class="gold">{tile.status}</b><span
+      >Aumône · {place.alms} pièce{place.alms > 1 ? 's' : ''}</span
+    >
   </div>
+  {#if tile.recap}<PlaceRecap place={tile.recap} {screen} />{/if}
   <p>{effects['L' + at]}</p>
   <small
     >Prêcher · {tile.placement?.minimum === 0 && place.minFollowers
       ? 'Seuil levé par votre Personnalité'
-      : place.minFollowers + ' Fidèles minimum avant la pose'}<br />Prier · {place.minCrowds ===
-    null
+      : place.minFollowers
+        ? place.minFollowers + ' Fidèles minimum avant la pose'
+        : 'Accès libre'}<br />Prier · {place.minCrowds === null
       ? 'indisponible'
-      : place.minCrowds + ' Foule(s) minimum'}</small
+      : place.minCrowds +
+        ' Foule' +
+        (place.minCrowds > 1 ? 's' : '') +
+        ' minimum'}</small
   >
   {#if v.contest?.at === at}<p class="aqua">{priority(v, screen.names)}</p>{/if}
   {#if ask && v.window === 'intention'}
@@ -49,7 +63,13 @@
     {#each choices as action (action)}
       {#if action.decision.kind === 'preach'}
         {@const impact = projection(v, action)}
-        <button class="secondary between" onclick={() => ask?.(action)}>
+        <button
+          class={[
+            action.decision.piece === preferred ? 'primary' : 'secondary',
+            'between',
+          ]}
+          onclick={() => ask?.(action)}
+        >
           <strong>{pieceLabel(v, action.decision.piece)}</strong>
           {#if impact}<span
               >Influence {impact.from} → {impact.to}{impact.paid
@@ -105,7 +125,7 @@
   }
   img {
     width: 100%;
-    max-height: 210px;
+    max-height: clamp(92px, 17dvh, 170px);
     object-fit: cover;
     border-radius: 6px;
   }

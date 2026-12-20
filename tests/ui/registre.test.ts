@@ -25,7 +25,8 @@ it('TH01 illustrations des thèmes et choix persistant sans créer de partie', (
   const preview = render(ThemePicker, {
     props: { current: table.deviceTheme().id, cancel: noop, apply: noop },
   }).body;
-  expect(preview.match(/<img /g)).toHaveLength(2);
+  expect(preview.match(/<img /g)).toHaveLength(3);
+  expect(preview).toContain('/cite/lieu-4.webp');
   expect(preview).toContain('/obsidienne/city.webp');
   expect(preview).toContain('cite.webp');
   expect(preview).not.toMatch(/Le Port|Tiamat|Mars|Vous 2/);

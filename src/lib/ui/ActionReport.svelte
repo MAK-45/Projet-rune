@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { vignette } from './layouts/atlas';
+  import type { Place } from '../engine/types';
   import type { Report } from './resolution';
   import type { Screen } from './controller';
   import { placeArt, portrait, where, cardInfo } from './library';
@@ -24,89 +26,108 @@
     page.at
       ? placeArt(page.at, theme)
       : (card?.art ??
-          (player ? portrait(player.rune) : '/obsidienne/city.webp')),
+          (player ? portrait(player.rune, theme) : '/obsidienne/city.webp')),
   );
 </script>
 
 <main aria-live="polite">
-  <header class="line">
-    {#if player}
-      <img
-        class="avatar"
-        style:border-color={colors[player.color].tone}
-        src={portrait(player.rune)}
-        alt=""
-      />
-    {/if}
-    <div class="fill">
-      <div class="eyebrow">
-        Tour {page.turn}{#if player}
-          · {deities[player.rune]}{/if}
-      </div>
-      <h1>{page.title}</h1>
-    </div>
-  </header>
-  <div class="scroll">
-    <figure>
-      <img src={art} alt="" class:portrait={!page.at && !card} />
-      {#if page.at}
-        <figcaption>
-          <span>{String(page.at).padStart(2, '0')}</span>{where(page.at)}
-        </figcaption>
-      {:else if card}
-        <figcaption>{card.title}</figcaption>
+  <div class="dispatch">
+    <header class="line">
+      {#if player}
+        <img
+          class="avatar"
+          style:border-color={colors[player.color].tone}
+          src={portrait(player.rune, theme)}
+          alt=""
+        />
       {/if}
-    </figure>
-    <section>
-      {#each page.lines as line, i (i)}
-        <p>{line}</p>
-      {/each}
-    </section>
-    {#if page.influence}
-      <div class="change line between">
-        <b>Influence sur ce lieu</b>
-        <strong>{page.influence.before} → {page.influence.after}</strong>
-      </div>
-    {/if}
-    {#if card}
-      <div class="panel line">
-        {#if page.at}<img src={card.art} alt="" />{/if}
-        <div>
-          <h2>{card.kind} · {card.title}</h2>
-          {#if !page.lines.some( (line) => line.includes(card.text) )}{card.text}{/if}
-          {#if card.note}<small>{card.note}</small>{/if}
+      <div class="fill">
+        <div class="eyebrow">
+          Tour {page.turn}{#if player}
+            · {deities[player.rune]}{/if}
         </div>
+        <h1>{page.title}</h1>
       </div>
-    {/if}
-    {#if page.resources && page.actor !== undefined}
-      <div class="panel">
-        <h2>{screen.names[page.actor]} · Après le coup</h2>
-        <div class="stats">
-          <span><b>{page.resources.followers}</b>Fidèles</span>
-          <span><b>{page.resources.coins}</b>Pièces</span>
-          <span><b>{page.resources.crowds}</b>Foules</span>
-          <span><b>{page.resources.cards}</b>Cartes</span>
+    </header>
+    <div class="scroll">
+      <figure>
+        {#if theme.layout === 'list' && page.at}
+          <div class="art" style={vignette(page.at as Place)}></div>
+        {:else}
+          <img src={art} alt="" class={{ portrait: !page.at && !card }} />
+        {/if}
+        {#if page.at}
+          <figcaption>
+            <span>{String(page.at).padStart(2, '0')}</span>{where(page.at)}
+          </figcaption>
+        {:else if card}
+          <figcaption>{card.title}</figcaption>
+        {/if}
+      </figure>
+      <section>
+        {#each page.lines as line, i (i)}
+          <p>{line}</p>
+        {/each}
+      </section>
+      {#if page.influence}
+        <div class="change line between">
+          <b>Influence sur ce lieu</b>
+          <strong>{page.influence.before} → {page.influence.after}</strong>
         </div>
-      </div>
-    {/if}
-    {#if page.at && !page.lines.some( (line) => line.includes(effects['L' + page.at]) )}
-      <div class="panel">
-        <h2>Effet du lieu</h2>
-        {effects['L' + page.at]}
-      </div>
-    {/if}
+      {/if}
+      {#if card}
+        <div class="panel line">
+          {#if page.at}<img src={card.art} alt="" />{/if}
+          <div>
+            <h2>{card.kind} · {card.title}</h2>
+            {#if !page.lines.some( (line) => line.includes(card.text) )}{card.text}{/if}
+            {#if card.note}<small>{card.note}</small>{/if}
+          </div>
+        </div>
+      {/if}
+      {#if page.resources && page.actor !== undefined}
+        <div class="panel">
+          <h2>{screen.names[page.actor]} · Après le coup</h2>
+          <div class="stats">
+            <span><b>{page.resources.followers}</b>Fidèles</span>
+            <span><b>{page.resources.coins}</b>Pièces</span>
+            <span><b>{page.resources.crowds}</b>Foules</span>
+            <span><b>{page.resources.cards}</b>Cartes</span>
+          </div>
+        </div>
+      {/if}
+      {#if page.at && !page.lines.some( (line) => line.includes(effects['L' + page.at]) )}
+        <details>
+          <summary>Effet du lieu</summary>
+          {effects['L' + page.at]}
+        </details>
+      {/if}
+    </div>
+    <button class="primary full" onclick={next}>OK</button>
   </div>
-  <button class="primary full" onclick={next}>OK</button>
 </main>
 
 <style>
   main {
+    grid-template-columns: minmax(0, 1fr);
     height: 100dvh;
     max-width: 640px;
     margin: auto;
     padding: max(14px, env(safe-area-inset-top)) clamp(14px, 4vw, 24px)
       max(14px, env(safe-area-inset-bottom));
     display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+  .dispatch {
+    display: grid;
+    max-height: 100%;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--paper, var(--surface));
+    padding: clamp(12px, 3vw, 20px);
+    box-shadow: 0 12px 64px #0004;
+    animation: arrive 0.16s ease-out;
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -128,10 +149,11 @@
     border: 1px solid var(--border);
     background: var(--surface);
   }
+  .art,
   figure img {
     display: block;
     width: 100%;
-    height: clamp(125px, 27dvh, 255px);
+    height: clamp(98px, 17dvh, 170px);
     object-fit: cover;
   }
   figure .portrait {

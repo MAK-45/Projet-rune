@@ -3,7 +3,9 @@
   import { data, placeArt, locations, short, cards } from './library';
   import { effects } from './descriptions';
   import type { Place } from '../engine/types';
-  let { page }: { page: 'rules' | 'atlas' | 'cards' } = $props();
+  import type { Theme } from './themes/schema';
+  let { page, theme }: { theme?: Theme; page: 'rules' | 'atlas' | 'cards' } =
+    $props();
   let place = $state<Place>(9);
   let family = $state('miracle');
   let selected = $derived(
@@ -46,8 +48,8 @@
     <p>
       Quand tout le monde a prié, parcourez les lieux occupés du 1 au 13. À
       chaque ronde, même absent, jouez une carte, utilisez une aptitude ou
-      passez. Les décisions uniques sont automatiques. Validez chaque action et
-      le bilan de chaque lieu avec OK.
+      passez. Les décisions uniques sont automatiques. Suivez les actions sur la
+      fiche du lieu et retrouvez les bilans dans le journal public.
     </p>
     <p>
       Le total des forces départage les joueurs présents, puis la PD. Une Prise
@@ -78,7 +80,7 @@
         <button
           aria-pressed={place === at}
           style:background-image={'linear-gradient(transparent,#070918ef),url(' +
-            placeArt(at) +
+            placeArt(at, theme) +
             ')'}
           onclick={() => (place = at)}><span>{at}</span>{short(at)}</button
         >

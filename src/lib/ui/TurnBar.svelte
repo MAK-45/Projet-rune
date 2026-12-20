@@ -4,6 +4,8 @@
   import type { Screen } from './controller';
   import { labels } from './session';
   import { portrait } from './library';
+  import { board } from './board';
+  import Contest from './Contest.svelte';
   let {
     screen,
     turn,
@@ -14,7 +16,12 @@
     play: () => void;
   } = $props();
   let player = $derived(screen.view.players[turn.actor]);
-  let last = $derived(screen.log.at(-1));
+  let tile = $derived(
+    screen.view.contest &&
+      board(screen.view, screen.names, screen.visited).find(
+        (t) => t.at === screen.view.contest?.at,
+      ),
+  );
   let timer: ReturnType<typeof setTimeout>;
   function schedule() {
     clearTimeout(timer);
@@ -27,67 +34,35 @@
 </script>
 
 <svelte:document onvisibilitychange={schedule} />
-{#if screen.theme.layout === 'list'}
-  <div class="watch">
-    <section class="center">
-      <div class="eyebrow divider">
-        Tour {screen.view.turn} · {labels[turn.role]}
-      </div>
-      <h2 aria-live="polite">{screen.names[turn.actor]} joue…</h2>
-      {#if last}<p>{last.lines.at(-1)}</p>{/if}
-      {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
-      <a class="gold" href={resolve('/')}>Accueil</a>
-    </section>
+<main class="stack">
+  <div class="eyebrow divider">
+    Tour {screen.view.turn} · {labels[turn.role]}
   </div>
-{:else}<main class="center stack">
-    <div class="eyebrow divider">
-      Tour {screen.view.turn} · {labels[turn.role]}
-    </div>
-    <img class="avatar" src={portrait(player.rune)} alt="" />
-    <h1 aria-live="polite">{screen.names[turn.actor]} joue…</h1>
-    {#if last}<p class="muted">{last.lines.at(-1)}</p>{/if}
-    {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
-    <a class="gold" href={resolve('/')}>Accueil</a>
-  </main>{/if}
+  <div class="actor line">
+    <img class="avatar" src={portrait(player.rune, screen.theme)} alt="" />
+    <h2 aria-live="polite">{screen.names[turn.actor]} joue…</h2>
+  </div>
+  {#if tile}<Contest {screen} {tile} />{/if}
+  {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
+  <a class="gold" href={resolve('/')}>Accueil</a>
+</main>
 
 <style>
-  .watch {
-    background: #113836;
-    min-height: 100dvh;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-  }
-  .watch section {
-    width: min(100%, 58dvh, 680px);
-  }
-  .watch section {
-    background: var(--paper);
-    border-block: 4px double var(--border);
-    padding: 10px 14px 0;
-  }
-  .watch h2 {
-    margin-block: 5px;
-  }
   main {
+    max-width: 560px;
     min-height: 100dvh;
+    margin: auto;
+    padding: 20px;
     align-content: center;
-    justify-items: center;
-    gap: 18px;
-    padding: 24px;
-    background:
-      linear-gradient(#101221ba, #10121f 80%),
-      url('/obsidienne/city.webp') center/cover;
   }
-  h1 {
-    max-width: 100%;
+  .actor {
+    justify-content: center;
+    gap: 12px;
     overflow-wrap: anywhere;
   }
-  img {
-    width: 88px;
-    height: 88px;
-  }
-  a {
-    padding: 14px;
+  .actor img {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
   }
 </style>

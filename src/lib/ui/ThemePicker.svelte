@@ -73,12 +73,12 @@
   }
   img {
     width: 100%;
-    height: clamp(94px, 19svh, 180px);
+    height: clamp(64px, 11svh, 120px);
     object-fit: cover;
     object-position: center;
   }
   strong {
-    padding: 12px 14px;
+    padding: 9px 14px;
     font: 700 1.1rem var(--title);
     color: var(--accent);
   }

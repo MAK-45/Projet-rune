@@ -1,22 +1,28 @@
 # CULTE · Interface mobile
 
-## Plateau commun aux deux thèmes
+## Plateau et phases des trois thèmes
 
-Au début ou à la reprise de la partie, puis à chaque changement de phase, un écran illustré rappelle le tour et la prochaine étape. Appuyer sur **OK** pour continuer. La célébration et la prière apparaissent quand elles sont proposées. La résolution est annoncée une seule fois avant les lieux. Le dernier bilan précède la fin du tour puis la prochaine phase ou le résultat final.
+**Apparence → thème → Appliquer** fixe le défaut de l’appareil. Chaque humain peut choisir son propre thème à la configuration, sur l’écran de transmission ou via **Menu → Mon thème**. Voir le [contrat des thèmes](themes.md). Le rideau masque les mains et, en résolution, indique le lieu et l’étape en cours.
 
-En résolution, le joueur interrogé voit le lieu, les influences et ses cartes et pouvoirs jouables. Il peut agir ou passer. Une passe imposée reste dans le journal sans ouvrir de fenêtre. La ronde suit l’ordre des joueurs à partir du premier joueur, puis le décompte et les bénéfices du lieu sont présentés.
+Le bandeau du haut situe le tour et la phase. Les ressources publiques des autres cultes restent accessibles en haut sur téléphone. Le bandeau du bas rassemble les commandes du joueur actif. Toucher un lieu permet de consulter son effet et les Prêtres autorisés avec leur influence projetée. Le moteur vérifie le seuil avant la pose. Une pose payante demande confirmation et annonce le nombre de Fidèles restant.
 
-En haut, le bandeau défilant présente les adversaires et leurs ressources publiques. En bas, le joueur actif retrouve ses Fidèles, Pièces, Foules de fanatiques, Prêtres prêts (Patriarche inclus) et sa main. Chaque décision IA ouvre un résumé illustré avec le portrait du joueur, ses ressources publiques après le coup, le lieu et son effet si applicable. La pose indique la variation d’influence. Seules les cartes publiques sont illustrées. Le bouton **OK** permet de poursuivre, même quand les animations sont désactivées.
+Au démarrage, à la reprise et aux changements de phase, une fenêtre illustrée annonce la prochaine étape. Appuyer sur **OK** pour continuer. Les étapes de célébration, prière et commerce apparaissent selon les choix disponibles. Hors résolution, l’action d’une IA garde un résumé illustré à confirmer. Les animations peuvent être désactivées.
 
-## Registre de la cité · 14 décembre 2026
+## La Cité Éternelle
 
-Depuis **Apparence**, sélectionner l’illustration du thème puis **Appliquer** pour choisir le thème de l’appareil. Au démarrage, chaque humain peut conserver ce défaut ou choisir son propre thème. Le bouton **Mon thème** reste accessible sur l’écran de transmission et dans le menu du plateau. Les IA ne choisissent pas de thème.
+Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. On peut présélectionner un Prêtre dans le bandeau du bas ou le choisir directement dans la fiche du lieu.
 
-Le Registre présente les treize lieux dans une seule liste défilante. Toucher le nom d’un joueur met ses présences en évidence. Le symbole ⛩ identifie un Autel.
+## Résolution par lieu
 
-Dans tous les thèmes, toucher un lieu ouvre sa fiche avec les Prêtres autorisés et leur influence projetée. Le seuil est vérifié avant la pose. Toute pose payante demande confirmation et annonce le nombre de Fidèles restant. La résolution présente les actions publiques et leurs conséquences, puis un bilan par lieu. Chaque écran attend **OK**, même sans animations.
+Une seule annonce introduit la résolution. Les lieux occupés suivent l’ordre des [règles R04](rules.md). L’image, l’effet, les influences et la priorité en cours accompagnent les choix légaux. Sur téléphone, les choix précèdent le rappel du lieu précédent. La main, le journal et la vue du plateau restent accessibles pendant la ronde.
 
-La [planche originale](../src/lib/ui/themes/packs/registre/cite.webp) fournit aussi les vues rapprochées du registre, la couverture et le fond de la configuration. Les titres utilisent Fraunces et le texte Source Sans 3. Les repères disponibles sont vert pin. Les lieux inaccessibles affichent un cadenas. Un sceau frappe la position jouée sur le plan, une carte publique se déploie et les effets s’inscrivent sous le plan. Les contrôles de réduction des mouvements et de passage des animations restent communs aux thèmes.
+- Les interventions publiques sont regroupées par joueur. Une passe imposée reste dans le journal. Aucune action automatique en résolution ne demande un **OK** supplémentaire.
+- Le décompte conserve les valeurs au moment de la décision, avant le retrait des mises et le nettoyage. Son détail explique le départage et signale une éventuelle Inquisition. Les décisions de bénéfice et de Communauté restent jouables. Le bilan distingue gains, Aumônes et renoncements.
+- Une couronne identifie le vainqueur sur le plateau. Toucher le lieu permet de revoir son bilan. Le dernier lieu résolu reste visible près du lieu actif. À la fin du tour, une seule fenêtre rassemble les lieux disputés, chacun avec son détail dépliable. Le journal conserve la chronologie publique sans révéler les cartes privées.
+
+## Registre de la cité
+
+Le Registre présente les treize lieux dans une seule liste défilante. Toucher le nom d’un joueur met ses présences en évidence. Le symbole ⛩ identifie un Autel. La [planche originale](../src/lib/ui/themes/packs/registre/cite.webp) fournit les vues rapprochées, la couverture et le fond de la configuration. Les titres utilisent Fraunces et le texte Source Sans 3. Les repères disponibles sont vert pin.
 
 ## Jalon 5 · Première version jouable sur appareil partagé
 

@@ -4,6 +4,8 @@
 
 **Mise à jour validée par l’auteur sur `new_3`.** Le jeu prend le nom de CULTE. La validation couvre les noms et portraits des huit divinités, le Registre en liste continue, le choix du Prêtre depuis le lieu, la confirmation des poses payantes, le symbole des Autels et la résolution pas à pas avec bilan par lieu. Les 613 tests ont réussi.
 
+**À valider sur `new_3` depuis `d8c542b`.** [La Cité Éternelle](docs/themes.md) ajoute une galerie illustrée. Dans les trois thèmes, le [suivi des résolutions](docs/ui-spec.md) réunit les actions et gains publics par lieu. Les phases et les décisions restent distinctes.
+
 ## Mode d'emploi
 
 ☐ à faire ou en attente de validation · ☑ terminé. Chaque ligne est une étape distincte, y compris au sein d'un jalon. Respecter l'ordre du tableau. Pour cocher, consigner sous la ligne la date, le résultat des contrôles et la validation explicite de l'auteur. **Aucune étape suivante avant les tests verts et cette validation.** Un retour impose de corriger et de revérifier la même étape.

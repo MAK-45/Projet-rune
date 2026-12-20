@@ -1,6 +1,6 @@
 import { phaseInfo, type PhaseNotice } from './phases';
-import type { Entry } from './storage';
-import { where } from './library';
+import type { Entry, PlaceNote } from './storage';
+import type { PublicScore } from '../engine/types';
 
 export type Report = Pick<
   Entry,
@@ -18,43 +18,96 @@ export function phaseReport(phase: PhaseNotice): Report {
   return { phase, title, turn: phase.turn, lines: [description] };
 }
 
-// Les transitions automatiques peuvent clore plusieurs lieux avant de rendre la main.
+// Une seule annonce par changement de phase. En ronde, le lieu conserve ses propres nouvelles.
 export function reports(log: Entry[], revision: number) {
   const pages: Report[] = [];
   for (let i = log.length - 1; i >= 0 && log[i].revision > revision; i--) {
-    const { resolution, turn, lines, opponent } = log[i];
-    const notices = log[i].phases;
-    if (notices) pages.unshift(...notices.map(phaseReport));
-    const { actor, card, influence, resources } = log[i];
-    const action = { actor, card, influence, resources, turn, lines };
-    const title = opponent ? opponent + ' a joué' : undefined;
-    if (!resolution) {
-      if (title) pages.unshift({ ...action, title, at: log[i].at });
-      continue;
-    }
-    const { at, finished } = resolution;
-    if (finished) {
-      const summary: string[] = [];
-      for (
-        let j = i;
-        j >= 0 && log[j].turn === turn && log[j].resolution?.at === at;
-        j--
-      )
-        summary.unshift(...log[j].resolution!.highlights);
+    const {
+      resolution,
+      phases,
+      opponent,
+      actor,
+      card,
+      influence,
+      resources,
+      turn,
+      lines,
+      at,
+    } = log[i];
+    if (phases) pages.unshift(...phases.map(phaseReport));
+    if (opponent && !resolution)
       pages.unshift({
+        actor,
+        card,
+        influence,
+        resources,
         turn,
+        lines,
         at,
-        title: 'Bilan · ' + where(at),
-        lines: summary.length ? summary : ['Aucun gain sur ce lieu.'],
+        title: opponent + ' a joué',
       });
-    }
-    // Une passe imposée reste dans le journal. Seul le décompte peut nécessiter un écran.
-    if (log[i].forcedPass) {
-      if (!finished && lines.length > 1)
-        pages.unshift({ turn, at, title: where(at), lines: lines.slice(1) });
-      continue;
-    }
-    pages.unshift({ ...action, at, title: title ?? where(at) });
   }
   return pages;
+}
+
+export type Recap = {
+  at: number;
+  turn: number;
+  score?: PublicScore;
+  finished: boolean;
+  notes: PlaceNote[];
+  entries: Entry[];
+};
+
+// Les effets imbriqués (dont une mise vers un autre lieu) restent rattachés au lieu d'origine.
+export function recaps(log: Entry[], turn: number) {
+  const places = new Map<number, Recap>();
+  for (const entry of log) {
+    const r = entry.resolution;
+    if (entry.turn !== turn || !r) continue;
+    const place: Recap = places.get(r.at) ?? {
+      at: r.at,
+      turn,
+      finished: false,
+      notes: [],
+      entries: [],
+    };
+    place.finished = r.finished;
+    place.score ??= r.score;
+    place.notes.push(...(r.notes ?? []));
+    place.entries.push(entry);
+    places.set(r.at, place);
+  }
+  return [...places.values()];
+}
+
+export function notesBySeat(place: Recap) {
+  const rows = new Map<number, string[]>();
+  for (const { seat, text } of place.notes) {
+    const row = rows.get(seat) ?? [];
+    row.push(text);
+    rows.set(seat, row);
+  }
+  const winner = place.score?.winner;
+  return [...rows].sort(
+    ([a], [b]) => Number(b === winner) - Number(a === winner),
+  );
+}
+
+export function verdict(score: PublicScore) {
+  if (score.winner === null) return 'Aucun vainqueur';
+  if (score.priority === 'control') return 'Prise de contrôle';
+  if (score.priority === 'stake') return 'Mise prioritaire';
+  const winner = score.standings.find((s) => s.seat === score.winner);
+  const tie = score.standings.some(
+    (s) => s.seat !== score.winner && s.influence === winner?.influence,
+  );
+  if (score.priority === 'inverted')
+    return tie
+      ? 'Calice · PD la plus faible'
+      : 'Calice · influence la plus faible';
+  if (tie) return 'Égalité · PD la plus forte';
+  return score.standings.length === 1
+    ? 'Seul culte en lice'
+    : 'Influence la plus forte';
 }

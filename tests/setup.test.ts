@@ -36,7 +36,7 @@ test('les divinités correspondent aux puissances du tableau 20', () => {
 });
 
 test('chaque divinité a son propre portrait et le tirage aléatoire conserve le sien', () => {
-  const paths = runes.map(portrait);
+  const paths = runes.map((rune) => portrait(rune));
   expect(new Set(paths).size).toBe(8);
   expect(portrait('random')).toBe('/obsidienne/portrait-16.webp');
   for (const path of paths) {

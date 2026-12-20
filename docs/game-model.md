@@ -112,13 +112,21 @@ type Frame =
   | { kind: 'offer', role: 'winner' | 'community', actor: Seat }
   | { kind: 'scan', next: number }
   | { kind: 'cleanup' | 'endTurn' }
-type EventRecord = { code: string, values: (number | string)[], audience: 'public' | Seat[] }
+type PublicScore = {
+  winner: Seat | null, priority: 'control' | 'stake' | 'inverted' | 'influence',
+  blocked: boolean, standings: { seat: Seat, influence: number, power: number }[]
+}
+type EventRecord = {
+  code: string, values: (number | string)[], audience: 'public' | Seat[], score?: PublicScore
+}
 declare function createGame(config: Config): GameState
 declare function getLegalActions(state: GameState): readonly Action[]
 declare function applyAction(state: GameState, action: Action): GameState
 declare function transition(state: GameState, action: Action):
   { state: GameState, events: EventRecord[] }
 ```
+
+L’événement public `score` conserve le vainqueur, la priorité appliquée, le blocage éventuel et les valeurs des candidats au décompte. Cette copie permet de relire le résultat après les bénéfices et le nettoyage. Elle ne contient aucune carte et ne participe à aucune décision.
 
 `applyAction` retourne exactement l'état de `transition`. Ni mutation d'entrée, ni lecture de l'heure ou de valeurs globales. Au sommet de la pile (dernier élément) le décideur est `actor` ou le premier siège de `queue`. Un état exposé est terminal ou attend exactement un décideur avec au moins une option. Le siège, la révision, le type, les champs autorisés et les valeurs doivent correspondre à une option légale. Sinon lever `IllegalAction` sans mutation, événement, débit, avance de seed ni révision. Incrémenter une fois par décision acceptée, jamais pour les transitions internes.
 

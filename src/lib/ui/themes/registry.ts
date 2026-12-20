@@ -12,7 +12,11 @@ export function themeFor(id?: string | null) {
   );
 }
 export function variables(t: Theme) {
-  return Object.entries({ ...t.colors, ...t.fonts })
+  const cover =
+    t.layout === 'gallery'
+      ? { cover: 'url(/' + t.id + '/' + t.preview + ')' }
+      : {};
+  return Object.entries({ ...t.colors, ...t.fonts, ...cover })
     .map(([k, v]) => '--' + k + ':' + v)
     .join(';');
 }

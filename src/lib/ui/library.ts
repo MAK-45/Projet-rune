@@ -17,12 +17,17 @@ export function placeArt(at: number, theme = themeFor()) {
   const file = theme.art?.[at];
   return file ? '/' + theme.id + '/' + file : '/rune.svg';
 }
-export const portrait = (rune: Rune | 'random') =>
-  '/obsidienne/portrait-' +
-  (rune === 'random'
-    ? 16
-    : deities[rune].normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()) +
-  '.webp';
+export function portrait(rune: Rune | 'random', theme = themeFor()) {
+  const file = rune !== 'random' && theme.portraits?.[rune];
+  if (file) return '/' + theme.id + '/' + file;
+  return (
+    '/obsidienne/portrait-' +
+    (rune === 'random'
+      ? 16
+      : deities[rune].normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()) +
+    '.webp'
+  );
+}
 export const cards = [...data.miracles, ...data.intrigues, ...data.privileges];
 const byId = new Map(cards.map((c) => [c.id, c]));
 export function cardInfo(id: string) {

@@ -1,15 +1,16 @@
 # CULTE · Thèmes par joueur
 
-Seuls **Tablettes d’obsidienne** et **Registre de la cité** sont maintenus. Chaque humain choisit son thème indépendamment des autres.
+Chaque humain choisit son thème parmi trois présentations de la même partie.
 
 | Identifiant stable | Nom affiché | Disposition du plateau | Accès aux treize Lieux |
 |---|---|---|---|
 | `obsidienne` | [Tablettes d'obsidienne](maquettes/A-obsidienne.png) | `grid` | Grille numérotée, détail sous la grille, Faille sur toute la largeur. |
 | `registre` | [Registre de la cité](maquettes/B-registre.png) | `list` | Liste continue des treize lieux, sans plan ni boutons de navigation par groupe. |
+| `cite` | [La Cité Éternelle](../static/cite/lieu-4.webp) | `gallery` | Treize tuiles illustrées, présences et effets sur le plateau, cultes et journal à droite sur grand écran. |
 
 ## Choisir et changer d'avis
 
-- **Accueil → Apparence.** Proposer un thème par défaut pour cet appareil. Montrer une illustration et le nom de chaque thème. Une coche indique le choix actuel. À la première visite, proposer tous les thèmes découverts sans imposer de décision. En l'absence de préférence, utiliser la grille Obsidienne qui montre toute la cité.
+- **Accueil → Apparence.** Proposer un thème par défaut pour cet appareil. Montrer une illustration et le nom de chaque thème. Une coche indique le choix actuel. À la première visite, proposer tous les thèmes découverts sans imposer de décision. Sans préférence, le site s’ouvre sur Obsidienne et le [fichier autonome](CULTE.html) sur Registre.
 - **Configuration locale.** Chaque ligne humaine propose « Thème de l'appareil » ou un thème précis. Les réglages suivent la personne lors d'une réorganisation des sièges. Une fois la partie démarrée, les sièges restent fixes. Une IA ne possède aucun réglage visuel.
 - **En cours de partie → Menu → Mon thème.** « Appliquer » change uniquement la préférence de la personne concernée. « Annuler » la laisse intacte. « Thème de l'appareil » supprime la personnalisation. Ne modifier le défaut de l'appareil que sur demande explicite dans Apparence.
 - **Même décideur.** Changer de thème conserve le lieu consulté. Le coût, la sélection, la confirmation en attente, le panneau ouvert et la révision restent identiques. Replacer le focus sur le même contrôle logique. Ne rien soumettre. Si une nouvelle décision arrive pendant l'aperçu, fermer celui-ci et respecter la nouvelle projection.
@@ -45,15 +46,16 @@ Le répertoire `src/lib/ui/themes/` contient le schéma, le registre, les préf�
 | Champ du manifeste | Contrat |
 |---|---|
 | `id`, `name`, `description`, `order` | Identifiant ASCII stable en minuscules avec chiffres et tirets, identique au dossier et unique. Nom et résumé en français, ordre entier. Les lettres A à I sont des repères de maquette. |
-| `layout` | Identifiant d'une disposition existante. Les deux dispositions sont décrites en tête du document. |
+| `layout` | Identifiant d'une disposition existante. Les trois dispositions sont décrites en tête du document. |
 | `scheme` | La valeur `light` applique le papier et les encres aux contrôles. Le défaut est sombre. |
 | `sharedArt` | La valeur `true` permet aux vues communes de réutiliser les illustrations de référence. Les vignettes du Registre utilisent la planche de la cité. |
 | `preview` | Illustration du thème dans son dossier ou dans le répertoire public correspondant. |
 | `colors` | Valeurs hexadécimales pour fond, surface, texte, texte secondaire, accent, cible, texte sur cible, bordure de contrôle et focus. Hériter des signes distinctifs des joueurs. |
 | `fonts` | Familles titre et texte, replis système obligatoires. Pour une police locale supplémentaire, inclure fichiers et licence. |
 | `art` | Dictionnaire facultatif de chemins relatifs par numéro de Lieu 1–13. Tout numéro absent utilise le pictogramme commun. |
+| `portraits` | Images facultatives par identifiant de divinité. La Cité Éternelle fournit Anubis, Cthulhu et Arachné. Les cinq autres conservent leur portrait habituel. |
 | `sectors` | Pour la carte, illustrations facultatives indexées par le premier Lieu du secteur (1, 4, 7, 10, 12). Elles ne contiennent ni numéro, ni Prêtre, ni donnée de partie. |
 
 **Exemple de thème supplémentaire.** Pour un « Jardin de jade » en grille, copier le dossier Obsidienne dans `packs/jade/`, modifier l'identifiant, le nom, le résumé, l'ordre, la palette et la vignette. Conserver `grid`. Remplacer les illustrations souhaitées et supprimer les références inutiles. Le sélecteur doit le découvrir à la prochaine construction, sans autre modification. Ce thème fictif sert de cas de test uniquement.
 
-Pour une navigation inédite, créer une disposition réutilisable séparée qui consomme le même modèle de vue et l'enregistrer une fois dans le registre des dispositions. Tout thème pourra ensuite y faire référence. Refuser à la validation un identifiant en double, un champ requis absent, un chemin hors du dossier, une disposition inconnue ou une palette illisible. Exécuter les [tests TH](test-cases.md) sur tous les thèmes découverts. Les deux premières dispositions disponibles sont la grille Obsidienne et le Registre avec carte et liste. Les deux utilisent le même sélecteur.
+Pour une navigation inédite, créer une disposition réutilisable séparée qui consomme le même modèle de vue et l'enregistrer une fois dans le registre des dispositions. Tout thème pourra ensuite y faire référence. Refuser à la validation un identifiant en double, un champ requis absent, un chemin hors du dossier, une disposition inconnue ou une palette illisible. Exécuter les [tests TH](test-cases.md) sur tous les thèmes découverts. La grille, la liste et la galerie utilisent le même sélecteur.

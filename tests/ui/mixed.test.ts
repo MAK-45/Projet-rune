@@ -1,4 +1,4 @@
-import { reports } from '../../src/lib/ui/resolution';
+import { recaps, reports } from '../../src/lib/ui/resolution';
 import { it, expect } from 'vitest';
 import { config, simulate } from '../../scripts/simulate';
 import { Table } from '../../src/lib/ui/controller';
@@ -83,11 +83,21 @@ it.each([
         const pages = reports(screen.log, revision);
         const entries = screen.log.filter((e) => e.revision > revision);
         expect(entries[0].revision).toBe(revision + 1);
-        expect(pages[0].title).toBe(screen.names[actor!] + ' a joué');
-        expect(pages[0].lines).toEqual(entries[0].lines);
+        if (entries[0].resolution) {
+          const grouped = recaps(screen.log, entries[0].turn);
+          expect(grouped.flatMap((p) => p.entries)).toContain(entries[0]);
+          expect(pages.every((p) => p.phase || !p.at)).toBe(true);
+        } else {
+          expect(pages[0].title).toBe(screen.names[actor!] + ' a joué');
+          expect(pages[0].lines).toEqual(entries[0].lines);
+        }
         expect(
           pages.filter((p) => p.title.endsWith(' a joué')).map((p) => p.lines),
-        ).toEqual(entries.filter((e) => e.opponent).map((e) => e.lines));
+        ).toEqual(
+          entries
+            .filter((e) => e.opponent && !e.resolution)
+            .map((e) => e.lines),
+        );
         expect(() => table.playBot(turn)).toThrow();
       }
       expect(screen.view.revision).toBeGreaterThan(revision);

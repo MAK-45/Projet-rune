@@ -7,6 +7,7 @@
   import '@fontsource/source-sans-3/latin-700.css';
   import '../lib/ui/base.css';
   import '../lib/ui/themes/paper.css';
+  import '../lib/ui/themes/gallery.css';
   import { Table } from '$lib/ui/controller';
   import { setTable } from '$lib/ui/context';
   import { themeFor, variables } from '$lib/ui/themes/registry';

@@ -1,0 +1,44 @@
+{
+  "id": "cite",
+  "name": "La Cité Éternelle",
+  "description": "Un panorama illustré, des jetons d’influence et les effets sous chaque lieu.",
+  "order": 3,
+  "layout": "gallery",
+  "scheme": "dark",
+  "preview": "lieu-4.webp",
+  "colors": {
+    "base": "#0e1016",
+    "surface": "#1b1c23",
+    "text": "#f5efdf",
+    "muted": "#c0bec6",
+    "accent": "#e4bf79",
+    "target": "#ffda94",
+    "ink": "#281c0e",
+    "border": "#89795f",
+    "focus": "#fff3ce"
+  },
+  "fonts": {
+    "title": "Georgia, 'Times New Roman', serif",
+    "body": "Arial, sans-serif"
+  },
+  "portraits": {
+    "Orcus": "portrait-anubis.webp",
+    "Saturne": "portrait-cthulhu.webp",
+    "Minerve": "portrait-arachne.webp"
+  },
+  "art": {
+    "1": "lieu-1.webp",
+    "2": "lieu-2.webp",
+    "3": "lieu-3.webp",
+    "4": "lieu-4.webp",
+    "5": "lieu-5.webp",
+    "6": "lieu-6.webp",
+    "7": "lieu-7.webp",
+    "8": "lieu-8.webp",
+    "9": "lieu-9.webp",
+    "10": "lieu-10.webp",
+    "11": "lieu-11.webp",
+    "12": "lieu-12.webp",
+    "13": "lieu-13.webp"
+  }
+}

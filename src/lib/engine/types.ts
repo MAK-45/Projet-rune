@@ -177,7 +177,15 @@ export type Decision =
   | { kind: 'loseAltar'; piece: PieceId };
 
 export type Action = { actor: Seat; revision: number; decision: Decision };
+// Photographie publique avant le retrait des mises, les bénéfices et le nettoyage.
+export type PublicScore = {
+  winner: Seat | null;
+  priority: 'control' | 'stake' | 'inverted' | 'influence';
+  blocked: boolean;
+  standings: { seat: Seat; influence: number; power: number }[];
+};
 export type EventRecord = {
+  score?: PublicScore;
   code: string;
   values: (number | string)[];
   audience: 'public' | Seat[];

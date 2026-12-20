@@ -33,6 +33,8 @@
   import PlayerRail from './PlayerRail.svelte';
   import PlayerSheet from './PlayerSheet.svelte';
   import PlaceSheet from './PlaceSheet.svelte';
+  import Gallery from './layouts/Gallery.svelte';
+  import GalleryTiles from './layouts/GalleryTiles.svelte';
   import Folio from './layouts/Folio.svelte';
   import List from './layouts/List.svelte';
   import ThemePicker from './ThemePicker.svelte';
@@ -57,8 +59,10 @@
   } = $props();
   let v = $derived(screen.view),
     actor = $derived(v.actor!);
+  let gallery = $derived(screen.theme.layout === 'gallery');
+  let piece = $state<string>();
   let folio = $derived(screen.theme.layout === 'list');
-  let tiles = $derived(board(v, screen.names, screen.visited));
+  let tiles = $derived(board(v, screen.names, screen.visited, screen.log));
 
   let selected = $state<Place>();
   let at = $derived(selected ?? v.contest?.at);
@@ -139,8 +143,25 @@
     {tile}
     {ask}
     {submit}
+    log={() => (panel = 'log')}
+    hand={() => (panel = 'hand')}
     menu={() => (panel = 'menu')}
     overview={() => (panel = 'overview')}
+  />
+{:else if gallery}
+  <Gallery
+    {screen}
+    {tiles}
+    selected={at}
+    {choose}
+    {dock}
+    {person}
+    bind:piece
+    open={(name) => (panel = name)}
+    pray={() => {
+      const prayer = v.options.find((a) => a.decision.kind === 'pray');
+      if (prayer) ask(prayer);
+    }}
   />
 {:else if folio}
   <Folio
@@ -371,7 +392,15 @@
             {count > 1 ? 'lieux occupés' : 'lieu occupé'}
           {/if}
         </small>
-        {#if folio}<List {tiles} {screen} {track} {choose} />{:else}<Grid
+        {#if gallery}
+          <GalleryTiles
+            {tiles}
+            {screen}
+            {track}
+            choose={(n) =>
+              v.window === 'intention' ? choose(n) : (inspecting = n)}
+          />
+        {:else if folio}<List {tiles} {screen} {track} {choose} />{:else}<Grid
             {tiles}
             {screen}
             overview
@@ -390,7 +419,7 @@
             style:--tone={color.tone}
             onclick={() => person(i)}
           >
-            <img class="avatar" alt="" src={portrait(p.rune)} />
+            <img class="avatar" alt="" src={portrait(p.rune, screen.theme)} />
             <div class="fill">
               <strong style:color={color.tone}
                 >{color.symbol}
@@ -431,13 +460,17 @@
       <PlaceSheet
         {screen}
         {tile}
+        preferred={gallery ? piece : undefined}
         ask={(a) => (projection(v, a)?.paid ? ask(a) : submit(a))}
       />
     {:else if panel === 'market' || panel === 'hand'}
       <HandSheet {v} market={panel === 'market'} {ask} />
-    {:else if panel === 'log'}<EventLog log={screen.log} />
+    {:else if panel === 'log'}<EventLog {screen} />
     {:else if panel === 'options'}<Options {screen} {ask} />
-    {:else if panel === 'rules' || panel === 'cards'}<Guide page={panel} />
+    {:else if panel === 'rules' || panel === 'cards'}<Guide
+        theme={screen.theme}
+        page={panel}
+      />
     {:else}
       <div class="stack">
         <button class="primary" onclick={close}>Retour au plateau</button>

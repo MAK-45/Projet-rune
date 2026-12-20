@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlaceBadge from '../PlaceBadge.svelte';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import Chevron from '@lucide/svelte/icons/chevron-right';
   import {
@@ -50,6 +51,7 @@
         at,
         where(at),
         tile.status,
+        tile.champion ? tile.champion.name + ' remporte le lieu' : '',
         locked ? 'indisponible' : legal ? 'accessible' : '',
         effects['L' + at],
         ...tile.people.map(
@@ -69,13 +71,14 @@
         <strong>{where(at)}</strong>
         <span class="muted">{effects['L' + at]}</span>
         {#if locked}<span class="gold">{placementWarning(tile)}</span>{/if}
+        {#if tile.champion}<PlaceBadge winner={tile.champion} />{/if}
         {#if tile.status !== 'À venir'}<b class="gold">{tile.status}</b>{/if}
       </span>
       {#if locked}<Lock size={16} />{:else}<Chevron size={18} />{/if}
       {#if tile.people.length || impact}
         <span class="forces line wrap">
           {#each tile.people as p (p.seat)}<b
-              class:tracked={p.seat === track}
+              class={{ tracked: p.seat === track }}
               style:color={p.tone}
               >{p.symbol}
               {p.hasAltar ? '⛩ Autel · ' : ''}{p.name}

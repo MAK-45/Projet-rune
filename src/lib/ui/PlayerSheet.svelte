@@ -18,7 +18,7 @@
 
 <div class="stack" style:--tone={color.tone}>
   <div class="line">
-    <img class="avatar" alt="" src={portrait(p.rune)} />
+    <img class="avatar" alt="" src={portrait(p.rune, screen.theme)} />
     <div>
       <h3 style:color={color.tone}>{color.symbol} {screen.names[index]}</h3>
       <p>

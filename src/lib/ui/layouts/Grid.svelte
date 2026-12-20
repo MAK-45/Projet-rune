@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlaceBadge from '../PlaceBadge.svelte';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import Check from '@lucide/svelte/icons/check';
   import type { Screen } from '../controller';
@@ -51,6 +52,7 @@
         at,
         where(at),
         tile.status,
+        tile.champion ? tile.champion.name + ' remporte le lieu' : '',
         locked ? 'indisponible' : on ? 'accessible' : '',
         ...tile.people.map(
           (p) =>
@@ -69,6 +71,7 @@
           />{:else if tile.status === 'Actif'}<strong>Ronde</strong
           >{:else if tile.status === 'Ignoré'}<span>—</span>{/if}
       </span>
+      {#if tile.champion}<PlaceBadge winner={tile.champion} />{/if}
       {#each tile.people as p (p.seat)}
         <span
           class={['presence', { marked: p.seat === track }]}

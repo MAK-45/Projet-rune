@@ -8,8 +8,9 @@ import {
   meetsInvocationThreshold,
   nextPlace,
   resultOf,
-  scoreContest,
+  adjudicate,
 } from './contest';
+import { divinePower } from './influence';
 import { endTurn } from './endTurn';
 import { advanceQueue, replaceTop } from './frames';
 import type { Rules } from './transition';
@@ -52,9 +53,9 @@ function scan(state: GameState, start: number): Transition {
 }
 
 function score(state: GameState): Transition {
-  const scored = scoreContest(state);
+  const { scored, priority } = adjudicate(state);
   const contest = currentContest(scored);
-  const { winner } = resultOf(contest);
+  const { winner, eligible, influence } = resultOf(contest);
   const frames: Frame[] = [];
   if (!contest.blocked) {
     for (const actor of communitySeats(scored).reverse())
@@ -67,6 +68,16 @@ function score(state: GameState): Transition {
     events: [
       {
         code: 'score',
+        score: {
+          winner,
+          priority,
+          blocked: contest.blocked,
+          standings: eligible.map((seat) => ({
+            seat,
+            influence: influence[seat],
+            power: divinePower(state, seat),
+          })),
+        },
         values: winner === null ? [contest.at] : [contest.at, winner],
         audience: 'public',
       },

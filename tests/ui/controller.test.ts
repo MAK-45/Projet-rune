@@ -1,10 +1,11 @@
+import { vignette } from '../../src/lib/ui/layouts/atlas';
 import Board from '../../src/lib/ui/Board.svelte';
 import { label } from '../../src/lib/ui/decisions';
 import PhaseScreen from '../../src/lib/ui/PhaseScreen.svelte';
 import ActionReport from '../../src/lib/ui/ActionReport.svelte';
 import { render } from 'svelte/server';
 import PlaceSheet from '../../src/lib/ui/PlaceSheet.svelte';
-import { reports } from '../../src/lib/ui/resolution';
+import { recaps, reports } from '../../src/lib/ui/resolution';
 import { expect, it } from 'vitest';
 import { Table } from '../../src/lib/ui/controller';
 import { setup } from '../engine/ability-fixtures';
@@ -116,17 +117,22 @@ it('UI03 les passes seules sont publiques et automatiques', () => {
     'resolution',
   ]);
   expect(opening[1].phase?.at).toBe(3);
-  expect(pages.at(-1)?.title).toMatch(/Bilan/);
-  expect(pages.at(-1)?.lines.join(' ')).toMatch(
-    /Alix remporte.*Alix .*\+1 Fidèle/,
-  );
+  expect(pages).toHaveLength(0);
+  const [recap] = recaps(after.log, v.turn);
+  expect(recap).toMatchObject({
+    at: 3,
+    finished: true,
+    score: { winner: 0 },
+    notes: [{ seat: 0, text: '+1 Fidèle' }],
+  });
   expect(reports(after.log, after.view.revision)).toEqual([]);
   expect(
     reports(result.log, v.revision).filter((p) =>
       p.lines.some((l) => l.includes('passe')),
     ),
   ).toHaveLength(0);
-  expect(opening.at(-1)?.lines.join(' ')).toContain('Alix remporte');
+  expect(opening).toHaveLength(2);
+  expect(recaps(result.log, v.turn)[0].score?.winner).toBe(0);
   expect(
     after.log.flatMap((e) => e.cues).find((c) => c.kind === 'effect'),
   ).toMatchObject({
@@ -209,7 +215,7 @@ it('la fiche du lieu propose les Prêtres autorisés et annonce la pose payante'
   expect(sheet(3)).toContain('Prêtre 2');
 });
 
-it.each(['registre', 'obsidienne'])(
+it.each(['registre', 'obsidienne', 'cite'])(
   'Résumé illustré du coup sans carte privée · %s',
   (theme) => {
     const state = game();
@@ -233,7 +239,9 @@ it.each(['registre', 'obsidienne'])(
     );
     const props = { screen, theme: screen.theme, page, next: () => {} };
     const html = render(ActionReport, { props }).body;
-    expect(html).toContain('lieu-3.webp');
+    expect(html).toContain(
+      theme === 'registre' ? vignette(3) : '/' + theme + '/lieu-3.webp',
+    );
     expect(html).toContain('Influence sur ce lieu');
     expect(html).toContain('Après le coup');
     expect(html).toContain('Effet du lieu');
@@ -292,7 +300,7 @@ it('Les phases sans lieu restent visibles et attendent OK avant le nouveau tour'
   }
 });
 
-it.each(['obsidienne', 'registre'])(
+it.each(['obsidienne', 'registre', 'cite'])(
   'Ronde · tous les choix légaux sans bandeau sur %s',
   (theme) => {
     const state = setup('Poseidon');
@@ -318,7 +326,7 @@ it.each(['obsidienne', 'registre'])(
   },
 );
 
-it.each(['obsidienne', 'registre'])(
+it.each(['obsidienne', 'registre', 'cite'])(
   'Académie après la prière adverse · %s',
   (theme) => {
     const state = game();

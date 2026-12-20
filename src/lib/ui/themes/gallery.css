@@ -1,0 +1,81 @@
+.skin[data-layout='gallery'] {
+  --gold: var(--accent);
+  --line: #39393f;
+  --panel: var(--surface);
+  --player-blue: #63ded2;
+  --player-red: #ff8994;
+  --player-yellow: #f5bf64;
+  font: 1rem/1.35 var(--body);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 30% 20%, #24232b, transparent 65%), var(--base);
+  min-height: 100svh;
+  & :is(h1, h2, h3, .title) {
+    font-weight: 400;
+  }
+  & .primary,
+  & .gilded,
+  & .enter {
+    background: linear-gradient(#f3d795, #d3a75d);
+    color: var(--ink);
+    box-shadow: inset 0 1px #fff4;
+    border: 1px solid var(--accent);
+    font: bold 1.1rem var(--title);
+    border-radius: 8px;
+    clip-path: none;
+  }
+  & .enter:before {
+    display: none;
+  }
+  & .secondary,
+  & select,
+  & input,
+  & .person,
+  & .pane,
+  & article,
+  & dialog {
+    background: var(--surface);
+    box-shadow: none;
+    border-color: #59565a;
+  }
+  & .secondary {
+    border-color: var(--border);
+  }
+  & dialog {
+    border-color: var(--border);
+    box-shadow: 0 12px 64px #000b;
+  }
+  & .person strong {
+    font-family: var(--title);
+  }
+  & .scroll {
+    scrollbar-color: #776341 transparent;
+  }
+  & .art,
+  & .transfer,
+  &.setup main {
+    background-image: linear-gradient(#0e101640, #0e1016 90%), var(--cover);
+    background-position: center;
+    background-size: cover;
+  }
+  &.setup header,
+  &.setup footer,
+  & .mobile aside {
+    background: #121319f5;
+  }
+  &.setup article {
+    border-left-color: var(--tone);
+  }
+  & .settings {
+    background: var(--base);
+  }
+  & .actions .hand {
+    border: 1px solid #625c53;
+    border-radius: 8px;
+    padding: 6px 12px;
+  }
+  & .primary:focus-visible {
+    outline-color: var(--ink);
+  }
+}

@@ -37,7 +37,7 @@
             ? track === i
             : undefined}
         >
-          <img class="avatar" src={portrait(p.rune)} alt="" />
+          <img class="avatar" src={portrait(p.rune, screen.theme)} alt="" />
           <div class="stack">
             <strong class="ellipsis"
               >{color.symbol}

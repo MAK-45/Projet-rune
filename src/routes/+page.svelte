@@ -64,7 +64,12 @@
   />
   <link rel="preload" as="image" href="/obsidienne/city.webp" />
 </svelte:head>
-<div class="skin home" data-scheme={theme.scheme} style={variables(theme)}>
+<div
+  class="skin home"
+  data-layout={theme.layout}
+  data-scheme={theme.scheme}
+  style={variables(theme)}
+>
   {#if theme.layout === 'list'}
     <Cover {resume} {warning} open={(name) => (page = name)} />
   {:else}
@@ -130,7 +135,7 @@
             prioritaire.</small
           >
         </div>
-      {:else}<Guide {page} />{/if}
+      {:else}<Guide {page} {theme} />{/if}
     </Sheet>
   {/if}
 </div>

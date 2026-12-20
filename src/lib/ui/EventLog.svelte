@@ -1,17 +1,31 @@
 <script lang="ts">
-  import type { Entry } from './storage';
+  import type { Screen } from './controller';
+  import PlaceRecap from './PlaceRecap.svelte';
+  import { recaps } from './resolution';
   import { placeArt, cardInfo } from './library';
-  let { log }: { log: Entry[] } = $props();
+  let { screen }: { screen: Screen } = $props();
+  let log = $derived(screen.log);
+  let turn = $derived(log.findLast((e) => e.resolution)?.turn);
+  let places = $derived(turn === undefined ? [] : recaps(log, turn));
 </script>
 
 <div class="stack">
+  {#if places.length}
+    <h3>Résolution · Tour {turn}</h3>
+    {#each places.toReversed() as place (place.at)}
+      <PlaceRecap {place} {screen} />
+    {/each}
+    <h3>Historique complet</h3>
+  {/if}
   {#each log.toReversed() as item (item.revision)}
     <article class="line">
       {#if item.card || item.at}
         <img
           alt=""
           loading="lazy"
-          src={item.card ? cardInfo(item.card).art : placeArt(item.at!)}
+          src={item.card
+            ? cardInfo(item.card).art
+            : placeArt(item.at!, screen.theme)}
         />
       {:else}<img alt="" src="/rune.svg" class="mark" />{/if}
       <div class="fill">

@@ -29,6 +29,10 @@ export function currentContest(state: GameState) {
 }
 
 export function scoreContest(state: GameState): GameState {
+  return adjudicate(state).scored;
+}
+
+export function adjudicate(state: GameState) {
   const contest = currentContest(state);
   const { at, control, invert } = contest;
   const totals = state.players.map((_, i) =>
@@ -57,12 +61,21 @@ export function scoreContest(state: GameState): GameState {
   }
   const winner = control ?? carrier ?? best;
   const result = { eligible, influence, winner, usedCommunity: [] };
-  return {
+  const scored: GameState = {
     ...state,
     pieces,
     lastWinner: winner ?? state.lastWinner,
     contest: { ...contest, result },
   };
+  const priority =
+    control !== null
+      ? 'control'
+      : carrier !== null
+        ? 'stake'
+        : invert
+          ? 'inverted'
+          : 'influence';
+  return { scored, priority } as const;
 }
 
 export function resultOf(contest: Contest) {

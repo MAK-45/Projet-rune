@@ -15,7 +15,11 @@
 </script>
 
 <main class="stack">
-  <img src={portrait(v.players[result.winner].rune)} alt="" class="avatar" />
+  <img
+    src={portrait(v.players[result.winner].rune, screen.theme)}
+    alt=""
+    class="avatar"
+  />
   <div class="eyebrow divider">Victoire · Tour {v.turn}</div>
   <h1>{screen.names[result.winner]}</h1>
   <h3 class="aqua">{result.ways.map((w) => ways[w]).join(' et ')}</h3>
@@ -37,7 +41,7 @@
   <a class="primary" href={resolve('/setup')}>Nouvelle partie</a>
   <a class="secondary" href={resolve('/')}>Accueil</a>
   <details>
-    <summary>Journal de la partie</summary><EventLog log={screen.log} />
+    <summary>Journal de la partie</summary><EventLog {screen} />
   </details>
 </main>
 

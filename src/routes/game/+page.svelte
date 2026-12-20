@@ -57,7 +57,7 @@
       screen = move();
       const recent = screen?.log.filter((e) => e.revision > revision) ?? [];
       pages = reports(screen?.log ?? [], revision);
-      if (pages.length) return;
+      if (pages.length || recent.some((e) => e.resolution)) return;
       if (
         !document.documentElement.classList.contains('still') &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -90,12 +90,19 @@
     >{problem} · Fermer</button
   >{/if}
 {#if screen && theme}
-  <div class="skin game" data-scheme={theme.scheme} style={variables(theme)}>
+  <div
+    class="skin game"
+    data-layout={theme.layout}
+    data-scheme={theme.scheme}
+    style={variables(theme)}
+  >
     {#if pages.length}
       {#key pages[0]}
         {#if pages[0].phase}
           <PhaseScreen
             phase={pages[0].phase}
+            {screen}
+            {theme}
             names={screen.names}
             next={() => (pages = pages.slice(1))}
           />
@@ -110,6 +117,7 @@
       {/key}
     {:else if moment}{#key moment}<Moment
           cue={moment}
+          {theme}
           skip={stopAnimation}
         />{/key}{:else if screen.view.outcome}
       <SessionEnd {screen} />

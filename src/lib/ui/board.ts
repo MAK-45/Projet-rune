@@ -5,7 +5,15 @@ import { position, preview, previewOptions, ranking } from '../engine/preview';
 import { localInfluence } from '../engine/influence';
 import { locations, where } from './library';
 import { colors } from './setup';
-export function board(view: View, names: string[], visited: number[]) {
+import type { Entry } from './storage';
+import { recaps } from './resolution';
+export function board(
+  view: View,
+  names: string[],
+  visited: number[],
+  log: Entry[] = [],
+) {
+  const resolved = view.contest || view.outcome ? recaps(log, view.turn) : [];
   const s = position(view, view.actor ?? 0);
   const current = view.contest?.at;
   const terms =
@@ -46,7 +54,13 @@ export function board(view: View, names: string[], visited: number[]) {
       followers,
       minimum: terms.minimum(at),
     };
-    return { at, people, status, placement };
+    const recap = resolved.find((r) => r.at === at && r.finished);
+    const winner = recap?.score?.winner;
+    const champion =
+      winner != null
+        ? { ...colors[view.players[winner].color], name: names[winner] }
+        : undefined;
+    return { at, people, status, placement, recap, champion };
   });
 }
 export type Tile = ReturnType<typeof board>[number];

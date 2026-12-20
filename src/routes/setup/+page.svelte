@@ -73,7 +73,12 @@
 </script>
 
 <svelte:head><title>Nouvelle partie · CULTE</title></svelte:head>
-<div class="skin setup" data-scheme={theme.scheme} style={variables(theme)}>
+<div
+  class="skin setup"
+  data-layout={theme.layout}
+  data-scheme={theme.scheme}
+  style={variables(theme)}
+>
   <main>
     <header class="line between">
       <a href={resolve('/')} class="icon" aria-label="Retour à l’accueil"
@@ -124,7 +129,7 @@
         {@const color = colors[player.color]}
         <article style:--tone={color.tone}>
           <div class="line">
-            <img class="avatar" src={portrait(player.rune)} alt="" />
+            <img class="avatar" src={portrait(player.rune, theme)} alt="" />
             <input
               class="fill"
               aria-label={'Pseudo du joueur ' + (i + 1)}

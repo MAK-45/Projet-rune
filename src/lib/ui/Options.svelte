@@ -33,7 +33,7 @@
     <div class="stack pane">
       {#if card}<Card id={card} />
       {:else if d.kind === 'prayerEffect'}<img
-          src={placeArt(d.at)}
+          src={placeArt(d.at, screen.theme)}
           alt=""
         />{/if}
       {#if detail(v, action) && d.kind !== 'pick'}<p>

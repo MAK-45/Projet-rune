@@ -3,7 +3,7 @@
   import { resolve } from '$app/paths';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import type { Screen } from './controller';
-  import { portrait, placeArt, cardInfo } from './library';
+  import { portrait, placeArt, cardInfo, where } from './library';
   import { colors } from './setup';
   import ThemePicker from './ThemePicker.svelte';
   import Sheet from './Sheet.svelte';
@@ -19,11 +19,14 @@
   } = $props();
   let actor = $derived(screen.view.actor!),
     p = $derived(screen.view.players[actor]);
+  let contest = $derived(screen.view.contest);
   let last = $derived(screen.log.at(-1)),
     art = $derived(
-      last?.card
-        ? cardInfo(last.card).art
-        : placeArt(last?.at ?? screen.view.contest?.at ?? 16),
+      contest
+        ? placeArt(contest.at, screen.theme)
+        : last?.card
+          ? cardInfo(last.card).art
+          : placeArt(last?.at ?? 16, screen.theme),
     );
 </script>
 
@@ -32,18 +35,23 @@
     <h3 class="line title">
       <img src="/rune.svg" width="21" alt="" /> CULTE · Tour {screen.view.turn}
     </h3>
-    {#if last}
+    {#if contest || last}
       <div
         class="recent"
         style:background-image={'linear-gradient(transparent 15%,#0d0e1bee 90%),url(' +
           art +
           ')'}
       >
-        <b>{last.lines[0]}</b>
-        {#if last.lines.length > 1}<small>{last.lines.at(-1)}</small>{/if}
+        {#if contest}
+          <small>Résolution · {contest.result ? 'Bénéfices' : 'Ronde'}</small>
+          <b>{contest.at} · {where(contest.at)}</b>
+        {:else if last}
+          <b>{last.lines[0]}</b>
+          {#if last.lines.length > 1}<small>{last.lines.at(-1)}</small>{/if}
+        {/if}
       </div>
     {/if}
-    <img class="avatar" src={portrait(p.rune)} alt="" />
+    <img class="avatar" src={portrait(p.rune, screen.theme)} alt="" />
     <div class="divider eyebrow">
       {screen.solo ? 'À vous de jouer' : 'Passez l’écran à'}
     </div>
@@ -109,6 +117,7 @@
     border-radius: 8px;
     border: 1px solid var(--border);
     padding: 16px;
+    color: #fff7e7;
     text-shadow: 0 2px 6px black;
   }
   h1 {
