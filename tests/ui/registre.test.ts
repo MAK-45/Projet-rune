@@ -9,6 +9,7 @@ import { board, atAction } from '../../src/lib/ui/board';
 import { key } from '../../src/lib/ui/storage';
 import { locations } from '../../src/lib/ui/library';
 import { themeFor } from '../../src/lib/ui/themes/registry';
+import PlaceSheet from '../../src/lib/ui/PlaceSheet.svelte';
 import Board from '../../src/lib/ui/Board.svelte';
 import List from '../../src/lib/ui/layouts/List.svelte';
 import Atlas from '../../src/lib/ui/layouts/Atlas.svelte';
@@ -65,7 +66,6 @@ it('TH05 carte et registre montrent les treize lieux, les mêmes cibles et les f
   const props = {
     screen,
     tiles,
-    piece: '0:2:a',
     selected: 9 as const,
     choose: noop,
   };
@@ -78,7 +78,11 @@ it('TH05 carte et registre montrent les treize lieux, les mêmes cibles et les f
     );
   expect(targets(map)).toHaveLength(13);
   expect(targets(list)).toEqual(targets(map));
-  expect(list).toContain('Vous 0 → 2');
+  expect(list).not.toContain('Vous 0 → 2');
+  const sheet = render(PlaceSheet, {
+    props: { screen, tile: tiles[8], ask: noop },
+  }).body;
+  expect(sheet).toContain('Influence 0 → 2');
   for (const body of [map, list]) {
     for (const at of locations) expect(body).toContain('data-at="' + at + '"');
     expect(body).toContain('Sam influence 1');

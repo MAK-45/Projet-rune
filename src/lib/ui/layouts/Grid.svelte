@@ -12,7 +12,6 @@
     screen,
     tiles,
     selected,
-    piece,
     overview = false,
     track,
     choose,
@@ -20,7 +19,6 @@
     screen: Screen;
     tiles: Tile[];
     selected?: Place;
-    piece?: string;
     overview?: boolean;
     track?: number;
     choose: (at: Place) => void;
@@ -33,7 +31,7 @@
     {@const at = tile.at}
     {@const tracked =
       track !== undefined && tile.people.some((p) => p.seat === track)}
-    {@const on = !overview && playable(v, at, piece)}
+    {@const on = !overview && playable(v, at)}
     {@const locked = !overview && v.window === 'intention' && !on}
     <button
       class={[

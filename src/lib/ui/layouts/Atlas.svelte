@@ -12,7 +12,6 @@
     screen,
     tiles,
     selected,
-    piece,
     track,
     choose,
     overview = false,
@@ -21,7 +20,6 @@
     screen: Screen;
     tiles: Tile[];
     selected?: Place;
-    piece?: string;
     track?: number;
     choose?: (at: Place) => void;
     overview?: boolean;
@@ -30,14 +28,13 @@
 </script>
 
 <div
-  class="atlas"
-  class:overview
+  class={['atlas', { overview }]}
   aria-label="Plan des treize lieux"
   role="group"
 >
   {#each tiles as tile (tile.at)}
     {@const at = tile.at}
-    {@const on = !overview && playable(screen.view, at, piece)}
+    {@const on = !overview && playable(screen.view, at)}
     {@const locked = !overview && screen.view.window === 'intention' && !on}
     {@const marked = tile.people.find((p) => p.seat === track)}
     {@const active = tile.status === 'Actif'}
@@ -81,10 +78,10 @@
           />{/if}
       </span>
       {#if tile.people.length}
-        <span class="flags" class:many={tile.people.length > 1}>
+        <span class={['flags', { many: tile.people.length > 1 }]}>
           {#each tile.people as p (p.seat)}
             <span
-              class:highlight={p.seat === track}
+              class={{ highlight: p.seat === track }}
               style:--tone={p.tone}
               title={p.name + ' · ' + p.influence}
             >

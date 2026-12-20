@@ -3,13 +3,7 @@
   import PlaceBadge from '../PlaceBadge.svelte';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import Chevron from '@lucide/svelte/icons/chevron-right';
-  import {
-    placementWarning,
-    playable,
-    atAction,
-    projection,
-    type Tile,
-  } from '../board';
+  import { placementWarning, playable, type Tile } from '../board';
   import type { Screen } from '../controller';
   import type { Place } from '../../engine/types';
   import { vignette } from './atlas';
@@ -19,14 +13,12 @@
     screen,
     tiles,
     selected,
-    piece,
     track,
     choose,
   }: {
     screen: Screen;
     tiles: Tile[];
     selected?: Place;
-    piece?: string;
     track?: number;
     choose: (at: Place) => void;
   } = $props();
@@ -40,10 +32,8 @@
   {#each tiles as tile (tile.at)}
     {@const at = tile.at}
     {@const open = selected === at}
-    {@const legal = playable(v, at, piece)}
+    {@const legal = playable(v, at)}
     {@const locked = v.window === 'intention' && !legal}
-    {@const action = open && atAction(v.options, at, piece)}
-    {@const impact = action && projection(v, action)}
     <button
       data-at={at}
       class={['row', { open, legal, locked }]}
@@ -78,13 +68,12 @@
         {#if tile.status !== 'À venir'}<b class="gold">{tile.status}</b>{/if}
       </span>
       {#if locked}<Lock size={16} />{:else}<Chevron size={18} />{/if}
-      {#if tile.people.length || impact}
+      {#if tile.people.length}
         <span class="forces line wrap">
           {#each tile.people as p (p.seat)}<b
               class={{ tracked: p.seat === track }}
               style:color={p.tone}>{p.name} <Forces {p} /></b
             >{/each}
-          {#if impact}<b class="aqua">Vous {impact.from} → {impact.to}</b>{/if}
         </span>
       {/if}
       {#if open}<span class="more">Voir la fiche ›</span>{/if}

@@ -86,7 +86,14 @@ it.each([
         if (entries[0].resolution) {
           const grouped = recaps(screen.log, entries[0].turn);
           expect(grouped.flatMap((p) => p.entries)).toContain(entries[0]);
-          expect(pages.every((p) => p.phase || !p.at)).toBe(true);
+          expect(pages.every((p) => p.phase || p.notice)).toBe(true);
+          expect(
+            pages.filter((p) => p.notice?.kind === 'result').map((p) => p.at),
+          ).toEqual(
+            entries
+              .filter((e) => e.resolution?.finished)
+              .map((e) => e.resolution!.at),
+          );
         } else {
           expect(pages[0].title).toBe(screen.names[actor!] + ' a joué');
           expect(pages[0].lines).toEqual(entries[0].lines);

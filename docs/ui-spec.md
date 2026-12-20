@@ -10,17 +10,19 @@ Au démarrage, à la reprise et aux changements de phase, une fenêtre illustré
 
 ## La Cité Éternelle
 
-Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. On peut présélectionner un Prêtre dans le bandeau du bas ou le choisir directement dans la fiche du lieu.
+Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. Le bandeau du bas rappelle les Prêtres disponibles. Pour prêcher, il faut d’abord toucher le lieu, puis un Prêtre dans sa fiche.
 
 Sur les trois plateaux, chaque présence affiche le nom du joueur et la force de chaque jeton, par exemple **2+1**. La pile dorée indique le montant de la mise des Bas-fonds à côté du Prêtre qui la porte.
 
 ## Résolution par lieu
 
-Une seule annonce introduit la résolution. Les lieux occupés suivent l’ordre des [règles R04](rules.md). L’image, l’effet, les influences et la priorité en cours accompagnent les choix légaux. Sur téléphone, les choix précèdent le rappel du lieu précédent. La main, le journal et la vue du plateau restent accessibles pendant la ronde.
+Une seule annonce introduit la résolution. Les lieux occupés suivent l’ordre des [règles R04](rules.md). L’image, l’effet, les influences et la priorité en cours accompagnent les choix légaux. La ronde de chaque lieu commence avec un historique vide. La main, le journal et la vue du plateau restent accessibles pendant la ronde.
 
-- Les interventions publiques sont regroupées par joueur. Une passe imposée reste dans le journal. Aucune action automatique en résolution ne demande un **OK** supplémentaire.
+- **Avant vous** présente uniquement les décisions publiques déjà prises sur ce lieu, dans leur ordre réel. Le premier joueur ne voit aucune ligne. Le deuxième voit la décision du premier, y compris une passe imposée. Les effets des cartes et aptitudes peuvent être relus sur place.
+- Quand le moteur annonce un pouvoir, une fenêtre indique le joueur, la divinité, le nom du pouvoir, son coût, son effet et ses conséquences publiques. Les choix privés intermédiaires ne déclenchent pas cette fenêtre.
 - Le décompte conserve les valeurs au moment de la décision, avant le retrait des mises et le nettoyage. Son détail explique le départage et signale une éventuelle Inquisition. Les décisions de bénéfice et de Communauté restent jouables. Le bilan distingue gains, Aumônes et renoncements.
-- Une couronne identifie le vainqueur sur le plateau. Toucher le lieu permet de revoir son bilan. Le dernier lieu résolu reste visible près du lieu actif. À la fin du tour, une seule fenêtre rassemble les lieux disputés, chacun avec son détail dépliable. Le journal conserve la chronologie publique sans révéler les cartes privées.
+- Une couronne identifie le vainqueur sur le plateau. Toucher le lieu permet de revoir son bilan. Après les bénéfices, les Aumônes et le retour des Prêtres, **Lieu résolu** affiche les fiches de tous les joueurs. Le total est le solde après résolution. Les montants signés à côté du solde indiquent les variations de ce lieu. Par exemple, un joueur ayant 5 pièces qui en gagne 6 au Marché voit **11 (+6)**. Les variations des Prêtres prêts comprennent les retours du plateau.
+- **Fiches après ce lieu** redonne accès aux mêmes soldes dans le journal et les bilans. Chaque lieu conserve ses propres compteurs, même si plusieurs se terminent automatiquement. À la fin du tour, une seule fenêtre rassemble les lieux disputés, chacun avec son détail dépliable. Le journal conserve la chronologie publique sans révéler les cartes privées.
 
 ## Registre de la cité
 

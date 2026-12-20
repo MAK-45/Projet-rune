@@ -254,11 +254,5 @@
     .resources {
       justify-content: center;
     }
-    .location {
-      display: contents;
-    }
-    .location :global(.previous) {
-      order: 1;
-    }
   }
 </style>

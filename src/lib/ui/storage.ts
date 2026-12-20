@@ -1,3 +1,4 @@
+import type { Balance, Change } from './balances';
 import type { PublicScore } from '../engine/types';
 import type { PhaseNotice } from './phases';
 import { validTable, type Participant } from './session';
@@ -8,7 +9,7 @@ import type { Store } from './themes/preferences';
 export type PlaceNote = {
   seat: number;
   text: string;
-  kind: 'move' | 'gain' | 'alms';
+  kind: 'move' | 'gain' | 'alms' | 'resource';
 };
 export type Entry = {
   forcedPass?: boolean;
@@ -28,6 +29,12 @@ export type Entry = {
     highlights?: string[];
     score?: PublicScore;
     notes?: PlaceNote[];
+    changes?: Change[];
+    totals?: Balance[];
+    pass?: number;
+    playedCard?: boolean;
+    privateChoice?: boolean;
+    ability?: { seat: number; id: string };
   };
   turn: number;
   revision: number;

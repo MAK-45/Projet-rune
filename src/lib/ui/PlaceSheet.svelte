@@ -13,11 +13,9 @@
     screen,
     tile,
     ask,
-    preferred,
   }: {
     screen: Screen;
     tile: Tile;
-    preferred?: string;
     ask?: (a: Action) => void;
   } = $props();
   let v = $derived(screen.view);
@@ -64,13 +62,7 @@
     {#each choices as action (action)}
       {#if action.decision.kind === 'preach'}
         {@const impact = projection(v, action)}
-        <button
-          class={[
-            action.decision.piece === preferred ? 'primary' : 'secondary',
-            'between',
-          ]}
-          onclick={() => ask?.(action)}
-        >
+        <button class="secondary between" onclick={() => ask?.(action)}>
           <strong>{pieceLabel(v, action.decision.piece)}</strong>
           {#if impact}<span
               >Influence {impact.from} → {impact.to}{impact.paid

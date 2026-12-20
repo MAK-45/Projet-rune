@@ -5,6 +5,7 @@
   import type { Screen } from '$lib/ui/controller';
   import type { Action } from '$lib/engine';
   import type { Cue } from '$lib/ui/storage';
+  import ResolutionReport from '$lib/ui/ResolutionReport.svelte';
   import PhaseScreen from '$lib/ui/PhaseScreen.svelte';
   import ActionReport from '$lib/ui/ActionReport.svelte';
   import TurnBar from '$lib/ui/TurnBar.svelte';
@@ -104,6 +105,13 @@
             {screen}
             {theme}
             names={screen.names}
+            next={() => (pages = pages.slice(1))}
+          />
+        {:else if pages[0].notice}
+          <ResolutionReport
+            notice={pages[0].notice}
+            {screen}
+            {theme}
             next={() => (pages = pages.slice(1))}
           />
         {:else}

@@ -117,7 +117,8 @@ it('UI03 les passes seules sont publiques et automatiques', () => {
     'resolution',
   ]);
   expect(opening[1].phase?.at).toBe(3);
-  expect(pages).toHaveLength(0);
+  expect(pages.map((p) => p.notice?.kind)).toEqual(['result']);
+  expect(pages[0].at).toBe(3);
   const [recap] = recaps(after.log, v.turn);
   expect(recap).toMatchObject({
     at: 3,

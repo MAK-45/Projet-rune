@@ -61,7 +61,6 @@
   let v = $derived(screen.view),
     actor = $derived(v.actor!);
   let gallery = $derived(screen.theme.layout === 'gallery');
-  let piece = $state<string>();
   let folio = $derived(screen.theme.layout === 'list');
   let tiles = $derived(board(v, screen.names, screen.visited, screen.log));
 
@@ -111,6 +110,11 @@
     if (atAction(v.options, n)) selected = n;
   }
   function ask(a: Action) {
+    if (
+      a.decision.kind === 'preach' &&
+      (panel !== 'place' || a.decision.at !== selected)
+    )
+      return;
     pending = a;
   }
   function close() {
@@ -157,7 +161,6 @@
     {choose}
     {dock}
     {person}
-    bind:piece
     open={(name) => (panel = name)}
     pray={() => {
       const prayer = v.options.find((a) => a.decision.kind === 'pray');
@@ -461,7 +464,6 @@
       <PlaceSheet
         {screen}
         {tile}
-        preferred={gallery ? piece : undefined}
         ask={(a) => (projection(v, a)?.paid ? ask(a) : submit(a))}
       />
     {:else if panel === 'market' || panel === 'hand'}

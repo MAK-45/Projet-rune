@@ -18,13 +18,7 @@
   import { portrait } from '../library';
   import { deities } from '../deities';
   import { phase } from '../decisions';
-  import {
-    countAltars,
-    tokens,
-    playable,
-    pieceLabel,
-    type Tile,
-  } from '../board';
+  import { countAltars, tokens, playable, type Tile } from '../board';
   import GalleryTiles from './GalleryTiles.svelte';
   import PlayerRail from '../PlayerRail.svelte';
 
@@ -37,7 +31,6 @@
     open,
     dock,
     pray,
-    piece = $bindable(),
   }: {
     screen: Screen;
     tiles: Tile[];
@@ -57,7 +50,6 @@
     ) => void;
     dock: Snippet;
     pray: () => void;
-    piece?: string;
   } = $props();
   let v = $derived(screen.view);
   let actor = $derived(v.actor!);
@@ -218,27 +210,24 @@
               <span title="Pièces"><Coins size={16} /> {self.coins}</span>
               <span title="Foules"><Crowd size={16} /> {self.crowds}</span>
             </span>
-            <strong>{piece ? 'Choisissez un lieu' : 'À vous de jouer'}</strong>
+            <strong>À vous de jouer</strong>
             <small
-              >{screen.names[actor]} · {piece
-                ? pieceLabel(v, piece)
-                : 'Choisissez un Prêtre ou un lieu.'}</small
+              >{screen.names[actor]} · Choisissez un lieu, puis un Prêtre.</small
             >
           </button>
-          <div class="line pieces scroll">
+          <div class="line pieces scroll" aria-label="Prêtres disponibles">
             {#each tokens(v, actor) as [value, ids] (value)}
-              {@const id = ids[0]}
-              <button
+              <span
                 class="token"
-                aria-label={pieceLabel(v, id)}
-                aria-pressed={piece === id}
-                onclick={() => (piece = piece === id ? undefined : id)}
+                title={value === 'P'
+                  ? 'Patriarche'
+                  : 'Prêtre de force ' + value}
               >
                 {#if value === 'P'}<Crown
                     size={19}
                   />{self.patriarch}{:else}{value}{/if}
                 {#if ids.length > 1}<small>×{ids.length}</small>{/if}
-              </button>
+              </span>
             {/each}
           </div>
           <div class="line actions">
@@ -420,6 +409,9 @@
     gap: 12px;
   }
   .token {
+    cursor: default;
+    display: grid;
+    place-items: center;
     flex: none;
     position: relative;
     width: 52px;
@@ -453,12 +445,6 @@
     border-radius: 6px;
     color: white;
     font: 0.78rem var(--body);
-  }
-  .token[aria-pressed='true'],
-  .token:hover {
-    outline: 2px solid #f6d697;
-    outline-offset: 3px;
-    box-shadow: 0 0 18px #fdba4d55;
   }
   .own {
     display: none;

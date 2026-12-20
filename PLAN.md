@@ -6,6 +6,8 @@
 
 **À valider sur `new_3` depuis `d8c542b`.** [La Cité Éternelle](docs/themes.md) ajoute une galerie illustrée. Dans les trois thèmes, le [suivi des résolutions](docs/ui-spec.md) réunit les actions et gains publics par lieu. Les phases et les décisions restent distinctes.
 
+**À valider depuis `35c9a3e`.** Ordre de pose commun à tous les thèmes, rappel des décisions antérieures de la ronde, explication des pouvoirs et fiches des joueurs avec les variations de chaque lieu.
+
 ## Mode d'emploi
 
 ☐ à faire ou en attente de validation · ☑ terminé. Chaque ligne est une étape distincte, y compris au sein d'un jalon. Respecter l'ordre du tableau. Pour cocher, consigner sous la ligne la date, le résultat des contrôles et la validation explicite de l'auteur. **Aucune étape suivante avant les tests verts et cette validation.** Un retour impose de corriger et de revérifier la même étape.

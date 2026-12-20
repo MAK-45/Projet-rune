@@ -14,6 +14,7 @@ import { board } from '../../src/lib/ui/board';
 import { record } from '../../src/lib/ui/log';
 import {
   recaps,
+  roundSteps,
   reports,
   verdict,
   notesBySeat,
@@ -21,6 +22,9 @@ import {
 import type { Entry } from '../../src/lib/ui/storage';
 import { themes, themeFor } from '../../src/lib/ui/themes/registry';
 import { locations, placeArt, portrait } from '../../src/lib/ui/library';
+import { setup } from '../engine/ability-fixtures';
+import { playerBalances } from '../../src/lib/ui/balances';
+import ResolutionReport from '../../src/lib/ui/ResolutionReport.svelte';
 import Board from '../../src/lib/ui/Board.svelte';
 import PhaseScreen from '../../src/lib/ui/PhaseScreen.svelte';
 import PlaceRecap from '../../src/lib/ui/PlaceRecap.svelte';
@@ -84,7 +88,18 @@ it('R04 · égalité, effet et Aumône réels, une ligne par bénéficiaire et a
     [0, ['+6 pièces']],
     [1, ['Aumône +2 pièces']],
   ]);
-  expect(reports(result.log, 0)).toEqual([]);
+  expect(reports(result.log, 0).map((p) => p.notice?.kind)).toEqual(['result']);
+  const rows = playerBalances(result.place.entries);
+  expect(rows[0].find((r) => r.key === 'coins')).toMatchObject({
+    value: 11,
+    gain: 6,
+    loss: 0,
+  });
+  expect(rows[1].find((r) => r.key === 'coins')).toMatchObject({
+    value: 7,
+    gain: 2,
+    loss: 0,
+  });
   expect(recaps(result.log, 2)).toEqual([]);
   expect(result.place.entries.flatMap((e) => e.lines).join(' ')).toContain(
     'Sam passe',
@@ -274,3 +289,130 @@ it.each(themes)(
     expect(html.replace(/<[^>]*>/g, '')).toContain('+1');
   },
 );
+
+it.each(themes)(
+  'TH14 · $id suit la ronde, explique le pouvoir puis affiche les quatre fiches',
+  (theme) => {
+    const state = setup('Fortuna');
+    deal(state, 2, 'M1a');
+    const { table } = fixture(state);
+    table.setDeviceTheme(theme.id);
+    const show = (actor: 0 | 1 | 2 | 3) => {
+      const screen = table.reveal(actor)!;
+      return render(Board, { props: { screen, submit: noop, cover: noop } })
+        .body;
+    };
+    const submit = (kind: string) => {
+      const action = table
+        .read()!
+        .view.options.find((o) => o.decision.kind === kind)!;
+      return table.submit(action)!;
+    };
+    const first = show(0);
+    expect(first).not.toContain('Avant vous');
+    const afterAbility = submit('ability');
+    const secret = afterAbility.log;
+    const [page] = reports(secret, 0);
+    expect(page.notice?.kind).toBe('ability');
+    const renderNotice = (screen: typeof afterAbility, report: typeof page) =>
+      render(ResolutionReport, {
+        props: { notice: report.notice!, theme, screen, next: noop },
+      }).body;
+    const popup = renderNotice(afterAbility, page);
+    expect(popup).toContain('Voie de la loyauté');
+    expect(popup).toContain('Piocher 3 Miracles');
+    expect(popup).toContain('-2 Fidèles, +3 cartes');
+    const second = show(1);
+    expect(second).toContain('Avant vous');
+    expect(second).toContain('Voie de la loyauté');
+    expect(second).not.toContain('> passe');
+    submit('pass');
+    const third = show(2);
+    expect(third.indexOf('Voie de la loyauté')).toBeLessThan(
+      third.indexOf('> passe'),
+    );
+    submit('pass');
+    const fourth = show(3);
+    expect(fourth.match(/> passe/g)).toHaveLength(2);
+    submit('pass');
+    table.reveal(1);
+    const result = submit('takeEffect');
+    const pages = reports(result.log, 0);
+    expect(pages.map((p) => p.notice?.kind ?? p.phase?.kind)).toEqual([
+      'ability',
+      'result',
+      'end',
+      'placement',
+    ]);
+    const html = renderNotice(result, pages[1]);
+    expect(html.match(/<article/g)).toHaveLength(4);
+    expect(html).toContain('+6');
+    expect(html).toContain('-2');
+    expect(html).toContain('+3');
+    for (const name of result.names) expect(html).toContain(name);
+    for (const id of state.piles.miracle.slice(-3))
+      expect(popup + second + html).not.toContain(id);
+  },
+);
+
+it.each(themes)(
+  'TH15 · $id ne propose aucun bouton de Prêtre avant le choix du lieu',
+  (theme) => {
+    const { table } = fixture(game());
+    table.setDeviceTheme(theme.id);
+    const screen = table.reveal(0)!;
+    const html = render(Board, {
+      props: { screen, submit: noop, cover: noop },
+    }).body;
+    expect(html).not.toMatch(
+      /<button[^>]+(?:aria-label="Prêtre |class="token)/,
+    );
+    const tile = board(screen.view, screen.names, [])[2];
+    const sheet = render(PlaceSheet, {
+      props: { screen, tile, ask: noop },
+    }).body;
+    expect(sheet).toContain('Choisir un Prêtre');
+    expect(sheet).toContain('Prêtre 1');
+  },
+);
+
+it('TH14 · un bilan par lieu, les soldes restent ceux de chaque décompte', () => {
+  const state = round();
+  place(state, '0:2:a', 12);
+  const { log } = play(state, pass, pass, take, pass, pass, {
+    kind: 'takeEffect',
+    at: 12,
+  });
+  const totals = reports(log, 0).flatMap((page) =>
+    page.notice?.kind === 'result'
+      ? [playerBalances(page.notice.place.entries)[0]]
+      : [],
+  );
+  expect(totals).toHaveLength(2);
+  expect(totals[0].find((r) => r.key === 'crowds')).toMatchObject({
+    value: 0,
+    gain: 0,
+  });
+  expect(totals[1].find((r) => r.key === 'crowds')).toMatchObject({
+    value: 1,
+    gain: 1,
+  });
+  expect(totals[1].find((r) => r.key === 'coins')).toMatchObject({
+    value: 11,
+    gain: 0,
+  });
+});
+
+it('TH14 · la carte et son choix de Prêtre sont une seule intervention publique', () => {
+  const s = round();
+  deal(s, 0, 'M1a', 'M2a');
+  const { place } = play(
+    s,
+    { kind: 'play', card: 'M1a' },
+    { kind: 'pick', choice: { field: 'piece', value: '0:2:a' } },
+  );
+  const steps = roundSteps(place);
+  expect(steps).toHaveLength(1);
+  expect(steps[0].lines.join(' ')).toContain('place un Prêtre de force 2');
+  expect(JSON.stringify(steps)).not.toContain('M2a');
+});

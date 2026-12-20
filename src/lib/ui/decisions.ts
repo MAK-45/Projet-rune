@@ -233,6 +233,6 @@ export function task(v: View, names: string[]) {
     case 'prayer':
       return 'Choisissez un effet de lieu ou renoncez.';
     default:
-      return 'Choisissez un Prêtre et un lieu.';
+      return 'Choisissez un lieu, puis un Prêtre.';
   }
 }

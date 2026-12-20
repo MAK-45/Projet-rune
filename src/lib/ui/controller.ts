@@ -230,14 +230,22 @@ export class Table {
     }
     if (!entry.forcedPass && participant && participant.role !== 'human') {
       entry.opponent = save.names[action.actor];
-      if (!entry.lines.length)
+      if (!entry.lines.length) {
+        if (entry.resolution) entry.resolution.privateChoice = true;
         entry.lines.push(entry.opponent + ' a effectué un choix privé.');
+      }
     }
     this.#save = {
       ...save,
       participants: seats,
       state,
-      log: entry.lines.length || entry.phases ? [...save.log, entry] : save.log,
+      log:
+        entry.lines.length ||
+        entry.phases ||
+        entry.resolution?.finished ||
+        entry.resolution?.changes?.length
+          ? [...save.log, entry]
+          : save.log,
       visited:
         state.turn === save.state.turn ? [...save.visited, ...visited] : [],
     };

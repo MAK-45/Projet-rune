@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ResultCards from './ResultCards.svelte';
   import Crown from '@lucide/svelte/icons/crown';
   import Chevron from '@lucide/svelte/icons/chevron-down';
   import { colors } from './setup';
@@ -20,6 +21,7 @@
     live?: boolean;
   } = $props();
   let theme = $derived(appearance ?? screen.theme);
+  let showCards = $state(false);
   let score = $derived(place.score);
   let winner = $derived(score?.winner);
   let names = $derived(screen.names);
@@ -109,6 +111,14 @@
     </summary>
     <div class="body">
       {@render result()}
+      {#if place.entries.at(-1)?.resolution?.totals}
+        <details bind:open={showCards}>
+          <summary class="line gold"
+            ><Chevron size={15} />Fiches après ce lieu</summary
+          >
+          {#if showCards}<ResultCards {place} {screen} {theme} />{/if}
+        </details>
+      {/if}
       {#each place.entries as entry (entry.revision)}
         {@const actions = entry.resolution?.highlights ?? entry.lines}
         {#if actions.length}
@@ -163,6 +173,7 @@
   .verdict {
     color: var(--gold);
   }
+  .body details[open] summary :global(svg),
   .recap[open] .heading > :global(svg) {
     transform: rotate(180deg);
   }

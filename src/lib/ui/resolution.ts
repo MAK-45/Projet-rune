@@ -8,6 +8,9 @@ export type Report = Pick<
 > & {
   title: string;
   phase?: PhaseNotice;
+  notice?:
+    | { kind: 'result'; place: Recap }
+    | { kind: 'ability'; seat: number; id: string; entry: Entry };
   at?: number;
   lines: string[];
   turn: number;
@@ -35,6 +38,26 @@ export function reports(log: Entry[], revision: number) {
       at,
     } = log[i];
     if (phases) pages.unshift(...phases.map(phaseReport));
+    if (resolution?.finished) {
+      const place = recaps(log, turn).find((p) => p.at === resolution.at);
+      if (place)
+        pages.unshift({
+          title: 'Lieu résolu',
+          at: resolution.at,
+          turn,
+          lines: [],
+          notice: { kind: 'result', place },
+        });
+    }
+    if (resolution?.ability) {
+      pages.unshift({
+        title: 'Pouvoir divin',
+        at: resolution.at,
+        turn,
+        lines,
+        notice: { kind: 'ability', ...resolution.ability, entry: log[i] },
+      });
+    }
     if (opponent && !resolution)
       pages.unshift({
         actor,
@@ -79,6 +102,36 @@ export function recaps(log: Entry[], turn: number) {
     places.set(r.at, place);
   }
   return [...places.values()];
+}
+
+// Un seul passage par joueur, même si sa carte entraîne plusieurs réponses.
+export function roundSteps(place?: Recap) {
+  const steps: {
+    revision: number;
+    pass?: number;
+    notes: PlaceNote[];
+    lines: string[];
+  }[] = [];
+  if (!place || place.score) return steps;
+  for (const entry of place.entries) {
+    const r = entry.resolution;
+    if (!r) continue;
+    const starts = r.pass != null || r.ability || r.playedCard;
+    // Les sélections privées ne sont pas des interventions publiques.
+    if (r.privateChoice || (!starts && !r.notes?.length && !entry.lines.length))
+      continue;
+    if (starts || !steps.length)
+      steps.push({
+        revision: entry.revision,
+        pass: r.pass,
+        notes: [],
+        lines: [],
+      });
+    const step = steps[steps.length - 1];
+    step.notes.push(...(r.notes ?? []));
+    step.lines.push(...entry.lines);
+  }
+  return steps;
 }
 
 export function notesBySeat(place: Recap) {

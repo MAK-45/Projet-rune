@@ -39,6 +39,12 @@ Le contrôleur de partie conserve l'acteur, la projection autorisée, la décisi
 - Résoudre le thème au niveau de la vue Svelte, dans un contexte propre à la session. Dériver les variables CSS de la préférence, les appliquer à la racine de l'interface et aux panneaux. Conserver le contrôleur au-dessus du composant de plateau remplaçable. Ne pas recréer une partie, ses abonnements ou ses minuteries lors d'une bascule.
 - Rendre les ressources facultatives. Charger les vignettes du sélecteur, puis uniquement les illustrations du thème actif utiles à la vue. Si un fichier manque, afficher le pictogramme commun et le libellé. Utiliser une police système de secours. Une image lente du thème précédent ne doit jamais recouvrir le nouveau thème ou le rideau.
 
+## Interactions communes aux dispositions actuelles et futures
+
+Le plateau transmet uniquement le numéro du lieu à `Board`. La pose commence dans `PlaceSheet`, qui filtre les Prêtres autorisés pour ce lieu. Le bandeau peut présenter les réserves sans permettre de présélection. Une pose payante conserve sa confirmation.
+
+Les décisions antérieures de la ronde, les explications des pouvoirs et les fiches de fin de lieu sont gérées en dehors des dispositions. Réutiliser `Contest`, `ResolutionReport` et `ResultCards`. Les thèmes fournissent les couleurs, les illustrations et les portraits. Les [scénarios TH14 et TH15](test-cases.md) parcourent le catalogue.
+
 ## Ajouter un thème au jalon 5
 
 Le répertoire `src/lib/ui/themes/` contient le schéma, le registre, les préférences et un sous-dossier `packs/<id>/` par thème. Garder les dispositions réutilisables dans `src/lib/ui/layouts/`. Découvrir automatiquement les fichiers `packs/*/theme.json` à la construction via le mécanisme de découverte de Vite. Déduire la liste de choix des manifestes validés, triée par ordre puis identifiant. Aucune liste de thèmes à maintenir dans le menu, les composants ou le moteur.

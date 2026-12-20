@@ -1,17 +1,18 @@
 <script lang="ts">
+  import { colors } from './setup';
   import Forces from './Forces.svelte';
   import type { Screen } from './controller';
   import { priority, type Tile } from './board';
   import { effects } from './descriptions';
   import { placeArt, where } from './library';
   import { vignette } from './layouts/atlas';
-  import { recaps } from './resolution';
+  import { recaps, roundSteps } from './resolution';
   import PlaceRecap from './PlaceRecap.svelte';
   let { screen, tile }: { screen: Screen; tile: Tile } = $props();
   let v = $derived(screen.view);
   let places = $derived(recaps(screen.log, v.turn));
   let active = $derived(places.find((p) => p.at === tile.at));
-  let latest = $derived(places.findLast((p) => p.finished));
+  let steps = $derived(roundSteps(active));
 </script>
 
 <section aria-label="Lieu actif">
@@ -47,15 +48,49 @@
       </div>
       <small>{priority(v, screen.names)}</small>
     {/if}
-    {#if active}<PlaceRecap {screen} place={active} live />{/if}
+    {#if active?.score}
+      <PlaceRecap {screen} place={active} live />
+    {:else if steps.length}
+      <div class="divider eyebrow">
+        {v.window === 'round' ? 'Avant vous' : 'Ronde en cours'}
+      </div>
+      <ol aria-label="Décisions déjà prises sur ce lieu">
+        {#each steps as { revision, pass, notes, lines } (revision)}
+          {#if pass != null}
+            <li>
+              <b style:color={colors[v.players[pass].color].tone}
+                >{screen.names[pass]}</b
+              > passe
+            </li>
+          {:else if notes.length}
+            <li>
+              {#each notes as note, i (i)}
+                <div>
+                  {#if notes[i - 1]?.seat !== note.seat}
+                    <b style:color={colors[v.players[note.seat].color].tone}
+                      >{screen.names[note.seat]}</b
+                    > ·
+                  {/if}
+                  {note.text}
+                </div>
+              {/each}
+              {#if lines.length}
+                <details>
+                  <summary>Voir l’effet</summary>
+                  {#each lines as text, i (i)}<p>
+                      {text}
+                    </p>{/each}
+                </details>
+              {/if}
+            </li>
+          {:else if lines.length}
+            <li>{lines[0]}</li>
+          {/if}
+        {/each}
+      </ol>
+    {/if}
   </div>
 </section>
-{#if latest}
-  <div class="previous">
-    <div class="eyebrow">Dernier lieu résolu</div>
-    <PlaceRecap {screen} place={latest} />
-  </div>
-{/if}
 
 <style>
   section {
@@ -113,12 +148,28 @@
     flex-wrap: wrap;
     margin: 7px 0;
   }
-  .previous {
-    flex: none;
-    margin-top: 14px;
+  ol {
+    margin: 8px 0 0;
+    padding-left: 1.35rem;
+    font-size: 0.93rem;
+    line-height: 1.4;
   }
-  .previous .eyebrow {
-    margin: 0 0 7px 2px;
+  li {
+    padding: 5px 0 5px 2px;
+  }
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+  li::marker,
+  summary {
+    color: var(--gold);
+  }
+  summary {
+    cursor: pointer;
+    font-size: 0.88rem;
+    padding: 5px 0;
+  }
+  details p {
     color: var(--muted);
   }
   @media (max-width: 760px) {

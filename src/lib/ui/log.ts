@@ -1,3 +1,4 @@
+import { movement } from './balances';
 import type { Place } from '../engine/types';
 import { localInfluence } from '../engine/influence';
 import { eventsFor, type EventRecord, type GameState } from '../engine';
@@ -22,14 +23,17 @@ export function record(
     if (before.contest) notes.push({ seat, text, kind });
   }
   const alms = new Map<number, number>();
-  if (before.contest)
+  if (before.contest) {
+    const finished =
+      before.contest.at !== after.contest?.at || before.turn !== after.turn;
     entry.resolution = {
       at: before.contest.at,
-      finished:
-        before.contest.at !== after.contest?.at || before.turn !== after.turn,
+      finished,
+      ...movement(before, after, finished),
       notes,
       highlights: [],
     };
+  }
   const visited: number[] = [];
   for (const {
     code,
@@ -77,6 +81,7 @@ export function record(
         text = who + ' prie.';
         break;
       case 'pass':
+        if (entry.resolution) entry.resolution.pass = Number(a);
         text = who + ' passe · ' + where(before.contest!.at);
         break;
       case 'skipPrayer':
@@ -101,6 +106,12 @@ export function record(
         break;
       case 'play':
       case 'reveal':
+        if (
+          entry.resolution &&
+          code === 'play' &&
+          before.stack.at(-1)?.kind === 'round'
+        )
+          entry.resolution.playedCard = true;
         note(
           Number(a),
           (code === 'play' ? 'Joue ' : 'Révèle ') + cardInfo(String(b)).title,
@@ -115,6 +126,8 @@ export function record(
         entry.cues.push({ kind: 'card', title: text, card: entry.card });
         break;
       case 'ability':
+        if (entry.resolution)
+          entry.resolution.ability = { seat: Number(a), id: String(b) };
         note(Number(a), abilities[b].name);
         text =
           who +
@@ -287,7 +300,7 @@ export function record(
       }
     change(p.hand.length - was.hand.length, 'carte');
     if (delta.length) {
-      note(i, delta.join(', '), 'gain');
+      note(i, delta.join(', '), 'resource');
       const line = names[i] + ' · ' + delta.join(', ');
       if (finalCue && (!finalCue.gain || i === before.contest?.result?.winner))
         finalCue.gain = line;
