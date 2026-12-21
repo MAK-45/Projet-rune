@@ -107,6 +107,12 @@ export function cardInfo(id: string) {
   }
   return {
     title: c.name,
+    hint:
+      c.effect === 'M3'
+        ? '+' + c.boost + ' influence'
+        : c.effect === 'I2'
+          ? '−2 par jeton'
+          : undefined,
     kind: { privilege: 'Privilège', intrigue: 'Intrigue', miracle: 'Miracle' }[
       c.family
     ],

@@ -319,7 +319,16 @@ it.each(['cite'])(
     const html = render(Board, {
       props: { screen, submit: () => {}, cover: () => {} },
     }).body;
-    expect(html).toContain('Voulez-vous intervenir');
+    expect(html).toContain('À vous de jouer');
+    expect(html.match(/data-at=/g)).toHaveLength(13);
+    for (const family of ['Carte Miracle', 'Carte Intrigue', 'Pouvoir divin'])
+      expect(html).toContain(family);
+    expect(html.indexOf('data-at="6"')).toBeLessThan(
+      html.indexOf('À vous de jouer'),
+    );
+    expect(html.indexOf('À vous de jouer')).toBeLessThan(
+      html.indexOf('data-at="7"'),
+    );
     expect(html).toContain('Passer mon tour sur ce lieu');
     expect(html).not.toContain('class="dock');
     expect(view.options.map((a) => a.decision.kind)).toEqual(

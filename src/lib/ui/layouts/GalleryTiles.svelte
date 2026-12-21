@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import Forces from '../Forces.svelte';
   import PlaceBadge from '../PlaceBadge.svelte';
   import Lock from '@lucide/svelte/icons/lock-keyhole';
@@ -38,85 +39,91 @@
     selected,
     track,
     choose,
+    resolution,
   }: {
     screen: Screen;
     tiles: Tile[];
     selected?: Place;
     track?: number;
+    resolution?: Snippet<[Tile]>;
     choose: (at: Place) => void;
   } = $props();
 </script>
 
-<div class="gallery">
+<div class={['gallery', { resolving: !!resolution }]}>
   {#each tiles as tile (tile.at)}
     {@const at = tile.at}
     {@const legal = playable(screen.view, at)}
     {@const locked = !!tile.placement && !legal}
     {@const Bonus = bonuses[at][0]}
     {@const tracked = tile.people.find((p) => p.seat === track)}
-    <button
-      data-at={at}
-      class={[
-        'tile',
-        {
-          locked,
-          active: selected === at || tile.status === 'Actif',
-          tracked: !!tracked,
-          past: tile.status === 'Résolu' || tile.status === 'Ignoré',
-          target: legal && !tile.placement,
-        },
-      ]}
-      style:--art={'url(' + placeArt(at, screen.theme) + ')'}
-      style:--track={tracked?.tone}
-      aria-pressed={selected === at}
-      aria-label={[
-        at,
-        where(at),
-        tile.status,
-        tile.champion ? tile.champion.name + ' remporte le lieu' : '',
-        locked ? 'indisponible' : legal ? 'accessible' : '',
-        effects['L' + at],
-        ...tile.people.map(
-          (p) =>
-            p.name +
-            ' influence ' +
-            p.influence +
-            ' · ' +
-            p.description +
-            (p.hasAltar ? ' avec autel' : ''),
-        ),
-      ].join(' ')}
-      onclick={() => choose(at)}
-    >
-      <span class="number">{at}</span>
-      {#if locked && tile.placement}
-        <span class="gate"
-          ><Lock
-            size={14}
-          />{#if tile.placement.minimum > tile.placement.followers}{tile
-              .placement.minimum}<Priest size={14} />{/if}</span
-        >
-      {:else if tile.status !== 'À venir'}
-        <span class="gate">{tile.status}</span>
-      {/if}
-      {#if tile.champion}<PlaceBadge winner={tile.champion} />{/if}
-      <span class="forces">
-        {#each tile.people as p (p.seat)}
-          <span
-            class="chip"
-            style:--tone={p.tone}
-            title={p.name + ' · ' + p.description}
+    {#if resolution && tile.status === 'Actif'}
+      <div class="expanded" data-at={at}>{@render resolution(tile)}</div>
+    {:else}
+      <button
+        data-at={at}
+        class={[
+          'tile',
+          {
+            locked,
+            active: selected === at || tile.status === 'Actif',
+            tracked: !!tracked,
+            past: tile.status === 'Résolu' || tile.status === 'Ignoré',
+            target: legal && !tile.placement,
+          },
+        ]}
+        style:--art={'url(' + placeArt(at, screen.theme) + ')'}
+        style:--track={tracked?.tone}
+        aria-pressed={selected === at}
+        aria-label={[
+          at,
+          where(at),
+          tile.status,
+          tile.champion ? tile.champion.name + ' remporte le lieu' : '',
+          locked ? 'indisponible' : legal ? 'accessible' : '',
+          effects['L' + at],
+          ...tile.people.map(
+            (p) =>
+              p.name +
+              ' influence ' +
+              p.influence +
+              ' · ' +
+              p.description +
+              (p.hasAltar ? ' avec autel' : ''),
+          ),
+        ].join(' ')}
+        onclick={() => choose(at)}
+      >
+        <span class="number">{at}</span>
+        {#if locked && tile.placement}
+          <span class="gate"
+            ><Lock
+              size={14}
+            />{#if tile.placement.minimum > tile.placement.followers}{tile
+                .placement.minimum}<Priest size={14} />{/if}</span
           >
-            <b>{p.name}</b>
-            <Forces {p} />
-          </span>
-        {/each}
-      </span>
-      <span class="caption">
-        <span class="name">{where(at)}</span>
-        <span class="bonus"><Bonus size={16} />{bonuses[at][1]}</span>
-      </span>
-    </button>
+        {:else if tile.status !== 'À venir'}
+          <span class="gate">{tile.status}</span>
+        {/if}
+        {#if tile.champion}<PlaceBadge winner={tile.champion} />{/if}
+        <span class="forces">
+          {#each tile.people as p (p.seat)}
+            <span
+              class="chip"
+              style:--tone={p.tone}
+              title={p.name + ' · ' + p.description}
+            >
+              <b>{p.name}</b>
+              <Forces {p} discs total />
+            </span>
+          {/each}
+        </span>
+        <span class="caption">
+          <span class="name">{where(at)}</span>
+          <span class="bonus"><Bonus size={16} />{bonuses[at][1]}</span>
+        </span>
+      </button>
+    {/if}
   {/each}
 </div>
 
@@ -236,17 +243,12 @@
   }
   .chip {
     color: white;
-    background: radial-gradient(
-      at 38% 12%,
-      color-mix(in srgb, var(--tone) 72%, black),
-      color-mix(in srgb, var(--tone) 28%, black)
-    );
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 3px;
     border: 1px solid var(--tone);
-    border-radius: 24px;
+
     min-width: 35px;
     padding: 5px;
     box-shadow:
@@ -254,19 +256,19 @@
       inset 0 0 0 2px #14141c70;
     text-shadow: 0 1px 3px #000;
     font-weight: bold;
-  }
-  .chip {
+    --disc: 26px;
     flex-wrap: wrap;
     max-width: 100%;
     border-radius: 7px;
     background: #0b0c13e8;
   }
   .chip b {
+    min-width: 0;
     color: var(--tone);
     overflow-wrap: anywhere;
     font-size: 0.77rem;
   }
-  .tile:last-child {
+  .gallery:not(.resolving) .tile:last-child {
     grid-column: 1/-1;
     flex-direction: row-reverse;
     align-items: center;
@@ -274,10 +276,10 @@
     padding: 10px 91px 10px 55px;
     min-height: 74px;
   }
-  .tile:last-child:after {
+  .gallery:not(.resolving) .tile:last-child:after {
     background: linear-gradient(90deg, #090a10ec, #090a1038 72%, #090a1088);
   }
-  .tile:last-child :is(.number, .gate) {
+  .gallery:not(.resolving) .tile:last-child :is(.number, .gate) {
     top: 50%;
     transform: translateY(-50%);
   }
@@ -306,7 +308,7 @@
       right: 7px;
       padding: 0 5px;
     }
-    .tile:last-child {
+    .gallery:not(.resolving) .tile:last-child {
       padding: 10px 72px 10px 42px;
       flex-direction: column;
       align-items: stretch;
@@ -322,5 +324,38 @@
     .chip {
       font-size: 0.9rem;
     }
+  }
+
+  .expanded {
+    grid-column: 1/-1;
+    min-width: 0;
+    border: 2px solid var(--target);
+    border-radius: 15px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .resolving .tile {
+    min-height: 96px;
+    padding: 38px 7px 8px;
+    gap: 4px;
+  }
+  .resolving .tile:nth-child(odd):has(+ .expanded),
+  .resolving:has(.expanded:nth-child(even)) .tile:last-child {
+    grid-column: 1/-1;
+  }
+  .resolving .bonus {
+    display: none;
+  }
+  .resolving .chip {
+    padding: 2px 4px;
+    gap: 5px;
+    font-size: 0.8rem;
+  }
+  .resolving .forces {
+    flex-direction: column;
+    align-items: start;
+  }
+  .resolving .name {
+    font-weight: bold;
   }
 </style>

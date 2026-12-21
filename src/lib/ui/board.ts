@@ -3,7 +3,7 @@ import type { Action, View } from '../engine';
 import type { Place, Seat } from '../engine/types';
 import { position, preview, previewOptions, ranking } from '../engine/preview';
 import { localInfluence } from '../engine/influence';
-import { locations, where } from './library';
+import { cards, locations, where } from './library';
 import { colors } from './setup';
 import type { Entry } from './storage';
 import { recaps } from './resolution';
@@ -40,7 +40,14 @@ export function board(
           const prefix =
             zone.kind === 'altar' ? '⛩' : value === 'patriarch' ? '♛' : '';
           const stake = zone.kind === 'board' ? zone.stake : 0;
-          return { id, force, label: prefix + force, stake };
+          return {
+            id,
+            force,
+            label: prefix + force,
+            stake,
+            chief: value === 'patriarch',
+            altar: zone.kind === 'altar',
+          };
         })
         .sort((a, b) => b.force - a.force);
       const description = parts
@@ -58,6 +65,8 @@ export function board(
           parts,
           description,
           name: names[i],
+          rune: p.rune,
+          color: p.color,
           seat: i,
           markers,
           hasAltar: markers.some(([, p]) => p.zone.kind === 'altar'),
@@ -121,6 +130,52 @@ export function playable(view: View, at: Place) {
     view.options.some(({ decision: d }) => d.kind === 'preach' && d.at === at)
   );
 }
+// Prévisualiser les effets locaux à cible unique sans sortir de la vue du joueur.
+export function roundPreview(v: View, action: Action) {
+  const { actor, decision: d } = action;
+  if (
+    v.window !== 'round' ||
+    v.actor !== actor ||
+    !v.contest ||
+    !v.options.includes(action)
+  )
+    return;
+  const effect =
+    d.kind === 'ability'
+      ? d.id
+      : d.kind === 'play'
+        ? cards.find((c) => c.id === d.card)?.effect
+        : undefined;
+  if (!effect || !['O2', 'M1', 'M3', 'M4', 'I2'].includes(effect)) return;
+  const at = v.contest.at;
+  const state = position(v, actor);
+  const option = previewOptions(state, actor).find(({ decision }) =>
+    d.kind === 'play'
+      ? decision.kind === 'play' && decision.card === d.card
+      : d.kind === 'ability' &&
+        decision.kind === 'ability' &&
+        decision.id === d.id,
+  );
+  if (!option) return;
+  const first = preview(state, option);
+  function changes(next: typeof state) {
+    return v.players.flatMap((_, i) => {
+      const before = localInfluence(state, i as Seat, at).influence;
+      const after = localInfluence(next, i as Seat, at).influence;
+      return before === after ? [] : [{ seat: i, before, after }];
+    });
+  }
+  if (first.stack.at(-1)?.kind !== 'select')
+    return [{ piece: undefined, changes: changes(first) }];
+  return previewOptions(first, actor).flatMap((pick) => {
+    const d = pick.decision;
+    if (d.kind !== 'pick' || d.choice.field !== 'piece') return [];
+    return [
+      { piece: String(d.choice.value), changes: changes(preview(first, pick)) },
+    ];
+  });
+}
+
 export function atAction(
   options: readonly Action[],
   at: Place,

@@ -8,13 +8,17 @@ Le bandeau du haut situe le tour et la phase. Les ressources publiques des autre
 
 Au démarrage, à la reprise et aux changements de phase, une fenêtre illustrée annonce la prochaine étape. Appuyer sur **OK** pour continuer. Les étapes de célébration, prière et commerce apparaissent selon les choix disponibles. Hors résolution, l’action d’une IA garde un résumé illustré à confirmer. Les animations peuvent être désactivées.
 
-## La Cité Éternelle
+## Plateau de placement
 
 Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. Le bandeau du bas rappelle les Prêtres disponibles. Pour prêcher, il faut d’abord toucher le lieu, puis un Prêtre dans sa fiche.
 
-Sur les trois plateaux, chaque présence affiche le nom du joueur et la force de chaque jeton, par exemple **2+1**. La pile dorée indique le montant de la mise des Bas-fonds à côté du Prêtre qui la porte.
+Sur chaque tuile, le pseudo du joueur accompagne ses jetons à sa couleur. Les Prêtres restent séparés, même à force égale. Le total inclut les Autels, les Patriarches et les bonus actifs, par exemple **2 + 1 = 3**. La pile dorée indique le montant de la mise des Bas-fonds à côté du Prêtre qui la porte.
 
 ## Résolution par lieu
+
+La tuile du lieu actif occupe les deux colonnes du plateau mobile. Elle regroupe les présences, l’emblème et le nom du dieu, les interventions publiques puis les actions du joueur actif. Les autres lieux restent consultables. Toucher le tour dans le bandeau ramène au lieu actif. **Dieux** présente les huit emblèmes. La main donne aussi accès aux Prêtres disponibles.
+
+**À vous de jouer** distingue les pouvoirs divins, les cartes Miracle et les cartes Intrigue. Poser, Renforcer, Retirer et Drain de vie proposent le choix du Prêtre dans la tuile. Avant confirmation, ces actions et Exorcisme indiquent les variations d’influence prévues. Annuler ferme l’aperçu sans engager le choix. Les autres décisions successives suivent l’ordre du moteur. Pendant le tour d’une IA, la tuile reste ouverte avec les seules informations publiques.
 
 Une seule annonce introduit la résolution. Les lieux occupés suivent l’ordre des [règles R04](rules.md). L’image, l’effet, les influences et la priorité en cours accompagnent les choix légaux. La ronde de chaque lieu commence avec un historique vide. La main, le journal et la vue du plateau restent accessibles pendant la ronde.
 

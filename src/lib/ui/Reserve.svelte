@@ -32,11 +32,13 @@
     >{/if}
   {#each [...new Set(ready.values)] as value (value)}<Priest
       rune={player.rune}
+      color={player.color}
       {value}
       count={ready.values.filter((v) => v === value).length}
     />{/each}
   {#if ready.patriarch !== undefined}<Priest
       rune={player.rune}
+      color={player.color}
       value={ready.patriarch}
       chief
     />{/if}

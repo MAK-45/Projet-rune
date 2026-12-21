@@ -20,7 +20,6 @@
     atAction,
     board,
     projection,
-    priority,
     placementWarning,
     pieceLabel,
     countAltars,
@@ -29,6 +28,7 @@
   import { effects } from './descriptions';
   import { data, placeArt, portrait, where } from './library';
   import { colors } from './setup';
+  import RoundActions from './RoundActions.svelte';
   import RoundScreen from './RoundScreen.svelte';
   import ActionDock from './ActionDock.svelte';
   import PlayerRail from './PlayerRail.svelte';
@@ -56,7 +56,7 @@
   }: {
     changeTheme?: (id: string | null) => void;
     screen: Screen;
-    submit: (action: Action) => void;
+    submit: (action: Action, piece?: string) => void;
     cover: () => void;
   } = $props();
   let v = $derived(screen.view),
@@ -94,7 +94,6 @@
       ? 'Choisissez un lieu pour y poser un Prêtre.'
       : '',
   );
-  let result = $derived(v.contest?.result);
   function person(i: number) {
     seat = i;
     panel = 'player';
@@ -123,6 +122,7 @@
     else panel = null;
   }
   onMount(() => {
+    if (v.contest) return;
     if (
       v.window === 'select' ||
       v.window === 'give' ||
@@ -143,17 +143,10 @@
     player={() => person(actor)}
   />
 {/snippet}
-{#if tile && (v.window === 'round' || v.window === 'winner' || v.window === 'community')}
-  <RoundScreen
-    {screen}
-    {tile}
-    {ask}
-    {submit}
-    log={() => (panel = 'log')}
-    hand={() => (panel = 'hand')}
-    menu={() => (panel = 'menu')}
-    overview={() => (panel = 'overview')}
-  />
+{#if v.contest}
+  <RoundScreen {screen} {tiles} open={(name) => (panel = name)}>
+    <RoundActions {screen} {submit} />
+  </RoundScreen>
 {:else if gallery}
   <Gallery
     {screen}
@@ -259,31 +252,6 @@
                 <b>{hint || 'Touchez un lieu pour le consulter.'}</b>
                 <p class="muted small">Touchez un lieu pour voir son effet.</p>
               </div>
-            </div>
-          {/if}
-          {#if v.contest}
-            <div class="notice">
-              <button
-                onclick={() => {
-                  selected = v.contest!.at;
-                  panel = 'place';
-                }}
-                class="gold"
-                >{v.contest.at}/13 · {where(v.contest.at)}
-                <ChevronRight size={16} /></button
-              >
-              <p>{priority(v, screen.names)}</p>
-              {#if result}
-                <p>
-                  {result.winner === null
-                    ? 'Aucun vainqueur'
-                    : screen.names[result.winner] + ' remporte ce lieu.'}
-                </p>
-                {#each result.eligible as i (i)}<small
-                    >{screen.names[i]} · {result.influence[i]} d’influence · {v
-                      .players[i].power} PD<br /></small
-                  >{/each}
-              {/if}
             </div>
           {/if}
           {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
@@ -462,6 +430,7 @@
         ask={(a) => (projection(v, a)?.paid ? ask(a) : submit(a))}
       />
     {:else if panel === 'market' || panel === 'hand'}
+      {#if panel === 'hand' && v.contest}<Reserve {screen} seat={actor} />{/if}
       <HandSheet {v} market={panel === 'market'} {ask} />
     {:else if panel === 'log'}<EventLog {screen} />
     {:else if panel === 'options'}<Options {screen} {ask} />
@@ -472,6 +441,14 @@
     {:else}
       <div class="stack">
         <button class="primary" onclick={close}>Retour au plateau</button>
+        {#if v.contest}
+          <button class="secondary" onclick={() => (panel = 'overview')}
+            >Vue d’ensemble</button
+          >
+          <button class="secondary" onclick={() => (panel = 'all')}
+            >Tous les joueurs</button
+          >
+        {/if}
         {#if themes.length > 1}<button
             class="secondary full"
             onclick={() => (panel = 'theme')}>Mon thème</button
@@ -612,9 +589,6 @@
   .empty {
     padding: 14px;
     gap: 15px;
-  }
-  .notice {
-    font-size: 0.93rem;
   }
   .links {
     margin-top: 4px;

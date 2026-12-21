@@ -46,9 +46,9 @@
   function changeTheme(id: string | null) {
     screen = table.setSeatTheme(id);
   }
-  function submit(a: Action) {
+  function submit(a: Action, piece?: string) {
     if (moment || !screen || screen.covered) return;
-    advance(() => table.submit(a));
+    advance(() => table.submit(a, piece));
   }
   function advance(move: () => Screen | null) {
     if (!screen || moment) return;

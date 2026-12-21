@@ -8,6 +8,8 @@
 
 **À valider depuis `35c9a3e`.** Ordre de pose commun à tous les thèmes, rappel des décisions antérieures de la ronde, explication des pouvoirs et fiches des joueurs avec les variations de chaque lieu.
 
+**Résolution mobile sur `new_3` depuis `5103144`.** La tuile B retenue par l’auteur réunit les actions et les présences sur le plateau. Chaque groupe de jetons porte son pseudo, y compris sur les lieux voisins. Voir [l’interface](docs/ui-spec.md) et les contrôles TH14a et TH14b.
+
 ## Mode d'emploi
 
 ☐ à faire ou en attente de validation · ☑ terminé. Chaque ligne est une étape distincte, y compris au sein d'un jalon. Respecter l'ordre du tableau. Pour cocher, consigner sous la ligne la date, le résultat des contrôles et la validation explicite de l'auteur. **Aucune étape suivante avant les tests verts et cette validation.** Un retour impose de corriger et de revérifier la même étape.

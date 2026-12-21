@@ -1,15 +1,22 @@
 <script lang="ts">
-  import type { Rune } from '../engine/types';
+  import type { Rune, Color } from '../engine/types';
   import { robes } from './priests';
   import { deities } from './deities';
   import Crown from '@lucide/svelte/icons/crown';
   const id = $props.id();
   let {
     rune,
+    color,
     value,
     chief = false,
     count = 1,
-  }: { rune: Rune; value: number; chief?: boolean; count?: number } = $props();
+  }: {
+    rune: Rune;
+    color: Color;
+    value: number;
+    chief?: boolean;
+    count?: number;
+  } = $props();
   let title = $derived(
     (chief ? 'Patriarche' : 'Prêtre') +
       ' · ' +
@@ -24,8 +31,8 @@
   <svg viewBox="0 0 100 100" aria-hidden="true">
     <defs>
       <linearGradient {id} x2="1" y2=".35">
-        {#each ['#100e19', robes[rune][0], robes[rune][1], robes[rune][0], '#151221', robes[rune][0], robes[rune][1]] as color, i (i)}
-          <stop offset={i / 6} stop-color={color} />{/each}
+        {#each ['#100e19', robes[color][0], robes[color][1], robes[color][0], '#151221', robes[color][0], robes[color][1]] as stop, i (i)}
+          <stop offset={i / 6} stop-color={stop} />{/each}
       </linearGradient>
       <clipPath id={id + 'c'}><circle cx="50" cy="50" r="46" /></clipPath>
     </defs>
@@ -33,9 +40,9 @@
       cx="50"
       cy="50"
       r="48"
-      stroke="#f2d794"
-      stroke-width="3"
-      fill="#17131c"
+      stroke={robes[color][1]}
+      stroke-width="5"
+      fill={robes[color][0]}
     />
     <g clip-path={'url(#' + id + 'c)'}>
       <path
@@ -90,7 +97,7 @@
   }
   text {
     font:
-      bold 51px Georgia,
+      bold 51px Arial,
       serif;
   }
   .disc :global(.lucide) {

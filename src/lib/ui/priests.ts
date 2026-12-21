@@ -1,5 +1,5 @@
 import type { GameState, View } from '../engine';
-import type { Rune } from '../engine/types';
+import type { Color } from '../engine/types';
 
 export type Reserve = { values: number[]; patriarch?: number };
 export function reserve(
@@ -17,12 +17,9 @@ export function reserve(
   return { values: values.sort((a, b) => a - b), patriarch };
 }
 export const robes = {
-  Orcus: ['#cc8224', '#ffe094'],
-  Saturne: ['#087977', '#7ffaea'],
-  Minerve: ['#a01733', '#ff9098'],
-  Mercure: ['#923807', '#ffb33a'],
-  Fortuna: ['#712576', '#ec9bfa'],
-  Mars: ['#224692', '#85caff'],
-  Uranus: ['#63517e', '#e7d8ff'],
-  Poseidon: ['#68757c', '#f5faf7'],
-} satisfies Record<Rune, string[]>;
+  red: ['#a51e29', '#ffa095'],
+  blue: ['#0963c2', '#8aceff'],
+  yellow: ['#bf7c08', '#ffda79'],
+  green: ['#0a874e', '#8cebb5'],
+  black: ['#292534', '#e0d1ff'],
+} satisfies Record<Color, string[]>;

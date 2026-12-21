@@ -68,6 +68,7 @@
         <button class="secondary between" onclick={() => ask?.(action)}>
           <Priest
             rune={owner.rune}
+            color={owner.color}
             value={token.value === 'patriarch' ? owner.patriarch : token.value}
             chief={token.value === 'patriarch'}
           />

@@ -1,13 +1,22 @@
 <script lang="ts">
+  import Priest from './Priest.svelte';
   import type { Tile } from './board';
-  let { p, total = false }: { p: Tile['people'][number]; total?: boolean } =
-    $props();
+  let {
+    p,
+    discs = false,
+    total = false,
+  }: { p: Tile['people'][number]; discs?: boolean; total?: boolean } = $props();
 </script>
 
 <span class="forces" title={p.description}>
   {#each p.parts as part, i (part.id)}
     <span class="term"
-      >{i ? '+' : ''}{part.label}{#if part.stake}<span
+      >{i ? '+' : ''}{#if discs && !part.altar}<Priest
+          rune={p.rune}
+          color={p.color}
+          value={part.force}
+          chief={part.chief}
+        />{:else}{part.label}{/if}{#if part.stake}<span
           class="stake"
           aria-label={'Mise des Bas-fonds de ' + part.stake + ' pièces'}
           ><svg
@@ -42,6 +51,7 @@
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
+    gap: 2px;
   }
   .stake {
     background: #382411;

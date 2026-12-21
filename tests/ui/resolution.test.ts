@@ -10,7 +10,7 @@ import {
 import { round, deal } from '../engine/card-fixtures';
 import { place, grant, game } from '../engine/fixtures';
 import { fixture } from './fixtures';
-import { board } from '../../src/lib/ui/board';
+import { board, roundPreview } from '../../src/lib/ui/board';
 import { record } from '../../src/lib/ui/log';
 import {
   recaps,
@@ -415,4 +415,77 @@ it('TH14 · la carte et son choix de Prêtre sont une seule intervention publiqu
   expect(steps).toHaveLength(1);
   expect(steps[0].lines.join(' ')).toContain('place un Prêtre de force 2');
   expect(JSON.stringify(steps)).not.toContain('M2a');
+});
+
+it('TH14 · chaque groupe de jetons porte le pseudo de son propriétaire, même sur les lieux voisins', () => {
+  const state = setup('Orcus');
+  place(state, '0:1:a');
+  place(state, '0:2:a');
+  place(state, '2:3:a', 10);
+  place(state, '2:1:a', 11);
+  place(state, '3:2:a', 11);
+  place(state, '1:1:a', 12);
+  const screen = fixture(state).table.reveal(0)!;
+  const html = render(Board, {
+    props: { screen, submit: noop, cover: noop },
+  }).body;
+  const tile = (n: number) =>
+    html.split('data-at="' + n + '"')[1].split('data-at="')[0];
+  const text = (n: number) =>
+    tile(n)
+      .replace(/<[^>]*>/g, '')
+      .replace(/\s/g, '');
+  expect(text(10)).toContain('Zoé3');
+  expect(text(11)).toContain('Zoé1Luc2');
+  expect(text(12)).toContain('Sam1');
+  expect(tile(6)).toContain('aria-label="Anubis"');
+  expect(text(6)).toContain('2+1=3');
+  expect(tile(6)).toContain('À vous de jouer');
+  expect(tile(10)).not.toContain('À vous de jouer');
+});
+
+it.each(['M3a', 'I2a', 'O2', 'M4a'])(
+  'TH14 · %s prévisualise les influences et applique exactement la cible confirmée',
+  (id) => {
+    const state = setup('Orcus');
+    place(state, '0:1:a');
+    place(state, '0:2:a');
+    if (id !== 'O2') deal(state, 0, id);
+    const { table } = fixture(state);
+    const { view } = table.reveal(0)!;
+    const action = view.options.find(({ decision: d }) =>
+      d.kind === 'ability' ? d.id === id : d.kind === 'play' && d.card === id,
+    )!;
+    const projections = roundPreview(view, action)!;
+    expect(projections).toHaveLength(id === 'I2a' ? 1 : 2);
+    const choice =
+      projections.find((x) => x.piece === '0:2:a') ?? projections[0];
+    expect(choice.changes).toContainEqual({
+      seat: 0,
+      before: 3,
+      after: id === 'M3a' ? 5 : id === 'I2a' ? 2 : 1,
+    });
+    expect(table.read()!.view.revision).toBe(view.revision);
+    const result = table.submit(action, choice.piece)!;
+    const piece = result.view.pieces['0:2:a'];
+    if (id === 'M3a')
+      expect(piece.zone).toMatchObject({ kind: 'board', boost: 2 });
+    if (id === 'O2') expect(piece.zone.kind).not.toBe('board');
+    expect(result.view.revision).toBeGreaterThan(view.revision);
+  },
+);
+
+it('TH14 · la pose par Miracle présente aussi les Prêtres en réserve avant confirmation', () => {
+  const state = round();
+  deal(state, 0, 'M1a');
+  const { table } = fixture(state);
+  const { view } = table.reveal(0)!;
+  const action = view.options.find(({ decision }) => decision.kind === 'play')!;
+  const option = roundPreview(view, action)?.find((p) => p.piece === '0:2:a');
+  expect(option?.changes).toContainEqual({ seat: 0, before: 1, after: 3 });
+  const result = table.submit(action, option?.piece)!;
+  expect(result.view.pieces['0:2:a'].zone).toMatchObject({
+    kind: 'board',
+    at: 6,
+  });
 });

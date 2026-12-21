@@ -109,6 +109,8 @@ export function roundSteps(place?: Recap) {
   const steps: {
     revision: number;
     pass?: number;
+    card?: string;
+    power?: string;
     notes: PlaceNote[];
     lines: string[];
   }[] = [];
@@ -124,6 +126,8 @@ export function roundSteps(place?: Recap) {
       steps.push({
         revision: entry.revision,
         pass: r.pass,
+        card: r.playedCard ? entry.card : undefined,
+        power: r.ability?.id,
         notes: [],
         lines: [],
       });

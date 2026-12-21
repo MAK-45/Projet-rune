@@ -277,7 +277,7 @@ export class Table {
     }
     if (!this.#bot() && this.#actor() !== this.#viewer) this.#viewer = null;
   }
-  submit(action: Action) {
+  submit(action: Action, piece?: string) {
     const save = this.#save;
     if (
       !save ||
@@ -286,6 +286,22 @@ export class Table {
     )
       throw new Error('Cette décision n’est plus disponible.');
     this.#step(action);
+    // Le choix préparé dans la tuile doit toujours être proposé par le moteur.
+    if (
+      piece &&
+      this.#save?.state.stack.at(-1)?.kind === 'select' &&
+      this.#actor() === action.actor
+    ) {
+      const target = engine
+        .getLegalActions(this.#save.state)
+        .find(
+          ({ decision: d }) =>
+            d.kind === 'pick' &&
+            d.choice.field === 'piece' &&
+            d.choice.value === piece,
+        );
+      if (target) this.#step(target);
+    }
     this.#automatic();
     return this.read();
   }
