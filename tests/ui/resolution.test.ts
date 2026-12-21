@@ -1,3 +1,5 @@
+import { roundTerms } from '../../src/lib/ui/roundTerms';
+import { abilities } from '../../src/lib/ui/descriptions';
 import { existsSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { it, expect } from 'vitest';
@@ -21,7 +23,7 @@ import {
 } from '../../src/lib/ui/resolution';
 import type { Entry } from '../../src/lib/ui/storage';
 import { themes, themeFor } from '../../src/lib/ui/themes/registry';
-import { locations, placeArt, portrait } from '../../src/lib/ui/library';
+import { data, locations, placeArt, portrait } from '../../src/lib/ui/library';
 import { setup } from '../engine/ability-fixtures';
 import { playerBalances } from '../../src/lib/ui/balances';
 import ResolutionReport from '../../src/lib/ui/ResolutionReport.svelte';
@@ -323,6 +325,12 @@ it.each(themes)(
     expect(popup).toContain('Piocher 3 Miracles');
     expect(popup).toContain('-2 Fidèles, +3 cartes');
     const second = show(1);
+    for (const html of [first, popup, second]) {
+      expect(html).toContain('Coût');
+      expect(html).toContain('Bénéfice');
+      expect(html).toContain('−2 Fidèles');
+      expect(html).toContain('+3 Miracles');
+    }
     expect(second).toContain('Avant vous');
     expect(second).toContain('Voie de la loyauté');
     expect(second).not.toContain('> passe');
@@ -413,6 +421,7 @@ it('TH14 · la carte et son choix de Prêtre sont une seule intervention publiqu
   );
   const steps = roundSteps(place);
   expect(steps).toHaveLength(1);
+  expect(steps[0].card).toBe('M1a');
   expect(steps[0].lines.join(' ')).toContain('place un Prêtre de force 2');
   expect(JSON.stringify(steps)).not.toContain('M2a');
 });
@@ -488,4 +497,61 @@ it('TH14 · la pose par Miracle présente aussi les Prêtres en réserve avant c
     kind: 'board',
     at: 6,
   });
+});
+
+it('TH14c · sépare le coût et le bénéfice des pouvoirs et des cartes de ronde', () => {
+  for (const id of Object.keys(abilities)) {
+    expect(roundTerms(id).cost).toBeTruthy();
+    expect(roundTerms(id).benefit).toBeTruthy();
+  }
+  for (const c of [...data.miracles, ...data.intrigues]) {
+    expect(roundTerms(c.id).benefit).toBeTruthy();
+    expect(Boolean(roundTerms(c.id).cost)).toBe(
+      ['M5', 'M6'].includes(c.effect),
+    );
+  }
+  expect(roundTerms('M6a')).toEqual({
+    cost: '−4 Fidèles',
+    benefit: '+1 Foule',
+  });
+  expect(roundTerms('M3b').benefit).toBe('+7 influence');
+  expect(roundTerms('M7a').benefit).toBe('+1 Fidèle ou +4 Pièces');
+  expect(
+    roundTerms('N1', {
+      seat: 1,
+      changes: [{ seat: 1, key: 'followers', amount: -3 }],
+    }),
+  ).toEqual({ cost: '−3 Fidèles', benefit: 'Prêtre de 3 posé' });
+});
+it('TH14c · Larcin indique le gain réel sans révéler la carte transférée', () => {
+  const s = round();
+  place(s, '1:1:a');
+  deal(s, 0, 'I6a');
+  deal(s, 1, 'M3b');
+  const { place: recap } = play(
+    s,
+    { kind: 'play', card: 'I6a' },
+    { kind: 'give', card: 'M3b' },
+  );
+  const [step] = roundSteps(recap);
+  expect(roundTerms(step.card!, { seat: 0, changes: step.changes })).toEqual({
+    cost: undefined,
+    benefit: '+1 carte reçue',
+  });
+  expect(JSON.stringify(step)).not.toContain('M3b');
+});
+
+it('TH14c · Gain affiche le choix résolu et conserve le secret des autres cartes', () => {
+  const s = round();
+  deal(s, 0, 'M7b', 'I2a');
+  const { place: recap } = play(
+    s,
+    { kind: 'play', card: 'M7b' },
+    { kind: 'pick', choice: { field: 'variant', value: 'coins' } },
+  );
+  const [step] = roundSteps(recap);
+  expect(
+    roundTerms(step.card!, { seat: 0, changes: step.changes }).benefit,
+  ).toBe('+7 Pièces');
+  expect(JSON.stringify(step)).not.toContain('I2a');
 });

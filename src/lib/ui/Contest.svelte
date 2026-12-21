@@ -1,10 +1,11 @@
 <script lang="ts">
+  import CostBenefit from './CostBenefit.svelte';
   import { colors } from './setup';
   import Forces from './Forces.svelte';
   import type { Screen } from './controller';
   import { priority, type Tile } from './board';
   import { effects } from './descriptions';
-  import { cardInfo, placeArt, where } from './library';
+  import { cardInfo, placeArt, portrait, where } from './library';
   import Emblem from './Emblem.svelte';
   import { deities } from './deities';
   import { recaps, roundSteps } from './resolution';
@@ -66,7 +67,7 @@
         {v.window === 'round' ? 'Avant vous' : 'Ronde en cours'}
       </div>
       <ol aria-label="Décisions déjà prises sur ce lieu">
-        {#each steps as { revision, pass, notes, lines, card, power } (revision)}
+        {#each steps as { revision, pass, notes, lines, card, power, changes } (revision)}
           {#if pass != null}
             <li>
               <b style:color={colors[v.players[pass].color].tone}
@@ -79,15 +80,39 @@
             </li>
           {:else if notes.length}
             {@const played = card ? cardInfo(card) : undefined}
-            <li>
+            {@const seat = notes[0].seat}
+            {@const actor = v.players[seat]}
+            {@const id = card ?? power}
+            <li class={{ action: !!id }}>
               {#snippet summary()}
-                <b style:color={colors[v.players[notes[0].seat].color].tone}
-                  >{screen.names[notes[0].seat]}</b
-                >
-                · {played?.title ?? notes[0].text}
-                {#if played || power}<small data-kind={played?.kind}
-                    >{played?.kind ?? 'Pouvoir divin'}</small
-                  >{/if}
+                {#if id}
+                  <span class="line">
+                    <img
+                      class={{ god: !!power }}
+                      alt=""
+                      src={played?.art ?? portrait(actor.rune, screen.theme)}
+                    />
+                    <span class="fill">
+                      <small data-kind={played?.kind}
+                        ><b style:color={colors[actor.color].tone}
+                          >{screen.names[seat]}</b
+                        >
+                        · {played
+                          ? 'Carte ' + played.kind
+                          : deities[actor.rune] + ' · Pouvoir divin'}</small
+                      >
+                      <span class="title">{played?.title ?? notes[0].text}</span
+                      >
+                    </span>
+                    {#if lines.length}<span aria-hidden="true">⌄</span>{/if}
+                  </span>
+                  <CostBenefit {id} impact={{ seat, changes }} />
+                {:else}
+                  <b style:color={colors[actor.color].tone}
+                    >{screen.names[seat]}</b
+                  >
+                  · {notes[0].text}
+                {/if}
               {/snippet}
               {#if lines.length}
                 <details>
@@ -96,14 +121,16 @@
                 </details>
               {:else}{@render summary()}{/if}
               {#each notes.slice(1) as note, i (i)}
-                <div>
-                  {#if notes[i].seat !== note.seat}
-                    <b style:color={colors[v.players[note.seat].color].tone}
-                      >{screen.names[note.seat]}</b
-                    > ·
-                  {/if}
-                  {note.text}
-                </div>
+                {#if !id || note.kind !== 'resource' || note.seat !== seat}
+                  <div>
+                    {#if notes[i].seat !== note.seat}
+                      <b style:color={colors[v.players[note.seat].color].tone}
+                        >{screen.names[note.seat]}</b
+                      > ·
+                    {/if}
+                    {note.text}
+                  </div>
+                {/if}
               {/each}
             </li>
           {:else if lines.length}
@@ -220,14 +247,50 @@
     color: var(--text);
     padding: 3px 0;
   }
-  summary small {
-    color: var(--target);
-    margin-left: 5px;
+  li.action,
+  li.action:has(details) {
+    list-style: none;
+    margin: 6px 0 6px -1.3rem;
+    padding: 8px;
+    border: 1px solid #494752;
+    border-radius: 12px;
+    background: #24242e;
   }
-  summary small[data-kind='Miracle'] {
+  .action summary {
+    display: block;
+    cursor: pointer;
+    padding: 0;
+  }
+  .action summary::-webkit-details-marker {
+    display: none;
+  }
+  .action .line {
+    margin-bottom: 8px;
+  }
+  .action img {
+    object-fit: cover;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+  }
+  .action img.god {
+    border-radius: 50%;
+  }
+  .title {
+    display: block;
+    font: bold 1.08rem var(--title);
+    margin-top: 3px;
+  }
+  .action small {
+    color: var(--target);
+    font: bold 0.68rem var(--body);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .action small[data-kind='Miracle'] {
     color: #93e5e5;
   }
-  summary small[data-kind='Intrigue'] {
+  .action small[data-kind='Intrigue'] {
     color: #dfbaff;
   }
   li:has(details) {

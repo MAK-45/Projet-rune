@@ -34,6 +34,7 @@ export function record(
       highlights: [],
     };
   }
+  const frame = before.stack.at(-1);
   const visited: number[] = [];
   for (const {
     code,
@@ -110,7 +111,12 @@ export function record(
         if (
           entry.resolution &&
           code === 'play' &&
-          before.stack.at(-1)?.kind === 'round'
+          (frame?.kind === 'round' ||
+            (frame?.kind === 'select' &&
+              frame.mode === 'hand' &&
+              frame.source !== 'revealed' &&
+              frame.source.kind === 'play' &&
+              frame.source.card === b))
         )
           entry.resolution.playedCard = true;
         note(
@@ -380,7 +386,6 @@ export function record(
       );
   }
   if (before.contest && !entry.lines.length) {
-    const frame = before.stack.at(-1);
     if (frame?.kind === 'keep')
       entry.lines.push(
         names[frame.actor] +

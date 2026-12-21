@@ -1,3 +1,4 @@
+import type { Change } from './balances';
 import { phaseInfo, type PhaseNotice } from './phases';
 import type { Entry, PlaceNote } from './storage';
 import type { Place, PublicScore } from '../engine/types';
@@ -126,6 +127,7 @@ export function roundSteps(place?: Recap) {
     pass?: number;
     card?: string;
     power?: string;
+    changes: Change[];
     notes: PlaceNote[];
     lines: string[];
   }[] = [];
@@ -143,10 +145,12 @@ export function roundSteps(place?: Recap) {
         pass: r.pass,
         card: r.playedCard ? entry.card : undefined,
         power: r.ability?.id,
+        changes: [],
         notes: [],
         lines: [],
       });
     const step = steps[steps.length - 1];
+    step.changes.push(...(r.changes ?? []));
     step.notes.push(...(r.notes ?? []));
     step.lines.push(...entry.lines);
   }

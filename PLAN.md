@@ -14,6 +14,8 @@
 
 **Choix du Prêtre sur `new_3` depuis `2f74b76`.** La variante A retenue par l’auteur présente les jetons dans la tuile agrandie. Une petite fenêtre demande confirmation si la pose coûte un Fidèle. Voir [le plateau de placement](docs/ui-spec.md#plateau-de-placement) et les contrôles TH15c et TH15d.
 
+**Résolution mobile sur `new_3` depuis `1f60e0f`.** La variante B retenue présente le coût et le bénéfice côte à côte dans la tuile. Voir [la résolution par lieu](docs/ui-spec.md#résolution-par-lieu) et le contrôle TH14c.
+
 ## Mode d'emploi
 
 ☐ à faire ou en attente de validation · ☑ terminé. Chaque ligne est une étape distincte, y compris au sein d'un jalon. Respecter l'ordre du tableau. Pour cocher, consigner sous la ligne la date, le résultat des contrôles et la validation explicite de l'auteur. **Aucune étape suivante avant les tests verts et cette validation.** Un retour impose de corriger et de revérifier la même étape.

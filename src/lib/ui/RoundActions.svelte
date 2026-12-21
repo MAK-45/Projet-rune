@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CostBenefit from './CostBenefit.svelte';
   import Chevron from '@lucide/svelte/icons/chevron-right';
   import Sparkles from '@lucide/svelte/icons/sparkles';
   import Theater from '@lucide/svelte/icons/theater';
@@ -109,12 +110,12 @@
     {@const source = selection.source}
     <div class="context">
       {#if abilities[selection.id]}
-        Pouvoir divin · {abilities[selection.id].cost} · {abilities[
-          selection.id
-        ].text}
+        Pouvoir divin · {abilities[selection.id].name}
+        <CostBenefit id={selection.id} />
       {:else if source !== 'revealed' && source.kind === 'play'}
         {@const card = cardInfo(source.card)}
-        Carte {card.kind} · {card.text}
+        Carte {card.kind} · {card.title}
+        <CostBenefit id={source.card} />
       {:else}{effects[selection.id]}{/if}
       {#if selection.picked.length}
         <p>
@@ -142,10 +143,10 @@
           >
           <strong>{card?.title ?? ability?.name}</strong>
         </span>
-        {#if ability || card?.hint}<small class="cost"
-            >{ability?.cost ?? card?.hint}</small
-          >{/if}
         {#if !pending}<Chevron size={17} />{/if}
+        <div class="columns">
+          <CostBenefit id={d.kind === 'ability' ? d.id : d.card} />
+        </div>
       </div>
     {:else}
       {#if id}<Card {id} />{/if}
@@ -274,8 +275,9 @@
     min-height: 54px;
     border-radius: 10px;
     text-align: left;
-    padding-right: 9px;
-    gap: 9px;
+    padding: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .choice[data-type='Miracle'] {
     --type: #93e5e5;
@@ -288,15 +290,16 @@
     --edge: #785b8d;
   }
   .choice img {
-    width: clamp(48px, 15vw, 72px);
-    height: auto;
-    min-height: 52px;
-    align-self: stretch;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
     object-fit: cover;
-    mask-image: linear-gradient(90deg, black 60%, transparent);
+  }
+  .choice[data-type='Pouvoir divin'] img {
+    border-radius: 50%;
   }
   .choice .fill {
-    padding-block: 5px;
+    min-width: 0;
   }
   .choice strong {
     display: block;
@@ -312,11 +315,8 @@
     text-transform: uppercase;
     color: var(--type);
   }
-  .cost {
-    max-width: 32%;
-    text-align: right;
-    color: var(--text);
-    font-size: 0.8rem;
+  .columns {
+    width: 100%;
   }
   .confirmation {
     display: grid;

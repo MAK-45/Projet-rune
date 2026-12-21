@@ -1,7 +1,8 @@
 <script lang="ts">
+  import CostBenefit from './CostBenefit.svelte';
   import { tick } from 'svelte';
   import Crown from '@lucide/svelte/icons/crown';
-  import Sparkles from '@lucide/svelte/icons/sparkles';
+
   import type { Screen } from './controller';
   import { verdict, type Report } from './resolution';
   import ResultCards from './ResultCards.svelte';
@@ -78,7 +79,13 @@
               <h2>{info.name}</h2>
             </div>
           </div>
-          <div class="price"><Sparkles size={16} /> Coût · {info.cost}</div>
+          <CostBenefit
+            id={notice.id}
+            impact={{
+              seat: notice.seat,
+              changes: notice.entry.resolution?.changes ?? [],
+            }}
+          />
           <p>{info.text}</p>
           {#each notice.entry.resolution?.notes ?? [] as note, i (i)}
             {#if note.text !== info.name}
@@ -181,9 +188,7 @@
   .line {
     gap: 10px;
   }
-  .price {
-    color: var(--gold);
-  }
+
   .avatar {
     border: 2px solid var(--tone);
     flex-shrink: 0;
@@ -215,12 +220,7 @@
     width: 64px;
     height: 64px;
   }
-  .price {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.94rem;
-  }
+
   .impact {
     border-top: 1px solid var(--line);
     padding-top: 8px;
