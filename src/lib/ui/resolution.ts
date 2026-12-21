@@ -1,6 +1,13 @@
 import { phaseInfo, type PhaseNotice } from './phases';
 import type { Entry, PlaceNote } from './storage';
-import type { PublicScore } from '../engine/types';
+import type { Place, PublicScore } from '../engine/types';
+
+export type Placement = {
+  piece: string;
+  at: Place;
+  actor: number;
+  influence: NonNullable<Entry['influence']>;
+};
 
 export type Report = Pick<
   Entry,
@@ -8,6 +15,7 @@ export type Report = Pick<
 > & {
   title: string;
   phase?: PhaseNotice;
+  placement?: Placement;
   notice?:
     | { kind: 'result'; place: Recap }
     | { kind: 'ability'; seat: number; id: string; entry: Entry };
@@ -29,6 +37,7 @@ export function reports(log: Entry[], revision: number) {
       resolution,
       phases,
       opponent,
+      placedPiece,
       actor,
       card,
       influence,
@@ -58,8 +67,14 @@ export function reports(log: Entry[], revision: number) {
         notice: { kind: 'ability', ...resolution.ability, entry: log[i] },
       });
     }
-    if (opponent && !resolution)
+    if (resolution) continue;
+    const placement =
+      placedPiece && at && actor !== undefined && influence
+        ? { piece: placedPiece, at: at as Place, actor, influence }
+        : undefined;
+    if (placement || opponent)
       pages.unshift({
+        placement,
         actor,
         card,
         influence,
@@ -67,7 +82,7 @@ export function reports(log: Entry[], revision: number) {
         turn,
         lines,
         at,
-        title: opponent + ' a joué',
+        title: opponent ? opponent + ' a joué' : 'Dernière pose',
       });
   }
   return pages;

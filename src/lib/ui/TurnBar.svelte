@@ -6,6 +6,7 @@
   import { labels } from './session';
   import { portrait } from './library';
   import { board } from './board';
+  import PlacementBoard from './PlacementBoard.svelte';
   import RoundScreen from './RoundScreen.svelte';
   let {
     screen,
@@ -49,6 +50,8 @@
   >
     {@render actor()}
   </RoundScreen>
+{:else if screen.phase?.kind === 'placement'}
+  <PlacementBoard {screen} />
 {:else}
   <main class="stack">
     {@render actor()}<a class="gold" href={resolve('/')}>Accueil</a>

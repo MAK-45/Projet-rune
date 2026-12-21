@@ -3,19 +3,34 @@
   import type { Tile } from './board';
   let {
     p,
+    placedPiece,
     discs = false,
     total = false,
-  }: { p: Tile['people'][number]; discs?: boolean; total?: boolean } = $props();
+  }: {
+    p: Tile['people'][number];
+    placedPiece?: string;
+    discs?: boolean;
+    total?: boolean;
+  } = $props();
+  // La dernière pose termine l’addition sans changer l’ordre du plateau.
+  let parts = $derived(
+    placedPiece
+      ? p.parts.toSorted(
+          (a, b) => Number(a.id === placedPiece) - Number(b.id === placedPiece),
+        )
+      : p.parts,
+  );
 </script>
 
 <span class="forces" title={p.description}>
-  {#each p.parts as part, i (part.id)}
+  {#each parts as part, i (part.id)}
     <span class="term"
       >{i ? '+' : ''}{#if discs && !part.altar}<Priest
           rune={p.rune}
           color={p.color}
           value={part.force}
           chief={part.chief}
+          placed={part.id === placedPiece}
         />{:else}{part.label}{/if}{#if part.stake}<span
           class="stake"
           aria-label={'Mise des Bas-fonds de ' + part.stake + ' pièces'}
@@ -52,6 +67,10 @@
     align-items: center;
     white-space: nowrap;
     gap: 2px;
+  }
+  .forces:has(:global(.placed)) .term {
+    gap: 5px;
+    margin-right: 3px;
   }
   .stake {
     background: #382411;

@@ -7,6 +7,7 @@
   import type { Cue } from '$lib/ui/storage';
   import ResolutionReport from '$lib/ui/ResolutionReport.svelte';
   import PhaseScreen from '$lib/ui/PhaseScreen.svelte';
+  import PlacementBoard from '$lib/ui/PlacementBoard.svelte';
   import ActionReport from '$lib/ui/ActionReport.svelte';
   import TurnBar from '$lib/ui/TurnBar.svelte';
   import Board from '$lib/ui/Board.svelte';
@@ -41,6 +42,11 @@
   function cover() {
     stopAnimation();
     if (screen) screen = table.cover();
+  }
+
+  function reveal() {
+    if (screen?.view.actor !== undefined)
+      screen = table.reveal(screen.view.actor);
   }
 
   function changeTheme(id: string | null) {
@@ -107,6 +113,15 @@
             names={screen.names}
             next={() => (pages = pages.slice(1))}
           />
+        {:else if pages[0].placement}
+          <PlacementBoard
+            {screen}
+            review={{
+              placement: pages[0].placement,
+              page: pages[0],
+              next: () => (pages = pages.slice(1)),
+            }}
+          />
         {:else if pages[0].notice}
           <ResolutionReport
             notice={pages[0].notice}
@@ -139,13 +154,11 @@
           />
         {/key}{/if}
     {:else if screen.covered}
-      <PassScreen
-        {screen}
-        reveal={() => {
-          if (screen?.view.actor !== undefined)
-            screen = table.reveal(screen.view.actor);
-        }}
-      />
+      {#if screen.phase?.kind === 'placement'}
+        <PlacementBoard {screen} {reveal} />
+      {:else}
+        <PassScreen {screen} {reveal} />
+      {/if}
     {:else}
       {#key screen.view.revision}<Board
           {screen}

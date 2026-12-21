@@ -39,26 +39,28 @@
     selected,
     track,
     choose,
-    resolution,
+    expanded,
+    expandedAt,
   }: {
     screen: Screen;
     tiles: Tile[];
     selected?: Place;
     track?: number;
-    resolution?: Snippet<[Tile]>;
+    expanded?: Snippet<[Tile]>;
+    expandedAt?: Place;
     choose: (at: Place) => void;
   } = $props();
 </script>
 
-<div class={['gallery', { resolving: !!resolution }]}>
+<div class={['gallery', { compact: !!expanded }]}>
   {#each tiles as tile (tile.at)}
     {@const at = tile.at}
-    {@const legal = playable(screen.view, at)}
-    {@const locked = !!tile.placement && !legal}
+    {@const legal = !expanded && playable(screen.view, at)}
+    {@const locked = !expanded && !!tile.placement && !legal}
     {@const Bonus = bonuses[at][0]}
     {@const tracked = tile.people.find((p) => p.seat === track)}
-    {#if resolution && tile.status === 'Actif'}
-      <div class="expanded" data-at={at}>{@render resolution(tile)}</div>
+    {#if expanded && at === expandedAt}
+      <div class="expanded" data-at={at}>{@render expanded(tile)}</div>
     {:else}
       <button
         data-at={at}
@@ -268,7 +270,7 @@
     overflow-wrap: anywhere;
     font-size: 0.77rem;
   }
-  .gallery:not(.resolving) .tile:last-child {
+  .gallery:not(.compact) .tile:last-child {
     grid-column: 1/-1;
     flex-direction: row-reverse;
     align-items: center;
@@ -276,10 +278,10 @@
     padding: 10px 91px 10px 55px;
     min-height: 74px;
   }
-  .gallery:not(.resolving) .tile:last-child:after {
+  .gallery:not(.compact) .tile:last-child:after {
     background: linear-gradient(90deg, #090a10ec, #090a1038 72%, #090a1088);
   }
-  .gallery:not(.resolving) .tile:last-child :is(.number, .gate) {
+  .gallery:not(.compact) .tile:last-child :is(.number, .gate) {
     top: 50%;
     transform: translateY(-50%);
   }
@@ -308,7 +310,7 @@
       right: 7px;
       padding: 0 5px;
     }
-    .gallery:not(.resolving) .tile:last-child {
+    .gallery:not(.compact) .tile:last-child {
       padding: 10px 72px 10px 42px;
       flex-direction: column;
       align-items: stretch;
@@ -334,28 +336,31 @@
     overflow: hidden;
     background: var(--surface);
   }
-  .resolving .tile {
+  .compact:not(:has(.expanded)) .tile:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .compact .tile {
     min-height: 96px;
     padding: 38px 7px 8px;
     gap: 4px;
   }
-  .resolving .tile:nth-child(odd):has(+ .expanded),
-  .resolving:has(.expanded:nth-child(even)) .tile:last-child {
+  .compact .tile:nth-child(odd):has(+ .expanded),
+  .compact:has(.expanded:nth-child(even)) .tile:last-child {
     grid-column: 1/-1;
   }
-  .resolving .bonus {
+  .compact .bonus {
     display: none;
   }
-  .resolving .chip {
+  .compact .chip {
     padding: 2px 4px;
     gap: 5px;
     font-size: 0.8rem;
   }
-  .resolving .forces {
+  .compact .forces {
     flex-direction: column;
     align-items: start;
   }
-  .resolving .name {
+  .compact .name {
     font-weight: bold;
   }
 </style>

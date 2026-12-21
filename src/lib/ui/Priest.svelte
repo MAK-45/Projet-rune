@@ -10,12 +10,14 @@
     value,
     chief = false,
     count = 1,
+    placed = false,
   }: {
     rune: Rune;
     color: Color;
     value: number;
     chief?: boolean;
     count?: number;
+    placed?: boolean;
   } = $props();
   let title = $derived(
     (chief ? 'Patriarche' : 'Prêtre') +
@@ -23,11 +25,12 @@
       deities[rune] +
       ' · force ' +
       value +
-      (count > 1 ? ' ×' + count : ''),
+      (count > 1 ? ' ×' + count : '') +
+      (placed ? ' · Dernière pose' : ''),
   );
 </script>
 
-<span class="disc" role="img" aria-label={title} {title}>
+<span class={['disc', { placed }]} role="img" aria-label={title} {title}>
   <svg viewBox="0 0 100 100" aria-hidden="true">
     <defs>
       <linearGradient {id} x2="1" y2=".35">
@@ -90,6 +93,32 @@
     vertical-align: middle;
     border-radius: 50%;
     box-shadow: 0 2px 4px #0007;
+  }
+  .placed {
+    margin: 4px;
+    box-shadow:
+      0 0 0 1px #211500,
+      0 0 0 3px #ffe5a0,
+      0 0 12px 4px #ffc051b0;
+  }
+  .placed::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 4px #ffcf69;
+    pointer-events: none;
+    animation: glow 1.15s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from {
+      opacity: 0.18;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
   }
   svg {
     width: 100%;

@@ -70,8 +70,13 @@
     {/if}
   </header>
   <div class="city scroll">
-    <GalleryTiles {screen} {tiles} choose={(n) => (inspecting = n)}>
-      {#snippet resolution(tile)}
+    <GalleryTiles
+      {screen}
+      {tiles}
+      expandedAt={screen.view.contest?.at}
+      choose={(n) => (inspecting = n)}
+    >
+      {#snippet expanded(tile)}
         <div {@attach locate}>
           <Contest {screen} {tile} inspect={() => (inspecting = tile.at)} />
           {@render children()}

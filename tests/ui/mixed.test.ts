@@ -83,6 +83,15 @@ it.each([
         const pages = reports(screen.log, revision);
         const entries = screen.log.filter((e) => e.revision > revision);
         expect(entries[0].revision).toBe(revision + 1);
+        const decision = trace.actions[revision].decision;
+        if (decision.kind === 'preach') {
+          expect(pages[0].placement).toMatchObject({
+            actor,
+            at: decision.at,
+            piece: decision.piece,
+          });
+          expect(pages.filter((p) => p.placement)).toHaveLength(1);
+        }
         if (entries[0].resolution) {
           const grouped = recaps(screen.log, entries[0].turn);
           expect(grouped.flatMap((p) => p.entries)).toContain(entries[0]);

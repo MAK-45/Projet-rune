@@ -205,8 +205,14 @@
         <div class="placement">
           <button class="intro" onclick={() => person(actor)}>
             <span class="own">
+              <img
+                class="avatar"
+                style:--tone={colors[self.color].tone}
+                src={portrait(self.rune, screen.theme)}
+                alt={deities[self.rune]}
+              />
               <b class="ellipsis" style:color={colors[self.color].tone}
-                >{colors[self.color].symbol} {screen.names[actor]}</b
+                >{screen.names[actor]}</b
               >
               <span title="Fidèles"><User size={16} /> {self.followers}</span>
               <span title="Pièces"><Coins size={16} /> {self.coins}</span>
@@ -398,6 +404,11 @@
     padding: 12px 6px 6px;
     gap: 12px;
   }
+  .own img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
   .own {
     display: none;
   }
@@ -515,7 +526,7 @@
       grid-column: 2;
     }
     .own {
-      gap: 12px;
+      gap: 7px;
     }
     .pieces {
       padding-top: 10px;

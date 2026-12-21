@@ -55,6 +55,7 @@ export function record(
         const p = before.pieces[b];
         const at = Number(c) as Place;
         entry.actor = p.seat;
+        entry.placedPiece = String(b);
         entry.at = at;
         entry.influence = {
           before: localInfluence(before, p.seat, at).influence,

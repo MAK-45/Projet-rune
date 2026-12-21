@@ -12,6 +12,7 @@ export type PlaceNote = {
   kind: 'move' | 'gain' | 'alms' | 'resource';
 };
 export type Entry = {
+  placedPiece?: string;
   forcedPass?: boolean;
   phases?: PhaseNotice[];
   actor?: number;

@@ -1,4 +1,5 @@
 import { vignette } from '../../src/lib/ui/layouts/atlas';
+import PlacementBoard from '../../src/lib/ui/PlacementBoard.svelte';
 import Board from '../../src/lib/ui/Board.svelte';
 import { label } from '../../src/lib/ui/decisions';
 import PhaseScreen from '../../src/lib/ui/PhaseScreen.svelte';
@@ -272,7 +273,15 @@ it('Les poses successives restent dans la même phase de placement', () => {
   const screen = table.reveal(0)!;
   expect(screen.phase).toMatchObject({ kind: 'placement', actor: 0 });
   const next = table.submit(atAction(screen.view.options, 3, '0:2:a')!)!;
-  expect(reports(next.log, screen.view.revision)).toEqual([]);
+  const pages = reports(next.log, screen.view.revision);
+  expect(pages).toHaveLength(1);
+  expect(pages[0].phase).toBeUndefined();
+  expect(pages[0].placement).toEqual({
+    actor: 0,
+    at: 3,
+    piece: '0:2:a',
+    influence: { before: 0, after: 2 },
+  });
   expect(next.phase).toMatchObject({ kind: 'placement', actor: 1 });
 });
 
@@ -396,3 +405,56 @@ it.each(['', 'P1-08', 'P2-04'])(
     }
   },
 );
+
+it('TH15a · une seule pose signalée parmi des Prêtres identiques, puis la transmission publique', () => {
+  const state = game();
+  place(state, '0:2:b', 3);
+  place(state, '1:2:a', 3);
+  deal(state, 0, 'M1a');
+  deal(state, 1, 'I2a');
+  const { table } = fixture(state);
+  const { view } = table.reveal(0)!;
+  const screen = table.submit(atAction(view.options, 3, '0:2:a')!)!;
+  const [page] = reports(screen.log, view.revision);
+  const placement = page.placement!;
+  expect(placement).toMatchObject({
+    piece: '0:2:a',
+    influence: { before: 2, after: 4 },
+  });
+  const html = render(PlacementBoard, {
+    props: { screen, review: { placement, page, next: () => {} } },
+  }).body;
+  expect(html.match(/data-at="/g)).toHaveLength(13);
+  expect(html.match(/class="disc placed/g)).toHaveLength(1);
+  expect(html).toContain('Dernière pose');
+  expect(html).toContain('Prêtre 2 posé');
+  expect(html).toContain('portrait-fafnir');
+  expect(html).toContain('OK');
+  expect(html).not.toMatch(/M1a|I2a|Je suis|Ma main/);
+  const handoff = render(PlacementBoard, {
+    props: { screen, reveal: () => {} },
+  }).body;
+  expect(handoff).toContain('Je suis Sam');
+  expect(handoff).toContain('Main masquée');
+  expect(handoff).not.toMatch(/M1a|I2a|Dernière pose|disc placed/);
+});
+
+it('TH15b · le Patriarche et le coût de la quatrième pose restent visibles sur le plateau', () => {
+  const state = game();
+  state.players[0].placements = 3;
+  const { table } = fixture(state);
+  const { view } = table.reveal(0)!;
+  const screen = table.submit(atAction(view.options, 2, '0:P')!)!;
+  const pages = reports(screen.log, view.revision);
+  expect(pages).toHaveLength(1);
+  const [page] = pages;
+  const placement = page.placement!;
+  expect(placement.piece).toBe('0:P');
+  const html = render(PlacementBoard, {
+    props: { screen, review: { placement, page, next: () => {} } },
+  }).body;
+  expect(html).toContain('Patriarche posé');
+  expect(html).toContain('Alix · -1 Fidèle');
+  expect(html).toContain('disc placed');
+  expect(reports(screen.log, screen.view.revision)).toEqual([]);
+});

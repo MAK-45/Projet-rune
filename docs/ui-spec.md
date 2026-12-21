@@ -6,13 +6,17 @@ Le [thème unique](themes.md) présente les Prêtres disponibles en jetons de co
 
 Le bandeau du haut situe le tour et la phase. Les ressources publiques des autres cultes restent accessibles en haut sur téléphone. Le bandeau du bas rassemble les commandes du joueur actif. Toucher un lieu permet de consulter son effet et les Prêtres autorisés avec leur influence projetée. Le moteur vérifie le seuil avant la pose. Une pose payante demande confirmation et annonce le nombre de Fidèles restant.
 
-Au démarrage, à la reprise et aux changements de phase, une fenêtre illustrée annonce la prochaine étape. Appuyer sur **OK** pour continuer. Les étapes de célébration, prière et commerce apparaissent selon les choix disponibles. Hors résolution, l’action d’une IA garde un résumé illustré à confirmer. Les animations peuvent être désactivées.
+Au démarrage, à la reprise et aux changements de phase, une fenêtre illustrée annonce la prochaine étape. Appuyer sur **OK** pour continuer. Les étapes de célébration, prière et commerce apparaissent selon les choix disponibles. Hors placement et résolution, l’action d’une IA garde un résumé illustré à confirmer. Les animations peuvent être désactivées.
 
 ## Plateau de placement
 
 Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. Le bandeau du bas rappelle les Prêtres disponibles. Pour prêcher, il faut d’abord toucher le lieu, puis un Prêtre dans sa fiche.
 
 Sur chaque tuile, le pseudo du joueur accompagne ses jetons à sa couleur. Les Prêtres restent séparés, même à force égale. Le total inclut les Autels, les Patriarches et les bonus actifs, par exemple **2 + 1 = 3**. La pile dorée indique le montant de la mise des Bas-fonds à côté du Prêtre qui la porte.
+
+Après **Prêcher**, la tuile du lieu s’agrandit dans le plateau et montre les forces de chaque joueur. Le portrait, le nom de la divinité et le pseudo désignent l’auteur de la pose. Le dernier jeton termine l’addition et porte un halo doré continu jusqu’à **OK**, même en cas d’égalité de force. Le réglage de réduction des animations laisse un anneau lumineux fixe. Le changement d’influence et les éventuels paiements sont visibles sur place. Toucher le tour recentre la tuile. **Réserve** donne accès aux jetons et ressources après le coup.
+
+Les poses des humains et des IA attendent la même confirmation. Pendant la réflexion d’une IA et la transmission à un humain, le plateau reste visible avec le portrait du prochain joueur. Le bouton d’identité donne accès à la main privée uniquement après confirmation par son propriétaire.
 
 ## Résolution par lieu
 
