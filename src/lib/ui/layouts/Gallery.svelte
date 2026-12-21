@@ -220,7 +220,7 @@
             </span>
             <strong>À vous de jouer</strong>
             <small
-              >{screen.names[actor]} · Choisissez un lieu, puis un Prêtre.</small
+              >{screen.names[actor]} · Touchez un lieu, puis un jeton.</small
             >
           </button>
           <div class="line pieces scroll" aria-label="Prêtres disponibles">

@@ -29,11 +29,11 @@
     </p>
     <h3>1 · Prêcher ou prier</h3>
     <p>
-      Touchez un lieu et choisissez un Prêtre. Confirmez si la pose est payante.
-      Votre influence y augmente de sa force. Les trois premières poses sont
-      gratuites, les suivantes coûtent un Fidèle sauf Sauf-conduit. Le seuil du
-      lieu est vérifié avant la pose. Avec 3 Fidèles, vous pouvez poser à
-      l’Académie puis payer 1 Fidèle.
+      Touchez un lieu, choisissez un jeton et touchez « Poser ». Confirmez si la
+      pose est payante. Votre influence y augmente de sa force. Les trois
+      premières poses sont gratuites, les suivantes coûtent un Fidèle sauf
+      Sauf-conduit. Le seuil du lieu est vérifié avant la pose. Avec 3 Fidèles,
+      vous pouvez poser à l’Académie puis payer 1 Fidèle.
     </p>
     <p>
       Pour commencer, tentez les Taudis. Un Fidèle de plus vous ouvre le Port et

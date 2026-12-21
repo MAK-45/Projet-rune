@@ -12,6 +12,8 @@
 
 **Placement mobile sur `new_3` depuis `ec7e141`.** La variante B retenue par l’auteur présente la dernière pose dans la tuile. Un halo continu identifie le nouveau jeton jusqu’à OK. Voir [le plateau de placement](docs/ui-spec.md#plateau-de-placement) et les contrôles TH15a et TH15b.
 
+**Choix du Prêtre sur `new_3` depuis `2f74b76`.** La variante A retenue par l’auteur présente les jetons dans la tuile agrandie. Une petite fenêtre demande confirmation si la pose coûte un Fidèle. Voir [le plateau de placement](docs/ui-spec.md#plateau-de-placement) et les contrôles TH15c et TH15d.
+
 ## Mode d'emploi
 
 ☐ à faire ou en attente de validation · ☑ terminé. Chaque ligne est une étape distincte, y compris au sein d'un jalon. Respecter l'ordre du tableau. Pour cocher, consigner sous la ligne la date, le résultat des contrôles et la validation explicite de l'auteur. **Aucune étape suivante avant les tests verts et cette validation.** Un retour impose de corriger et de revérifier la même étape.

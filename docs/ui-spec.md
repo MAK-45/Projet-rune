@@ -10,11 +10,15 @@ Au démarrage, à la reprise et aux changements de phase, une fenêtre illustré
 
 ## Plateau de placement
 
-Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. Le bandeau du bas rappelle les Prêtres disponibles. Pour prêcher, il faut d’abord toucher le lieu, puis un Prêtre dans sa fiche.
+Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. Le bandeau du bas rappelle les Prêtres disponibles. Toucher un lieu agrandit sa tuile sur le plateau. Toucher un autre lieu déplace la sélection. La croix referme la tuile.
+
+**Choisissez un prêtre** présente chaque jeton disponible dans la couleur du joueur, par force croissante, puis le Patriarche couronné. Le premier jeton est coché par défaut. Changer de jeton actualise l’influence prévue et la position face aux adversaires. La force du Patriarche tient compte du paiement éventuel et de ses bonus. Un lieu inaccessible indique le seuil requis.
+
+**Poser** valide directement une pose gratuite, y compris avec un Sauf-conduit. Si elle coûte un Fidèle, une petite fenêtre rappelle le lieu, le jeton, l’influence prévue, le coût et le nombre de Fidèles restants. **Annuler** ferme la fenêtre sans dépense et garde le jeton coché. **Confirmer** engage la pose. Une éventuelle Dîme en pièces figure dans la prévision.
 
 Sur chaque tuile, le pseudo du joueur accompagne ses jetons à sa couleur. Les Prêtres restent séparés, même à force égale. Le total inclut les Autels, les Patriarches et les bonus actifs, par exemple **2 + 1 = 3**. La pile dorée indique le montant de la mise des Bas-fonds à côté du Prêtre qui la porte.
 
-Après **Prêcher**, la tuile du lieu s’agrandit dans le plateau et montre les forces de chaque joueur. Le portrait, le nom de la divinité et le pseudo désignent l’auteur de la pose. Le dernier jeton termine l’addition et porte un halo doré continu jusqu’à **OK**, même en cas d’égalité de force. Le réglage de réduction des animations laisse un anneau lumineux fixe. Le changement d’influence et les éventuels paiements sont visibles sur place. Toucher le tour recentre la tuile. **Réserve** donne accès aux jetons et ressources après le coup.
+Après la pose, la tuile reste agrandie et montre les forces de chaque joueur. Le portrait, le nom de la divinité et le pseudo désignent l’auteur de la pose. Le dernier jeton termine l’addition et porte un halo doré continu jusqu’à **OK**, même en cas d’égalité de force. Le réglage de réduction des animations laisse un anneau lumineux fixe. Le changement d’influence et les éventuels paiements sont visibles sur place. Toucher le tour recentre la tuile. **Réserve** donne accès aux jetons et ressources après le coup.
 
 Les poses des humains et des IA attendent la même confirmation. Pendant la réflexion d’une IA et la transmission à un humain, le plateau reste visible avec le portrait du prochain joueur. Le bouton d’identité donne accès à la main privée uniquement après confirmation par son propriétaire.
 

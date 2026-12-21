@@ -8,13 +8,19 @@ import { render } from 'svelte/server';
 import PlaceSheet from '../../src/lib/ui/PlaceSheet.svelte';
 import { recaps, reports } from '../../src/lib/ui/resolution';
 import { expect, it } from 'vitest';
-import { Table } from '../../src/lib/ui/controller';
+import type { Place } from '../../src/lib/engine/types';
+import { Table, type Screen } from '../../src/lib/ui/controller';
 import { setup } from '../engine/ability-fixtures';
 import { deal } from '../engine/card-fixtures';
 import { game, place, grant } from '../engine/fixtures';
 import { fixture, memory } from './fixtures';
 import { key } from '../../src/lib/ui/storage';
-import { atAction, board, projection } from '../../src/lib/ui/board';
+import {
+  atAction,
+  board,
+  placementChoices,
+  projection,
+} from '../../src/lib/ui/board';
 
 it('UI02 confirme une seule pose, masque la main en passant et refuse la décision périmée', () => {
   const s = game();
@@ -194,7 +200,9 @@ it('TH05 le Port montre 2 contre 1 sans débiter le tarif de son effet', () => {
   expect(projection(screen.view, target)).toEqual({
     from: 0,
     to: 2,
+    force: 2,
     lead: true,
+    tied: false,
     followers: 3,
     paid: 0,
     tithe: 0,
@@ -202,6 +210,76 @@ it('TH05 le Port montre 2 contre 1 sans débiter le tarif de son effet', () => {
   expect(table.read()).toEqual(screen);
   expect(screen.view.players[0].coins).toBe(5);
 });
+
+function renderChoice(screen: Screen, at: Place) {
+  return render(PlacementBoard, {
+    props: {
+      screen,
+      choice: { at, choose: () => {}, close: () => {}, submit: () => {} },
+    },
+  }).body;
+}
+
+it('TH15c la tuile conserve le plateau et propose les jetons légaux avec leur influence', () => {
+  const s = game();
+  s.players[0].followers = 3;
+  place(s, '1:2:a', 9);
+  deal(s, 0, 'M1a');
+  const { table } = fixture(s);
+  const screen = table.reveal(0)!;
+  const choices = placementChoices(screen.view, 9);
+  expect(choices.map((c) => c.piece)).toEqual([
+    '0:1:a',
+    '0:2:a',
+    '0:3:a',
+    '0:P',
+  ]);
+  expect(choices[0].impact).toMatchObject({ lead: false, tied: false });
+  expect(choices[1].impact).toMatchObject({ lead: true, tied: true });
+  expect(choices[2].impact).toMatchObject({ lead: true, tied: false });
+  const html = renderChoice(screen, 9);
+  expect(html.match(/data-at="/g)).toHaveLength(13);
+  expect(html).toContain('Choisissez un prêtre');
+  expect(html).toContain('Prêtre 1 · Influence 0 → 1');
+  expect(html).toContain('portrait-fafnir');
+  expect(html).toContain('Patriarche');
+  expect(html).not.toContain('M1a');
+  expect(placementChoices(screen.view, 12)).toEqual([]);
+  const locked = renderChoice(screen, 12);
+  expect(locked).not.toContain('Choisissez un prêtre');
+  expect(locked).toContain('3 Fidèles sur 7 requis');
+  expect(table.read()).toEqual(screen);
+});
+
+it.each([
+  { pass: false, paid: 1, force: 2 },
+  { pass: true, paid: 0, force: 4 },
+])(
+  'TH15d la quatrième pose du Patriarche coûte $paid Fidèle avec Sauf-conduit = $pass',
+  ({ pass, paid, force }) => {
+    const s = game();
+    s.players[0].placements = 3;
+    s.players[0].followers = 3;
+    if (pass) grant(s, 0, 'P2-04');
+    const { table } = fixture(s);
+    const screen = table.reveal(0)!;
+    const chief = placementChoices(screen.view, 8).find((c) => c.chief)!;
+    expect(chief.impact).toMatchObject({
+      from: 0,
+      to: force,
+      paid,
+      force,
+      followers: 3 - paid,
+    });
+    const html = renderChoice(screen, 8);
+    expect(html).toContain(pass ? 'gratuite' : '−1 Fidèle');
+    expect(html).not.toContain('<dialog');
+    expect(table.read()).toEqual(screen);
+    const next = table.submit(chief.action)!;
+    expect(next.view.players[0].followers).toBe(3 - paid);
+    expect(next.log.at(-1)?.influence).toEqual({ before: 0, after: force });
+  },
+);
 
 it('la fiche du lieu propose les Prêtres autorisés et annonce la pose payante', () => {
   const state = game();

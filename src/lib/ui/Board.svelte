@@ -12,7 +12,7 @@
   import User from '@lucide/svelte/icons/user';
   import Coins from '@lucide/svelte/icons/coins';
   import Users from '@lucide/svelte/icons/users';
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import type { Screen } from './controller';
   import type { Action } from '../engine';
   import type { Place } from '../engine/types';
@@ -28,6 +28,7 @@
   import { effects } from './descriptions';
   import { data, placeArt, portrait, where } from './library';
   import { colors } from './setup';
+  import PlacementBoard from './PlacementBoard.svelte';
   import RoundActions from './RoundActions.svelte';
   import RoundScreen from './RoundScreen.svelte';
   import ActionDock from './ActionDock.svelte';
@@ -101,13 +102,23 @@
   function choose(n: Place) {
     if (v.window === 'intention') {
       selected = n;
-      panel = 'place';
+      panel = gallery ? null : 'place';
       return;
     }
     if (at === n || !atAction(v.options, n)) {
       inspecting = n;
     }
     if (atAction(v.options, n)) selected = n;
+  }
+  async function closePlacement() {
+    const previous = selected;
+    selected = undefined;
+    await tick();
+    const tile = document.querySelector<HTMLElement>(
+      `.game button[data-at="${previous}"]`,
+    );
+    tile?.focus({ preventScroll: true });
+    tile?.scrollIntoView({ block: 'center' });
   }
   function ask(a: Action) {
     if (
@@ -147,6 +158,11 @@
   <RoundScreen {screen} {tiles} open={(name) => (panel = name)}>
     <RoundActions {screen} {submit} />
   </RoundScreen>
+{:else if gallery && v.window === 'intention' && selected}
+  <PlacementBoard
+    {screen}
+    choice={{ at: selected, choose, close: closePlacement, submit }}
+  />
 {:else if gallery}
   <Gallery
     {screen}

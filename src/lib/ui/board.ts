@@ -2,7 +2,7 @@ import { placementTerms } from '../engine/intention';
 import type { Action, View } from '../engine';
 import type { Place, Seat } from '../engine/types';
 import { position, preview, previewOptions, ranking } from '../engine/preview';
-import { localInfluence } from '../engine/influence';
+import { localInfluence, patriarchStrength } from '../engine/influence';
 import { cards, locations, where } from './library';
 import { colors } from './setup';
 import type { Entry } from './storage';
@@ -102,28 +102,54 @@ export type Tile = ReturnType<typeof board>[number];
 export function projection(view: View, action: Action) {
   if (
     action.decision.kind !== 'preach' ||
-    view.actor === undefined ||
+    view.actor !== action.actor ||
     action.revision !== view.revision
   )
     return;
   const {
     actor,
-    decision: { at },
+    decision: { at, piece },
   } = action;
   const s = position(view, actor);
   const op = previewOptions(s, actor)[view.options.indexOf(action)];
   if (!op) return;
   const next = preview(s, op);
   const rankingAfter = ranking(next, at);
+  const value = next.pieces[piece].value;
+  const to = rankingAfter.influence[actor];
+  const winner = rankingAfter.winner;
   return {
     from: localInfluence(s, actor, at).influence,
-    to: rankingAfter.influence[actor],
-    lead: rankingAfter.winner === actor,
+    to,
+    force: value === 'patriarch' ? patriarchStrength(next, actor) : value,
+    lead: winner === actor,
+    tied:
+      winner !== null &&
+      rankingAfter.influence[winner] === to &&
+      rankingAfter.eligible.some(
+        (seat) => seat !== actor && rankingAfter.influence[seat] === to,
+      ),
     followers: next.players[actor].followers,
     paid: s.players[actor].followers - next.players[actor].followers,
     tithe: s.players[actor].coins - next.players[actor].coins,
   };
 }
+export function placementChoices(view: View, at: Place) {
+  return view.options
+    .flatMap((action) => {
+      const d = action.decision;
+      if (d.kind !== 'preach' || d.at !== at) return [];
+      const impact = projection(view, action);
+      if (!impact) return [];
+      const chief = view.pieces[d.piece].value === 'patriarch';
+      return [{ action, piece: d.piece, chief, impact }];
+    })
+    .sort(
+      (a, b) =>
+        Number(a.chief) - Number(b.chief) || a.impact.force - b.impact.force,
+    );
+}
+
 export function playable(view: View, at: Place) {
   return (
     !!atAction(view.options, at) ||

@@ -4,8 +4,14 @@
   let {
     title,
     close,
+    compact = false,
     children,
-  }: { title: string; close: () => void; children: Snippet } = $props();
+  }: {
+    compact?: boolean;
+    title: string;
+    close: () => void;
+    children: Snippet;
+  } = $props();
   function open(dialog: HTMLDialogElement) {
     const previous = document.activeElement;
     dialog.showModal();
@@ -18,6 +24,7 @@
 </script>
 
 <dialog
+  class={{ compact }}
   {@attach open}
   aria-label={title}
   oncancel={(e) => {
@@ -72,5 +79,18 @@
       width: 100%;
       border-radius: 18px 18px 0 0;
     }
+  }
+  dialog.compact {
+    margin: auto;
+    width: min(348px, calc(100vw - 32px));
+    border-radius: 14px;
+    border-color: var(--target);
+  }
+  dialog.compact::backdrop {
+    background: #07081194;
+    backdrop-filter: none;
+  }
+  .compact .content {
+    padding: 12px 14px 14px;
   }
 </style>

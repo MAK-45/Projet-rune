@@ -193,6 +193,7 @@ it.each(['cite'])(
       for (const label of ['Prêtres', 'Fidèles', 'Foules', 'Pièces'])
         expect(part).toContain(label);
     expect(dock).not.toContain('aria-label="Prêtre de force');
-    expect(dock).toContain('Choisissez un lieu');
+    expect(dock).toContain('Touchez un lieu, puis un jeton.');
+    expect(body).not.toContain('Choisissez un prêtre');
   },
 );

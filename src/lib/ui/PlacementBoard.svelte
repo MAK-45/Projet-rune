@@ -1,6 +1,11 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { resolve } from '$app/paths';
+  import PriestChoice from './PriestChoice.svelte';
+  import { effects } from './descriptions';
+  import X from '@lucide/svelte/icons/x';
+  import Info from '@lucide/svelte/icons/info';
+  import type { Action } from '../engine';
   import Arrow from '@lucide/svelte/icons/arrow-right';
   import Locate from '@lucide/svelte/icons/locate-fixed';
   import Sparkle from '@lucide/svelte/icons/sparkle';
@@ -19,10 +24,17 @@
 
   let {
     screen,
+    choice,
     review,
     reveal,
   }: {
     screen: Screen;
+    choice?: {
+      at: Place;
+      choose: (at: Place) => void;
+      close: () => void;
+      submit: (action: Action) => void;
+    };
     review?: { placement: Placement; page: Report; next: () => void };
     reveal?: () => void;
   } = $props();
@@ -42,7 +54,13 @@
   let reserveOpen = $state(false);
   let active: HTMLElement;
   function center() {
-    active.scrollIntoView({ block: 'center' });
+    const city = active.closest('.city');
+    if (!city) return;
+    const space = city.clientHeight - active.offsetHeight;
+    city.scrollTop +=
+      active.getBoundingClientRect().top -
+      city.getBoundingClientRect().top -
+      Math.max(10, space / 2);
   }
   function locate(node: HTMLElement) {
     active = node;
@@ -62,7 +80,7 @@
       <span
         >{token.value === 'patriarch' ? 'Patriarche' : 'Prêtre ' + token.value} posé</span
       >
-    {:else}
+    {:else if !choice}
       <small>{reveal ? 'Main masquée' : 'Choix en cours…'}</small>
     {/if}
   </div>
@@ -70,12 +88,16 @@
 
 <main style:--tone={colors[player.color].tone}>
   <header class="line">
-    {#if review}
+    {#if review || choice}
       <button
         class="fill"
         onclick={center}
-        aria-label="Revenir à la dernière pose"
-        >Tour {review.page.turn} · Placement <Locate size={17} /></button
+        aria-label={choice
+          ? 'Revenir au lieu choisi'
+          : 'Revenir à la dernière pose'}
+        >Tour {review?.page.turn ?? v.turn} · Placement <Locate
+          size={17}
+        /></button
       >
     {:else}
       <b class="fill">Tour {v.turn} · Placement</b>
@@ -84,7 +106,7 @@
     <a class="gold" href={resolve('/')}>Accueil</a>
   </header>
   {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
-  {#if !review}
+  {#if !review && !choice}
     <div class="actor line" aria-live="polite">
       {@render identity()}
       {#if reveal}
@@ -100,49 +122,91 @@
     <GalleryTiles
       {screen}
       {tiles}
-      expandedAt={review?.placement.at}
-      choose={(at) => (inspecting = at)}
+      selected={choice?.at}
+      expandedAt={choice?.at ?? review?.placement.at}
+      choose={choice?.choose ?? ((at) => (inspecting = at))}
     >
       {#snippet expanded(tile)}
-        {#if review}
-          {@const { piece, influence } = review.placement}
-          <section {@attach locate} aria-live="polite">
-            <button
-              class="hero line full"
-              onclick={() => (inspecting = tile.at)}
-              style:--picture={'url(' + placeArt(tile.at, screen.theme) + ')'}
-            >
-              <b class="number">{tile.at}</b>
-              <h1 class="fill">{where(tile.at)}</h1>
-              <span class="badge"
-                ><Sparkle size={13} fill="currentColor" /> Dernière pose</span
+        {#if review || choice}
+          <section {@attach locate}>
+            {#if choice}
+              <div
+                class="hero picking"
+                style:--picture={'url(' + placeArt(tile.at, screen.theme) + ')'}
               >
-            </button>
+                <div class="line">
+                  <button
+                    class="line fill details"
+                    aria-label={'Détails du lieu · ' + where(tile.at)}
+                    onclick={() => (inspecting = tile.at)}
+                  >
+                    <b class="number">{tile.at}</b>
+                    <h1>{where(tile.at)}</h1>
+                    <Info size={16} />
+                  </button>
+                  <button
+                    class="close"
+                    aria-label="Fermer la tuile"
+                    onclick={choice.close}><X size={19} /></button
+                  >
+                </div>
+                <p>{effects['L' + tile.at]}</p>
+              </div>
+            {:else}
+              <button
+                class="hero line full"
+                onclick={() => (inspecting = tile.at)}
+                style:--picture={'url(' + placeArt(tile.at, screen.theme) + ')'}
+              >
+                <b class="number">{tile.at}</b>
+                <h1 class="fill">{where(tile.at)}</h1>
+                <span class="badge"
+                  ><Sparkle size={13} fill="currentColor" /> Dernière pose</span
+                >
+              </button>
+            {/if}
             <div class="roster">
               {#each tile.people as p (p.seat)}
                 <div class="line row" style:--color={p.tone}>
                   <div class="fill line wrap">
                     <b>{p.name}</b>
-                    {#if p.seat === actor}<small
-                        >Influence {influence.before} → {influence.after}</small
-                      >{/if}
+                    {#if choice}
+                      <small>{v.players[p.seat].power} PD</small>
+                    {:else if review && p.seat === actor}
+                      <small
+                        >Influence {review.placement.influence.before} → {review
+                          .placement.influence.after}</small
+                      >
+                    {/if}
                   </div>
                   <div class="pieces">
-                    <Forces {p} discs placedPiece={piece} />
+                    <Forces {p} discs placedPiece={review?.placement.piece} />
                   </div>
                   <span class="muted">=</span><strong>{p.influence}</strong>
                 </div>
+              {:else}
+                <small class="cost">Aucune présence ici.</small>
               {/each}
-              {#each review.page.lines.slice(1) as line, i (i + line)}<small
+              {#each review?.page.lines.slice(1) ?? [] as line, i (i + line)}<small
                   class="cost">{line}</small
                 >{/each}
             </div>
-            <div class="line actor">
-              {@render identity()}
-              <button class="primary" onclick={review.next}
-                >OK <Arrow size={17} /></button
-              >
-            </div>
+            {#if choice}
+              <PriestChoice
+                {screen}
+                {tile}
+                {identity}
+                submit={choice.submit}
+                close={choice.close}
+              />
+            {:else if review}
+              <div class="line actor" aria-live="polite">
+                {@render identity()}
+                <button class="primary" onclick={review.next}
+                  >OK <Arrow size={17} /></button
+                >
+              </div>
+            {/if}
           </section>
         {/if}
       {/snippet}
@@ -203,6 +267,28 @@
     min-height: 70px;
     text-align: left;
     padding: 9px 11px;
+  }
+  .picking {
+    padding-block: 3px 9px;
+    text-shadow: 0 1px 5px #000;
+  }
+  .picking p {
+    font-size: 0.83rem;
+  }
+  .details {
+    justify-content: start;
+    text-align: left;
+  }
+  .close {
+    margin-right: -7px;
+  }
+  .close :global(svg) {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border: 1px solid #b2a693ab;
+    background: #100e16db;
+    border-radius: 50%;
   }
   .hero h1 {
     font: bold 1.45rem var(--title);
@@ -274,17 +360,17 @@
     border-top: 1px solid #705f47;
     font-size: 0.85rem;
   }
-  .actor .avatar {
+  .avatar {
     width: 44px;
     height: 44px;
     flex: none;
     object-position: center 30%;
   }
-  .actor h2 {
+  h2 {
     font: bold 1.22rem var(--title);
     margin: 1px 0;
   }
-  .actor b,
+  h2 b,
   .eyebrow {
     color: var(--tone);
   }
@@ -314,14 +400,14 @@
       padding-inline: 9px;
       gap: 8px;
     }
-    .actor h2 {
+    h2 {
       font-size: 1.07rem;
     }
     .actor .primary {
       padding: 7px 10px;
       gap: 4px;
     }
-    .actor .avatar {
+    .avatar {
       height: 39px;
       width: 39px;
     }

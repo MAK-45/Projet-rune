@@ -55,8 +55,9 @@
 <div class={['gallery', { compact: !!expanded }]}>
   {#each tiles as tile (tile.at)}
     {@const at = tile.at}
-    {@const legal = !expanded && playable(screen.view, at)}
-    {@const locked = !expanded && !!tile.placement && !legal}
+    {@const interactive = !expanded || selected !== undefined}
+    {@const legal = interactive && playable(screen.view, at)}
+    {@const locked = interactive && !!tile.placement && !legal}
     {@const Bonus = bonuses[at][0]}
     {@const tracked = tile.people.find((p) => p.seat === track)}
     {#if expanded && at === expandedAt}
