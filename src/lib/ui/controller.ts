@@ -222,6 +222,12 @@ export class Table {
     const { state, events } = engine.transition(save.state, action);
     const { entry, visited } = record(save.state, state, events, save.names);
     if (automatic && action.decision.kind === 'pass') entry.forcedPass = true;
+    const kind = action.decision.kind;
+    if (kind === 'pray' || save.state.stack.some((f) => f.kind === 'trade')) {
+      entry.commerce =
+        kind === 'pray' ? 'start' : kind === 'endTrade' ? 'end' : 'step';
+      entry.actor = action.actor;
+    }
     const phases = phaseChanges(save.state, state);
     if (phases.length) entry.phases = phases;
     const participant = seats?.[action.actor];
@@ -272,6 +278,8 @@ export class Table {
     while (this.#save && !this.#save.state.outcome) {
       const options = engine.getLegalActions(this.#save.state);
       if (options.length !== 1) break;
+      // Même sans achat possible, laisser le joueur consulter le marché.
+      if (options[0].decision.kind === 'endTrade' && !this.#bot()) break;
       if (++count > 1000) throw new Error('Trop de décisions automatiques');
       this.#step(options[0], this.#save.participants, true);
     }

@@ -194,11 +194,18 @@ export function task(v: View, names: string[]) {
     if (field === 'piece' && f.id === 'N3')
       return prefix + (f.picked.length - 2) + ' Prêtres choisis (4 min.)';
     if (field === 'piece' && f.id === 'MARS2' && f.picked.length)
-      return prefix + 'Rendez un jeton';
+      return prefix + 'Rendez un autre Prêtre ordinaire à la réserve';
+    if (
+      field === 'piece' &&
+      abilities[f.id] &&
+      !f.picked.length &&
+      /^(Immobiliser|Rendre)/.test(abilities[f.id].cost)
+    )
+      return prefix + abilities[f.id].cost;
     return (
       prefix +
       {
-        piece: 'Choisissez une pièce de jeu',
+        piece: 'Choisissez un Prêtre',
         place: 'Choisissez la destination',
         variant: 'Choisissez le gain',
         amount: 'Choisissez le montant',

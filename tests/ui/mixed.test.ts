@@ -103,6 +103,15 @@ it.each([
               .filter((e) => e.resolution?.finished)
               .map((e) => e.resolution!.at),
           );
+        } else if (entries[0].commerce) {
+          expect(
+            pages.filter((p) => p.title === 'Bilan du commerce'),
+          ).toHaveLength(entries.filter((e) => e.commerce === 'end').length);
+          expect(
+            pages.some(
+              (p) => p.phase?.kind === 'trade' || p.phase?.kind === 'prayer',
+            ),
+          ).toBe(false);
         } else {
           expect(pages[0].title).toBe(screen.names[actor!] + ' a joué');
           expect(pages[0].lines).toEqual(entries[0].lines);
@@ -111,7 +120,7 @@ it.each([
           pages.filter((p) => p.title.endsWith(' a joué')).map((p) => p.lines),
         ).toEqual(
           entries
-            .filter((e) => e.opponent && !e.resolution)
+            .filter((e) => e.opponent && !e.resolution && !e.commerce)
             .map((e) => e.lines),
         );
         expect(() => table.playBot(turn)).toThrow();

@@ -8,7 +8,7 @@ export const labels = {
   coins: 'Pièces',
   followers: 'Fidèles',
   cards: 'Cartes',
-  ready: 'Prêtres prêts',
+  ready: 'Prêtres disponibles',
   altars: 'Autels',
   crowds: 'Foules',
   invocations: 'Invocations',

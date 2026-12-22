@@ -1,5 +1,6 @@
 <script lang="ts">
-  import Reserve from './Reserve.svelte';
+  import { explanations } from './resolution';
+  import ResultPriests from './ResultPriests.svelte';
   import Crown from '@lucide/svelte/icons/crown';
   import { playerBalances } from './balances';
   import { colors } from './setup';
@@ -12,6 +13,7 @@
     screen,
     theme,
   }: { place: Recap; screen: Screen; theme: Screen['theme'] } = $props();
+
   let totals = $derived(place.entries.at(-1)?.resolution?.totals);
   let score = $derived(place.score);
   let rows = $derived(playerBalances(place.entries));
@@ -23,9 +25,8 @@
       {@const player = screen.view.players[seat]}
       {@const winner = seat === score?.winner}
       {@const standing = score?.standings.find((s) => s.seat === seat)}
-      {@const notes = place.notes.filter(
-        (n) => n.seat === seat && n.kind !== 'resource',
-      )}
+      {@const facts = explanations(place, seat)}
+      {@const snapshot = totals?.[seat]?.reserve}
       <article class={{ won: winner }} style:--tone={colors[player.color].tone}>
         <div class="line">
           <img class="avatar" alt="" src={portrait(player.rune, theme)} />
@@ -41,9 +42,16 @@
           </div>
           {#if winner}<Crown size={22} aria-label="Vainqueur" role="img" />{/if}
         </div>
+        {#if snapshot}<ResultPriests
+            name={screen.names[seat]}
+            {snapshot}
+            {seat}
+            {player}
+            {place}
+          />{/if}
         <dl>
           {#each stats as stat (stat.key)}
-            {#if stat.key !== 'supremacy' || stat.value || stat.loss || stat.gain}
+            {#if stat.key !== 'ready'}
               <div class={{ changed: !!(stat.gain || stat.loss) }}>
                 <dt>{stat.label}</dt>
                 <dd>
@@ -55,15 +63,13 @@
             {/if}
           {/each}
         </dl>
-        {#if totals?.[seat]?.reserve}<Reserve
-            {screen}
-            {seat}
-            snapshot={totals[seat].reserve}
-            size={31}
-          />{/if}
-        {#if notes.length}<p>
-            {notes.map((n) => n.text).join(' · ')}
-          </p>{/if}
+        <div class="facts">
+          {#each facts as fact, i (i)}
+            <div class:reward={fact.label === 'Récompense du lieu'}>
+              <strong>{fact.label}</strong> · {fact.text}
+            </div>
+          {:else}<small>Aucun changement</small>{/each}
+        </div>
       </article>
     {/each}
   </div>
@@ -87,6 +93,37 @@
   }
   .profiles article.won {
     border-color: var(--gold);
+    animation: halo 1.65s ease-in-out infinite;
+  }
+  @keyframes halo {
+    0%,
+    100% {
+      box-shadow: 0 0 2px #ffcd6722;
+    }
+    50% {
+      box-shadow:
+        0 0 11px #ffcd6799,
+        inset 0 0 15px #ffcd6744;
+    }
+  }
+  .facts {
+    display: grid;
+    gap: 5px;
+    margin: 9px 0;
+    font-size: 0.92rem;
+  }
+  .facts div {
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: #ffffff09;
+    color: var(--muted);
+  }
+  .facts strong {
+    color: var(--gold);
+  }
+  .facts .reward {
+    color: #92efc7;
+    background: #173b33;
   }
   .line {
     gap: 10px;
@@ -101,14 +138,17 @@
     color: var(--tone);
     font-size: 1.16rem;
   }
-  .won :global(svg) {
+  .won > .line :global(svg) {
     color: var(--gold);
   }
   dl {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 5px;
     margin: 9px 0 0;
+  }
+  dl div:last-child {
+    grid-column: span 2;
   }
   dl div {
     background: color-mix(in srgb, var(--text) 4%, transparent);
@@ -141,10 +181,6 @@
   }
   .changed {
     box-shadow: inset 0 0 0 1px var(--border);
-  }
-  article p {
-    margin: 8px 0 0;
-    font-size: 0.87rem;
   }
   @container (max-width: 740px) {
     .profiles {

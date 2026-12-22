@@ -1,6 +1,6 @@
 import { movement } from './balances';
 import type { Place } from '../engine/types';
-import { localInfluence } from '../engine/influence';
+import { localInfluence, patriarchStrength } from '../engine/influence';
 import { eventsFor, type EventRecord, type GameState } from '../engine';
 import { abilities, effects } from './descriptions';
 import { where, cardInfo } from './library';
@@ -35,13 +35,20 @@ export function record(
     };
   }
   const frame = before.stack.at(-1);
+  if (entry.resolution && frame?.kind === 'keep')
+    entry.resolution.effectSeat = frame.actor;
   const visited: number[] = [];
   for (const {
     code,
     score,
-    values: [a, b, c],
+    values: [a, b, c, price],
   } of eventsFor(events, null)) {
     const who = names[Number(a)];
+    if (
+      entry.resolution &&
+      ['placeEffect', 'stake', 'collision'].includes(code)
+    )
+      entry.resolution.effectSeat = Number(a);
     let text = '';
     if (
       ['placeEffect', 'stake', 'collision'].includes(code) &&
@@ -90,6 +97,7 @@ export function record(
         text = who + ' renonce au bénéfice de Prière.';
         break;
       case 'endTrade':
+        entry.tradeBalance = after.players[Number(a)].coins;
         text = who + ' termine son commerce.';
         break;
       case 'celebrate':
@@ -99,9 +107,17 @@ export function record(
         text = who + ' conserve son tour.';
         break;
       case 'sell':
+        entry.transaction = who + ' vend une Intrigue · +' + b + ' pièces';
         text = who + ' vend une Intrigue pour ' + b + ' pièces.';
         break;
       case 'buy':
+        entry.transaction =
+          who +
+          ' achète ' +
+          cardInfo(String(c)).title +
+          ' · −' +
+          price +
+          ' pièces';
         entry.card = String(c);
         text = who + ' achète ' + cardInfo(String(c)).title;
         entry.cues.push({ kind: 'card', title: text, card: entry.card });
@@ -327,6 +343,31 @@ export function record(
     const token = after.pieces[id].value;
     const priest =
       token === 'patriarch' ? 'son Patriarche' : 'un Prêtre de force ' + token;
+    if (
+      entry.resolution &&
+      (prev.kind === 'ready') !== (zone.kind === 'ready')
+    ) {
+      const ready = zone.kind === 'ready';
+      const other = ready ? prev : zone;
+      let label = ready ? 'Reçu de la réserve' : 'Remis en réserve';
+      if (other.kind === 'board')
+        label = (ready ? 'Retour du lieu · ' : 'Pose · ') + where(other.at);
+      if (other.kind === 'ritual')
+        label = ready ? 'Fin du rituel' : 'Rituel jusqu’à la fin du tour';
+      if (other.kind === 'altar') label = 'Construction d’un Autel';
+      const chief = token === 'patriarch';
+      const value = chief
+        ? patriarchStrength(ready ? after : before, seat)
+        : token;
+      (entry.resolution.movements ??= []).push({
+        id,
+        seat,
+        ready,
+        chief,
+        value,
+        label,
+      });
+    }
     if (zone.kind === 'altar' && prev.kind !== 'altar')
       note(seat, 'Autel · ' + where(zone.at), 'gain');
     if (prev.kind === 'altar' && zone.kind !== 'altar')

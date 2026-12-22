@@ -555,3 +555,59 @@ it('TH14c · Gain affiche le choix résolu et conserve le secret des autres cart
   ).toBe('+7 Pièces');
   expect(JSON.stringify(step)).not.toContain('I2a');
 });
+
+it('Distingue la récompense, la défaite et le retour des Prêtres', () => {
+  const state = round();
+  place(state, '1:1:a');
+  const { place: recap } = play(state, pass, pass, take);
+  const { table } = fixture(state);
+  const screen = table.read()!;
+  const html = render(ResolutionReport, {
+    props: {
+      screen,
+      theme: screen.theme,
+      notice: { kind: 'result', place: recap },
+      next: noop,
+    },
+  }).body;
+  expect(html).toContain('Récompense du lieu');
+  expect(html.replace(/<[^>]*>/g, '')).toContain('Défaite · Aumône +2 pièces');
+  expect(html).toContain('Retour du lieu');
+});
+
+it('Les pouvoirs expliquent les sacrifices et les rituels', () => {
+  expect(Object.keys(abilities)).toHaveLength(32);
+  for (const { text, cost } of Object.values(abilities))
+    expect(cost + text).not.toMatch(/jeton|[≥≤]/i);
+  expect(abilities.MARS2.cost).toContain('force 3 ou plus');
+  expect(abilities.MARS2.cost).toContain('fin du tour');
+  expect(abilities.MARS2.text).toContain('3 autres Prêtres ordinaires');
+});
+
+it('B1 · un sacrifice et un retour restent distincts à solde constant', () => {
+  const initial = round();
+  const source = Object.keys(initial.pieces).find(
+    (id) =>
+      initial.pieces[id].seat === 0 &&
+      initial.pieces[id].zone.kind === 'ready' &&
+      initial.pieces[id].value !== 'patriarch',
+  )!;
+  const next = structuredClone(initial);
+  next.pieces[source].zone = { kind: 'stock' };
+  next.pieces['0:1:a'].zone = { kind: 'ready' };
+  next.contest = null;
+  const entry = record(initial, next, [], names).entry;
+  const screen = fixture(initial).table.read()!;
+  const html = render(ResolutionReport, {
+    props: {
+      screen,
+      theme: screen.theme,
+      notice: { kind: 'result', place: recaps([entry], initial.turn)[0] },
+      next: noop,
+    },
+  }).body;
+  expect(html).toContain('Prêtres disponibles');
+  expect(html).toContain('De retour');
+  expect(html).toContain('Indisponible');
+  expect(html).not.toContain('Prêtres prêts');
+});

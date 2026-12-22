@@ -6,6 +6,7 @@
   import type { Action } from '$lib/engine';
   import type { Cue } from '$lib/ui/storage';
   import ResolutionReport from '$lib/ui/ResolutionReport.svelte';
+  import Market from '$lib/ui/Market.svelte';
   import PhaseScreen from '$lib/ui/PhaseScreen.svelte';
   import PlacementBoard from '$lib/ui/PlacementBoard.svelte';
   import ActionReport from '$lib/ui/ActionReport.svelte';
@@ -62,9 +63,17 @@
     try {
       animationTheme = screen.theme;
       screen = move();
+      // Les décisions commerciales de l’IA restent groupées jusqu’au bilan.
+      while (
+        screen?.bot &&
+        (screen.phase?.kind === 'trade' || screen.phase?.kind === 'prayer')
+      ) {
+        screen = table.playBot(screen.bot);
+      }
       const recent = screen?.log.filter((e) => e.revision > revision) ?? [];
-      pages = reports(screen?.log ?? [], revision);
-      if (pages.length || recent.some((e) => e.resolution)) return;
+      pages = reports(screen?.log ?? [], revision, screen?.solo);
+      if (pages.length || recent.some((e) => e.resolution || e.commerce))
+        return;
       if (
         !document.documentElement.classList.contains('still') &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -77,7 +86,8 @@
   }
   onMount(() => {
     screen = table.load();
-    if (screen?.phase) pages = [phaseReport(screen.phase)];
+    if (screen?.phase && !['trade', 'prayer'].includes(screen.phase.kind))
+      pages = [phaseReport(screen.phase)];
     ready = true;
     return () => {
       clearTimeout(timer);
@@ -159,14 +169,17 @@
       {:else}
         <PassScreen {screen} {reveal} />
       {/if}
-    {:else}
+    {:else if screen.view.window === 'trade' || screen.view.window === 'prayer'}<Market
+        {screen}
+        {submit}
+        {cover}
+      />{:else}
       {#key screen.view.revision}<Board
           {screen}
           {submit}
           {cover}
           {changeTheme}
-        />{/key}
-    {/if}
+        />{/key}{/if}
   </div>
 {:else if ready}
   <section class="stack center">

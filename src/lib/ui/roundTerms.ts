@@ -5,23 +5,23 @@ import type { Change } from './balances';
 // Libellés courts des effets. Les conditions complètes restent dans la fiche.
 const benefits: Record<string, string> = {
   O1: '+1 Fidèle par Prêtre présent',
-  O2: 'Jeton +2 repris et +2 Pièces',
-  S1: 'Renforcer du montant sacrifié',
+  O2: 'Reprendre le Prêtre renforcé et gagner 2 pièces',
+  S1: 'Ajouter la force du Prêtre sacrifié',
   S2: '+1 Autel ici',
-  E1: 'Jeton +1 puis lieu suivant',
+  E1: 'Prêtre renforcé de 1 puis déplacé au lieu suivant',
   E2: 'Valeur de vente de l’Intrigue',
   U1: '+1 Fidèle et classement inversé',
   U2: '+1 Miracle par Prêtre présent',
   F1: '+3 Miracles',
   F2: '+1 Privilège accessible',
   MARS1: 'Jouer une carte à sceau noir',
-  MARS2: 'Poser un Prêtre de 5',
+  MARS2: 'Poser un Prêtre de force 5 ici',
   N1: 'Poser un Prêtre de même valeur',
   N2: 'Lieu suivant et +1 Pièce',
   PSE1: '+1 Fidèle si aucun Prêtre adverse',
   PSE2: 'Jouer puis piocher une Intrigue, +3 Pièces',
   O3: '+1 Miracle, −1 Foule en Lumière',
-  O4: '+1 jeton selon la réserve',
+  O4: 'Un Prêtre de force égale au nombre de Prêtres disponibles',
   S3: '+2 Fidèles, chacun rend 7 Pièces si possible',
   S4: 'Lumière adverse · −1 Foule et don d’une carte si possible',
   E3: 'Jusqu’à 7 Pièces par adversaire Lumière',
@@ -56,7 +56,8 @@ const benefits: Record<string, string> = {
 const costs: Record<string, string> = {
   M5: '−3 Fidèles',
   M6: '−4 Fidèles',
-  MARS2: 'Rituel ≥ 3 et jusqu’à 3 jetons restants',
+  MARS2:
+    'Immobiliser un Prêtre de force 3 ou plus pour ce tour et rendre jusqu’à 3 autres Prêtres ordinaires',
 };
 export type PublicImpact = { seat: number; changes: Change[] };
 export function roundTerms(id: string, impact?: PublicImpact) {

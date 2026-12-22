@@ -12,6 +12,9 @@ export type PlaceNote = {
   kind: 'move' | 'gain' | 'alms' | 'resource';
 };
 export type Entry = {
+  transaction?: string;
+  tradeBalance?: number;
+  commerce?: 'start' | 'step' | 'end';
   placedPiece?: string;
   forcedPass?: boolean;
   phases?: PhaseNotice[];
@@ -28,6 +31,8 @@ export type Entry = {
   resolution?: {
     at: number;
     finished: boolean;
+    effectSeat?: number;
+    movements?: import('./priests').PriestMove[];
     highlights?: string[];
     score?: PublicScore;
     notes?: PlaceNote[];

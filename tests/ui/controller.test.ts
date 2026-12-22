@@ -99,8 +99,13 @@ it('UI03 les passes seules sont publiques et automatiques', () => {
   s.stack = [{ kind: 'intention', queue: [0] }];
   const { table } = fixture(s);
   const v = table.reveal(0)!.view;
-  const result = table.submit(
+  const market = table.submit(
     v.options.find((o) => o.decision.kind === 'pray')!,
+  )!;
+  expect(market.view.window).toBe('trade');
+  expect(reports(market.log, v.revision)).toEqual([]);
+  const result = table.submit(
+    market.view.options.find((o) => o.decision.kind === 'endTrade')!,
   )!;
   expect(
     result.log.flatMap((x) => x.lines).filter((line) => line.includes('passe')),
@@ -119,8 +124,8 @@ it('UI03 les passes seules sont publiques et automatiques', () => {
   ]);
   expect(timeline.at(-1)?.turn).toBe(v.turn + 1);
   const opening = reports(result.log, v.revision);
-  expect(opening.slice(0, 2).map((p) => p.phase?.kind)).toEqual([
-    'trade',
+  expect(opening.map((p) => p.phase?.kind ?? p.title)).toEqual([
+    'Bilan du commerce',
     'resolution',
   ]);
   expect(opening[1].phase?.at).toBe(3);
@@ -369,14 +374,18 @@ it('Les phases sans lieu restent visibles et attendent OK avant le nouveau tour'
   state.stack = [{ kind: 'intention', queue: [0] }];
   const { table } = fixture(state);
   const { view } = table.reveal(0)!;
-  const next = table.submit(
+  const market = table.submit(
     view.options.find((o) => o.decision.kind === 'pray')!,
+  )!;
+  expect(market.view.window).toBe('trade');
+  expect(reports(market.log, view.revision)).toEqual([]);
+  const next = table.submit(
+    market.view.options.find((o) => o.decision.kind === 'endTrade')!,
   )!;
   const notices = reports(next.log, view.revision).flatMap((p) =>
     p.phase ? [p.phase] : [],
   );
   expect(notices.map((p) => p.kind)).toEqual([
-    'trade',
     'resolution',
     'end',
     'placement',
@@ -436,7 +445,12 @@ it.each(['cite'])('Académie après la prière adverse · %s', (theme) => {
   const first = table.reveal(0)!;
   table.submit(atAction(first.view.options, 1, '0:1:a')!);
   const other = table.reveal(1)!;
-  table.submit(other.view.options.find((a) => a.decision.kind === 'pray')!);
+  const market = table.submit(
+    other.view.options.find((a) => a.decision.kind === 'pray')!,
+  )!;
+  table.submit(
+    market.view.options.find((a) => a.decision.kind === 'endTrade')!,
+  );
   let screen = table.reveal(0)!;
   const sheet = () =>
     render(PlaceSheet, {

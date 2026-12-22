@@ -45,29 +45,41 @@
       <div class="fill">
         <div class="eyebrow">
           Tour {page.turn}{#if player}
-            · {deities[player.rune]}{/if}
+            · {screen.names[page.actor!]} · {deities[player.rune]}{/if}
         </div>
         <h1>{page.title}</h1>
       </div>
     </header>
     <div class="scroll">
-      <figure>
-        {#if theme.layout === 'list' && page.at}
-          <div class="art" style={vignette(page.at as Place)}></div>
-        {:else}
-          <img src={art} alt="" class={{ portrait: !page.at && !card }} />
-        {/if}
-        {#if page.at}
-          <figcaption>
-            <span>{String(page.at).padStart(2, '0')}</span>{where(page.at)}
-          </figcaption>
-        {:else if card}
-          <figcaption>{card.title}</figcaption>
-        {/if}
-      </figure>
+      {#if page.tradeBalance !== undefined}<div class="change line between">
+          <b>Solde final</b><strong
+            >{page.tradeBalance}
+            {page.tradeBalance === 1 ? 'pièce' : 'pièces'}</strong
+          >
+        </div>{:else}<figure>
+          {#if theme.layout === 'list' && page.at}
+            <div class="art" style={vignette(page.at as Place)}></div>
+          {:else}
+            <img src={art} alt="" class={{ portrait: !page.at && !card }} />
+          {/if}
+          {#if page.at}
+            <figcaption>
+              <span>{String(page.at).padStart(2, '0')}</span>{where(page.at)}
+            </figcaption>
+          {:else if card}
+            <figcaption>{card.title}</figcaption>
+          {/if}
+        </figure>{/if}
       <section>
         {#each page.lines as line, i (i)}
-          <p>{line}</p>
+          <p
+            class:purchase={page.tradeBalance !== undefined &&
+              line.includes(' · −')}
+            class:sale={page.tradeBalance !== undefined &&
+              line.includes(' · +')}
+          >
+            {line}
+          </p>
         {/each}
       </section>
       {#if page.influence}
@@ -115,6 +127,20 @@
 </main>
 
 <style>
+  section p.purchase,
+  section p.sale {
+    padding: 10px;
+    border-radius: 8px;
+  }
+  section p.purchase {
+    background: #452930;
+    color: #ffb1b8;
+  }
+  section p.sale {
+    background: #163b31;
+    color: #94e6be;
+  }
+
   main {
     grid-template-columns: minmax(0, 1fr);
     height: 100dvh;

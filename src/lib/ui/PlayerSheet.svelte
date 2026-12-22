@@ -35,7 +35,7 @@
         : p.placements + ' pose(s)'}</small
   >
   <div class="numbers pane">
-    {#each [['Fidèles', p.followers], ['Pièces', p.coins], ['Prêtres prêts', pieces.filter(([, x]) => x.zone.kind === 'ready').length], ['Autels', countAltars(v, index) + '/5'], ['Foules', p.crowds + '/4'], ['Invocations', p.invocations + '/2']] as [name, n] (name)}
+    {#each [['Fidèles', p.followers], ['Pièces', p.coins], ['Prêtres disponibles', pieces.filter(([, x]) => x.zone.kind === 'ready').length], ['Autels', countAltars(v, index) + '/5'], ['Foules', p.crowds + '/4'], ['Invocations', p.invocations + '/2']] as [name, n] (name)}
       <div><strong>{n}</strong><small>{name}</small></div>
     {/each}
   </div>

@@ -79,14 +79,46 @@
               <h2>{info.name}</h2>
             </div>
           </div>
-          <CostBenefit
-            id={notice.id}
-            impact={{
-              seat: notice.seat,
-              changes: notice.entry.resolution?.changes ?? [],
-            }}
-          />
-          <p>{info.text}</p>
+          {#if notice.id === 'MARS2'}
+            <div class="payment">
+              <strong>Coût du rituel</strong>{info.cost}. Le Patriarche peut
+              remplir ce rôle.
+            </div>
+            <div class="payment">
+              <strong>Prêtres à rendre</strong>Rendre à la réserve 3 autres
+              Prêtres ordinaires disponibles, ou tous ceux qui restent s’il y en
+              a moins de 3. Le Patriarche est exclu.
+            </div>
+            <div class="payment benefit">
+              <strong>Bénéfice</strong>Prendre un Prêtre de force 5 dans la
+              réserve et le poser ici.
+            </div>
+          {:else}
+            <CostBenefit
+              id={notice.id}
+              impact={{
+                seat: notice.seat,
+                changes: notice.entry.resolution?.changes ?? [],
+              }}
+            />
+            <p>{info.text}</p>
+          {/if}
+          <details>
+            <summary>Prêtre, jeton ou Patriarche ?</summary>
+            <p>
+              Un Prêtre ordinaire est un jeton numéroté de 1 à 5. Le Patriarche
+              porte une couronne. Un Prêtre disponible est chez son
+              propriétaire, libre d’agir.
+            </p>
+            <p>
+              Un rituel immobilise le Prêtre jusqu’à la fin du tour. Un
+              sacrifice le rend à la réserve générale.
+            </p>
+            <p>
+              Pour défausser une carte, le joueur peut choisir dans sa main, ses
+              Privilèges ou sa Suprématie.
+            </p>
+          </details>
           {#each notice.entry.resolution?.notes ?? [] as note, i (i)}
             {#if note.text !== info.name}
               <div class="impact">
@@ -113,6 +145,31 @@
 </main>
 
 <style>
+  .payment {
+    background: #452930;
+    padding: 11px;
+    border-radius: 9px;
+  }
+  .payment strong {
+    color: #ffb1b8;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .benefit {
+    background: #163b31;
+  }
+  .benefit strong {
+    color: #94e6be;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--gold);
+    padding: 8px 0;
+  }
+  details p {
+    margin-bottom: 8px;
+  }
+
   main {
     height: 100dvh;
     display: grid;

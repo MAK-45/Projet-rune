@@ -16,6 +16,8 @@
 
 **Résolution mobile sur `new_3` depuis `1f60e0f`.** La variante B retenue présente le coût et le bénéfice côte à côte dans la tuile. Voir [la résolution par lieu](docs/ui-spec.md#résolution-par-lieu) et le contrôle TH14c.
 
+**Choix de l’auteur depuis `5213a96`.** La présentation A est retenue pour le commerce, le bilan adverse et les pouvoirs. Le bilan des lieux reprend les jetons groupés de B1. Voir [l’interface](docs/ui-spec.md).
+
 ## Mode d'emploi
 
 ☐ à faire ou en attente de validation · ☑ terminé. Chaque ligne est une étape distincte, y compris au sein d'un jalon. Respecter l'ordre du tableau. Pour cocher, consigner sous la ligne la date, le résultat des contrôles et la validation explicite de l'auteur. **Aucune étape suivante avant les tests verts et cette validation.** Un retour impose de corriger et de revérifier la même étape.

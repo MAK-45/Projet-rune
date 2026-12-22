@@ -12,7 +12,7 @@ export type Placement = {
 
 export type Report = Pick<
   Entry,
-  'actor' | 'card' | 'influence' | 'resources'
+  'actor' | 'card' | 'influence' | 'resources' | 'tradeBalance'
 > & {
   title: string;
   phase?: PhaseNotice;
@@ -31,7 +31,7 @@ export function phaseReport(phase: PhaseNotice): Report {
 }
 
 // Une seule annonce par changement de phase. En ronde, le lieu conserve ses propres nouvelles.
-export function reports(log: Entry[], revision: number) {
+export function reports(log: Entry[], revision: number, solo = false) {
   const pages: Report[] = [];
   for (let i = log.length - 1; i >= 0 && log[i].revision > revision; i--) {
     const {
@@ -47,7 +47,49 @@ export function reports(log: Entry[], revision: number) {
       lines,
       at,
     } = log[i];
-    if (phases) pages.unshift(...phases.map(phaseReport));
+    if (phases)
+      pages.unshift(
+        ...phases
+          .filter(
+            (p) =>
+              p.kind !== 'trade' &&
+              p.kind !== 'prayer' &&
+              !(
+                log[i].commerce === 'end' &&
+                p.kind === 'placement' &&
+                p.turn === turn
+              ),
+          )
+          .map(phaseReport),
+      );
+    if (log[i].commerce) {
+      if (log[i].commerce === 'end' && (!solo || opponent)) {
+        let start = i;
+        while (
+          start > 0 &&
+          log[start].commerce !== 'start' &&
+          log[start - 1].commerce &&
+          log[start - 1].commerce !== 'end' &&
+          log[start - 1].actor === actor &&
+          log[start - 1].turn === turn
+        )
+          start--;
+        const first = log[start].commerce === 'start' ? start + 1 : start;
+        const actions = log
+          .slice(first, i)
+          .flatMap((e) => (e.transaction ? [e.transaction] : e.lines));
+        pages.unshift({
+          actor,
+          turn,
+          title: 'Bilan du commerce',
+          tradeBalance: log[i].tradeBalance,
+          lines: actions.length
+            ? actions
+            : ['Aucune transaction et aucun effet de prière.'],
+        });
+      }
+      continue;
+    }
     if (resolution?.finished) {
       const place = recaps(log, turn).find((p) => p.at === resolution.at);
       if (place)
@@ -186,4 +228,46 @@ export function verdict(score: PublicScore) {
   return score.standings.length === 1
     ? 'Seul culte en lice'
     : 'Influence la plus forte';
+}
+
+// Les variations publiques excluent déjà les pièces versées en aumône.
+export function explanations(place: Recap, seat: number) {
+  return place.entries.flatMap(({ resolution: r }) => {
+    if (!r) return [];
+    const notes = r.notes?.filter((n) => n.seat === seat) ?? [];
+    const effect = r.effectSeat === seat;
+    const reason = notes.some(
+      (n) =>
+        n.text === 'Renonce à l’effet' || n.text === 'Décline la Communauté',
+    )
+      ? 'Décision du lieu'
+      : effect
+        ? place.score?.winner === seat
+          ? 'Récompense du lieu'
+          : 'Effet de la Communauté'
+        : 'Ronde';
+    const lines = notes
+      .filter((n) => n.kind !== 'alms' && n.text !== 'Communauté')
+      .map((n) => n.text);
+    if (effect && (place.at === 1 || place.at === 11)) {
+      const index = lines.indexOf('+1 carte');
+      if (index >= 0)
+        lines[index] = place.at === 1 ? '+1 Miracle' : '+1 Intrigue';
+    }
+    const details = lines.length
+      ? [{ label: reason, text: lines.join(' · ') }]
+      : [];
+    for (const n of notes)
+      if (n.kind === 'alms') details.push({ label: 'Défaite', text: n.text });
+    for (const m of r.movements ?? [])
+      if (m.seat === seat && m.label !== 'Reçu de la réserve')
+        details.push({
+          label: m.label,
+          text:
+            (m.ready ? '+1 disponible' : '−1 disponible') +
+            ' · ' +
+            (m.chief ? 'Patriarche' : 'Prêtre de force ' + m.value),
+        });
+    return details;
+  });
 }
