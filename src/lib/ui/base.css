@@ -254,6 +254,15 @@ details > summary {
 details[open] > summary {
   margin-bottom: 6px;
 }
+/* Le halo est indépendant du jeton et de sa fiche. */
+@keyframes priest-glow {
+  from {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
 @keyframes arrive {
   from {
     opacity: 0;

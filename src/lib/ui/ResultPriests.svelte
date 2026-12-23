@@ -139,17 +139,17 @@
   .departed {
     outline: 2px solid var(--light);
     outline-offset: 1px;
-    box-shadow: 0 0 10px 2px var(--light);
-    animation: pulse 1.65s ease-in-out infinite;
   }
-  @keyframes pulse {
-    0%,
-    100% {
-      box-shadow: 0 0 6px 1px var(--light);
-    }
-    50% {
-      box-shadow: 0 0 13px 3px var(--light);
-    }
+  .arrived::before,
+  .departed::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 10px 2px var(--light);
+    opacity: 0.55;
+    animation: priest-glow 1.4s ease-in-out infinite alternate;
   }
   i {
     background: var(--light);

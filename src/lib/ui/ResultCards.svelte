@@ -93,18 +93,7 @@
   }
   .profiles article.won {
     border-color: var(--gold);
-    animation: halo 1.65s ease-in-out infinite;
-  }
-  @keyframes halo {
-    0%,
-    100% {
-      box-shadow: 0 0 2px #ffcd6722;
-    }
-    50% {
-      box-shadow:
-        0 0 11px #ffcd6799,
-        inset 0 0 15px #ffcd6744;
-    }
+    box-shadow: 0 0 8px #ffcd6733;
   }
   .facts {
     display: grid;

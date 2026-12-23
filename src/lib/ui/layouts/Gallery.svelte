@@ -93,7 +93,8 @@
           ><Moon size={18} />Résolution</span
         >
       </div>
-      {#if placing}<button class="primary pray" onclick={pray}>Prier</button
+      {#if placing}<button class="pray" onclick={pray}
+          ><span class="eyebrow">Prier</span></button
         >{/if}
       <div class="tools line">
         <button aria-label="Règles du jeu" onclick={() => open('rules')}
@@ -346,8 +347,14 @@
     max-height: 40dvh;
   }
   .pray {
-    min-width: 72px;
-    padding-inline: 12px;
+    min-width: 60px;
+    min-height: 44px;
+  }
+  .pray span {
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: linear-gradient(#f3d795, #d3a75d);
+    color: var(--ink);
   }
   .middle {
     padding-bottom: env(safe-area-inset-bottom);
@@ -392,6 +399,10 @@
     .logo svg {
       width: 30px;
     }
+    header.placing .bar,
+    .placing button {
+      min-height: 44px;
+    }
     .placing .phases span {
       display: none;
     }
@@ -409,7 +420,8 @@
       font-size: 0.79rem;
       gap: 6px;
     }
-    .phases b {
+    .phases b,
+    .pray span {
       letter-spacing: 0;
       font-size: 0.74rem;
     }

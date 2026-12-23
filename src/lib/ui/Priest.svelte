@@ -98,8 +98,7 @@
     margin: 4px;
     box-shadow:
       0 0 0 1px #211500,
-      0 0 0 3px #ffe5a0,
-      0 0 12px 4px #ffc051b0;
+      0 0 0 3px #ffe5a0;
   }
   .placed::after {
     content: '';
@@ -108,17 +107,8 @@
     border-radius: 50%;
     box-shadow: 0 0 10px 4px #ffcf69;
     pointer-events: none;
-    animation: glow 1.15s ease-in-out infinite alternate;
-  }
-  @keyframes glow {
-    from {
-      opacity: 0.18;
-      transform: scale(0.94);
-    }
-    to {
-      opacity: 0.9;
-      transform: scale(1.05);
-    }
+    opacity: 0.55;
+    animation: priest-glow 1.4s ease-in-out infinite alternate;
   }
   svg {
     width: 100%;
