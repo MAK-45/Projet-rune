@@ -28,6 +28,7 @@ import { data, locations, placeArt, portrait } from '../../src/lib/ui/library';
 import { setup } from '../engine/ability-fixtures';
 import { playerBalances } from '../../src/lib/ui/balances';
 import ResolutionReport from '../../src/lib/ui/ResolutionReport.svelte';
+import TurnBar from '../../src/lib/ui/TurnBar.svelte';
 import Board from '../../src/lib/ui/Board.svelte';
 import PhaseScreen from '../../src/lib/ui/PhaseScreen.svelte';
 import PlaceRecap from '../../src/lib/ui/PlaceRecap.svelte';
@@ -347,6 +348,8 @@ it.each(themes)(
     const scored = show(1);
     expect(scored).toContain('Décisions de la ronde');
     expect(scored).toContain('Voie de la loyauté');
+    expect(scored).toContain('Nirriti · Pouvoir divin');
+    expect(scored).toContain('+3 Miracles');
     expect(scored.match(/>Passe</g)).toHaveLength(3);
     const result = submit('takeEffect');
     const pages = reports(result.log, 0);
@@ -638,4 +641,47 @@ it('B1 · seuls les Prêtres en main sont disponibles, même après la résoluti
     ready: 3,
     reserve: { values: [1, 3] },
   });
+});
+
+it('TH14 · la résolution IA attend OK et montre la carte jouée après le décompte', () => {
+  const initial = round();
+  deal(initial, 0, 'M7b', 'I2a');
+  const { state, log } = play(
+    initial,
+    { kind: 'play', card: 'M7b' },
+    { kind: 'pick', choice: { field: 'variant', value: 'coins' } },
+    pass,
+  );
+  const screen = fixture(state).table.read()!;
+  const turn = {
+    actor: 0,
+    role: 'easy',
+    revision: state.revision,
+    game: 'demo',
+  } as const;
+  const html = render(TurnBar, {
+    props: { screen: { ...screen, log, bot: turn }, turn, play: noop },
+  }).body;
+  expect(html).toContain('>OK</button>');
+  expect(html).toContain('Carte Miracle');
+  expect(html).toContain('+7 Pièces');
+  expect(html).not.toContain('I2a');
+});
+
+it('TH14 · une Inquisition qui clôt le lieu reste illustrée dans le bilan', () => {
+  const initial = round();
+  deal(initial, 0, 'I10a');
+  const result = play(initial, { kind: 'play', card: 'I10a' }, pass);
+  expect(result.place.finished).toBe(true);
+  const screen = fixture(initial).table.read()!;
+  const html = render(ResolutionReport, {
+    props: {
+      screen,
+      theme: screen.theme,
+      notice: { kind: 'result', place: result.place },
+      next: noop,
+    },
+  }).body;
+  expect(html).toContain('Carte Intrigue');
+  expect(html).toContain('Bloquer effet, Communautés et Aumônes');
 });

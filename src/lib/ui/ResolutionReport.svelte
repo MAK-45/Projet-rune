@@ -4,7 +4,8 @@
   import Crown from '@lucide/svelte/icons/crown';
 
   import type { Screen } from './controller';
-  import { verdict, type Report } from './resolution';
+  import { roundDecisions, verdict, type Report } from './resolution';
+  import RoundAction from './RoundAction.svelte';
   import ResultCards from './ResultCards.svelte';
   import { colors } from './setup';
   import { abilities } from './descriptions';
@@ -135,6 +136,15 @@
         {#if score?.blocked}<p class="blocked">
             Inquisition · effets et Aumônes bloqués
           </p>{/if}
+        {#if notice.place.entries.some((e) => e.resolution?.score && e.resolution.finished)}
+          <div class="immediate">
+            {#each roundDecisions(notice.place, screen.names.length) as [seat, decision] (seat)}
+              {#if decision?.card || decision?.power}
+                <RoundAction {screen} {theme} {seat} {decision} />
+              {/if}
+            {/each}
+          </div>
+        {/if}
         <ResultCards {screen} {theme} place={notice.place} />
       {/if}
     </div>
@@ -145,6 +155,9 @@
 </main>
 
 <style>
+  .immediate {
+    padding-inline: 12px;
+  }
   .payment {
     background: #452930;
     padding: 11px;

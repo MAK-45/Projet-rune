@@ -21,7 +21,8 @@
   let timer: ReturnType<typeof setTimeout>;
   function schedule() {
     clearTimeout(timer);
-    if (!document.hidden) timer = setTimeout(play, 3000);
+    if (!screen.view.contest && !document.hidden)
+      timer = setTimeout(play, 3000);
   }
   onMount(() => {
     schedule();
@@ -37,7 +38,11 @@
     </div>
     <div class="actor line">
       <img class="avatar" src={portrait(player.rune, screen.theme)} alt="" />
-      <h2 aria-live="polite">{screen.names[turn.actor]} joue…</h2>
+      <h2 aria-live="polite">
+        {screen.view.contest
+          ? 'Au tour de ' + screen.names[turn.actor]
+          : screen.names[turn.actor] + ' joue…'}
+      </h2>
     </div>
     <Reserve {screen} seat={turn.actor} />
     {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
@@ -49,6 +54,9 @@
     tiles={board(screen.view, screen.names, screen.visited, screen.log)}
   >
     {@render actor()}
+    <div class="confirm">
+      <button class="primary full" onclick={play}>OK</button>
+    </div>
   </RoundScreen>
 {:else if screen.phase?.kind === 'placement'}
   <PlacementBoard {screen} />
@@ -59,6 +67,9 @@
 {/if}
 
 <style>
+  .confirm {
+    padding: 0 10px 10px;
+  }
   .turn {
     padding: 10px;
     border-top: 1px solid var(--line);

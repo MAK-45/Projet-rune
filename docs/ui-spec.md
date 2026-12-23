@@ -36,6 +36,8 @@ Les actions publiques et les choix du joueur présentent deux colonnes. **Coût*
 
 **À vous de jouer** distingue les pouvoirs divins, les cartes Miracle et les cartes Intrigue. Poser, Renforcer, Retirer et Drain de vie proposent le choix du Prêtre dans la tuile. Avant confirmation, ces actions et Exorcisme indiquent les variations d’influence prévues. Annuler ferme l’aperçu sans engager le choix. Les autres décisions successives suivent l’ordre du moteur. Pendant le tour d’une IA, la tuile reste ouverte avec les seules informations publiques.
 
+Pendant la résolution, la tuile attend **OK** avant de faire jouer l’IA, même après un retour sur l’onglet. Les cartes et pouvoirs joués restent illustrés avec leur nom, leur coût et leur bénéfice. Si le décompte clôt aussitôt le lieu, le bilan reprend ces interventions.
+
 Au décompte, les décisions publiques de la ronde restent visibles pour chaque joueur, même absent du lieu. « Passe » indique un choix volontaire et « Pas de décision » un passage imposé ou une absence de décision. Une seule annonce introduit la résolution. Les lieux occupés suivent l’ordre des [règles R04](rules.md). L’image, l’effet, les influences et la priorité en cours accompagnent les choix légaux. La ronde de chaque lieu commence avec un historique vide. La main, le journal et la vue du plateau restent accessibles pendant la ronde.
 
 - **Avant vous** présente uniquement les décisions publiques déjà prises sur ce lieu, dans leur ordre réel. Le premier joueur ne voit aucune ligne. Le deuxième voit la décision du premier, y compris une passe imposée. Les effets des cartes et aptitudes peuvent être relus sur place.

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RoundAction from './RoundAction.svelte';
   import ResultCards from './ResultCards.svelte';
   import Crown from '@lucide/svelte/icons/crown';
   import Chevron from '@lucide/svelte/icons/chevron-down';
@@ -64,10 +65,18 @@
     </div>
     <div class="divider eyebrow">Décisions de la ronde</div>
     {#each roundDecisions(place, names.length) as [seat, decision] (seat)}
-      <div class="note">
-        <span class="actor">{@render player(seat)}</span>
-        <span>{decision}</span>
-      </div>
+      {#if decision && (decision.card || decision.power)}
+        <RoundAction {screen} {theme} {seat} {decision} />
+      {:else}
+        <div class="note">
+          <span class="actor">{@render player(seat)}</span>
+          <span
+            >{decision?.pass != null && !decision.forcedPass
+              ? 'Passe'
+              : 'Pas de décision'}</span
+          >
+        </div>
+      {/if}
     {/each}
   {/if}
 {/snippet}

@@ -174,7 +174,7 @@ export function roundSteps(place?: Recap) {
     notes: PlaceNote[];
     lines: string[];
   }[] = [];
-  if (!place || place.score) return steps;
+  if (!place) return steps;
   for (const entry of place.entries) {
     const r = entry.resolution;
     if (!r) continue;
@@ -197,28 +197,22 @@ export function roundSteps(place?: Recap) {
     step.changes.push(...(r.changes ?? []));
     step.notes.push(...(r.notes ?? []));
     step.lines.push(...entry.lines);
+    if (r.score) break;
   }
   return steps;
 }
 
 // Le décompte clôt la ronde. Les choix de récompense viennent ensuite.
+export type RoundStep = ReturnType<typeof roundSteps>[number];
 export function roundDecisions(place: Recap, seats: number) {
-  const decisions = new Map<number, string>();
-  for (const entry of place.entries) {
-    const r = entry.resolution;
-    if (!r) continue;
-    if (!r.privateChoice) {
-      if (r.pass != null)
-        decisions.set(r.pass, entry.forcedPass ? 'Pas de décision' : 'Passe');
-      else if (r.ability || r.playedCard) {
-        const action = r.notes?.[0];
-        if (action) decisions.set(action.seat, action.text);
-      }
-    }
-    if (r.score) break;
+  const decisions = new Map<number, RoundStep | null>();
+  for (const step of roundSteps(place)) {
+    const seat = step.pass ?? step.notes[0]?.seat;
+    if (seat !== undefined && (step.pass != null || step.power || step.card))
+      decisions.set(seat, step);
   }
   for (let seat = 0; seat < seats; seat++)
-    if (!decisions.has(seat)) decisions.set(seat, 'Pas de décision');
+    if (!decisions.has(seat)) decisions.set(seat, null);
   return decisions;
 }
 

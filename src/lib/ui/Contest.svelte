@@ -18,7 +18,7 @@
   let v = $derived(screen.view);
   let places = $derived(recaps(screen.log, v.turn));
   let active = $derived(places.find((p) => p.at === tile.at));
-  let steps = $derived(roundSteps(active));
+  let steps = $derived(active?.score ? [] : roundSteps(active));
 </script>
 
 <section aria-label="Lieu actif">
