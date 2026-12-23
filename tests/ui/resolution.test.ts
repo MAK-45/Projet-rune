@@ -74,7 +74,7 @@ it('TH05 · la galerie illustre chaque lieu et les trois portraits fournis', () 
   }).body;
   expect(html.match(/data-at=/g)).toHaveLength(13);
   expect(html.match(/aria-label="\d+ [^"]*? accessible /g)).toHaveLength(6);
-  expect(html).toContain('Ma main');
+  expect(html).not.toContain('Afficher ma main');
   expect(html).toContain('Prier');
 });
 

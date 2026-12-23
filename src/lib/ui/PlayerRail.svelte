@@ -10,62 +10,66 @@
   let {
     screen,
     player,
+    includeActor = false,
     track,
     all,
   }: {
     screen: Screen;
+    includeActor?: boolean;
     track?: number;
     player: (i: number) => void;
     all: () => void;
   } = $props();
   let v = $derived(screen.view);
+  let seats = $derived(v.players.map((_, i) => i).filter((i) => i !== v.actor));
+  let order = $derived(
+    includeActor && v.actor != null ? [v.actor, ...seats] : seats,
+  );
 </script>
 
-<aside aria-label="Adversaires">
+<aside aria-label={includeActor ? 'Joueurs' : 'Adversaires'}>
   <button class="all" onclick={all}><Users size={20} />Tous</button>
   <div class="rail scroll">
-    {#each v.players as p, i (p.color)}
-      {#if i !== v.actor}
-        {@const color = colors[p.color]}
-        <button
-          class={['person', { current: track === i }]}
-          style:--tone={color.tone}
-          onclick={() => player(i)}
-          title={(screen.theme.layout === 'list'
-            ? 'Repérer '
-            : 'Voir la fiche de ') + screen.names[i]}
-          aria-pressed={screen.theme.layout === 'list'
-            ? track === i
-            : undefined}
-        >
-          <img class="avatar" src={portrait(p.rune, screen.theme)} alt="" />
-          <div class="stack">
-            <strong class="ellipsis"
-              >{color.symbol}
-              {screen.names[i]}{#if v.first === i}
-                · PJ{/if}
-              {#if v.supremacy?.owner === i}<Crown
-                  color="var(--gold)"
-                  size={14}
-                />{/if}</strong
-            >
-            <span class="stats"
-              >{p.followers} Fidèles · {readyCount(v, i)} Prêtres · {p.miracles +
-                p.intrigues} Cartes</span
-            >
-            <span class="stats"
-              >{p.crowds} Foules · {p.coins} Pièces · {p.power} PD</span
-            >
-            <small
-              >{deities[p.rune]} · {countAltars(v, i)}/5 Autels · {p.invocations}/2
-              Inv.</small
-            >
-          </div>
-          <span class="stats"
-            ><Reserve {screen} seat={i} size={27} label={false} /></span
+    {#each order as i (i)}
+      {@const p = v.players[i]}
+      {@const color = colors[p.color]}
+      <button
+        class={['person', { current: track === i || i === v.actor }]}
+        style:--tone={color.tone}
+        onclick={() => player(i)}
+        title={(screen.theme.layout === 'list'
+          ? 'Repérer '
+          : 'Voir la fiche de ') + screen.names[i]}
+        aria-pressed={screen.theme.layout === 'list' ? track === i : undefined}
+      >
+        <img class="avatar" src={portrait(p.rune, screen.theme)} alt="" />
+        <div class="stack">
+          <strong class="ellipsis"
+            >{color.symbol}
+            {screen.names[i]}{#if v.first === i}
+              · PJ{/if}
+            {#if v.supremacy?.owner === i}<Crown
+                color="var(--gold)"
+                size={14}
+              />{/if}</strong
           >
-        </button>
-      {/if}{/each}
+          <span class="stats"
+            >{p.followers} Fidèles · {readyCount(v, i)} Prêtres · {p.miracles +
+              p.intrigues} Cartes</span
+          >
+          <span class="stats"
+            >{p.crowds} Foules · {p.coins} Pièces · {p.power} PD</span
+          >
+          <small
+            >{deities[p.rune]} · {countAltars(v, i)}/5 Autels · {p.invocations}/2
+            Inv.</small
+          >
+        </div>
+        <span class="stats"
+          ><Reserve {screen} seat={i} size={27} label={false} /></span
+        >
+      </button>
+    {/each}
   </div>
 </aside>
 

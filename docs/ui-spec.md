@@ -4,7 +4,7 @@
 
 Le [thème unique](themes.md) présente les Prêtres disponibles en jetons de couleur. Seuls les Prêtres en main sont disponibles, Patriarche compris. Les Prêtres sur le plateau, en rituel ou dans la réserve générale sont exclus. Le chiffre indique la force, la couronne identifie le Patriarche et × indique la quantité. Chaque compte rendu conserve la réserve au moment du coup.
 
-Le bandeau du haut situe le tour et la phase. Les ressources publiques des autres cultes restent accessibles en haut sur téléphone. Le bandeau du bas rassemble les commandes du joueur actif. Toucher un lieu permet de consulter son effet et les Prêtres autorisés avec leur influence projetée. Le moteur vérifie le seuil avant la pose. Une pose payante demande confirmation et annonce le nombre de Fidèles restant.
+Le bandeau du haut situe le tour et la phase. En placement sur téléphone, la fiche du joueur actif apparaît en premier parmi les cultes. Le bouton **Prier** reste en haut, à côté du journal et du menu. Toucher un lieu permet de consulter son effet et les Prêtres autorisés avec leur influence projetée. Le moteur vérifie le seuil avant la pose. Une pose payante demande confirmation et annonce le nombre de Fidèles restant.
 
 Les annonces illustrées introduisent la célébration, le placement et la résolution. Les animations peuvent être désactivées.
 
@@ -16,7 +16,7 @@ La présentation A retenue affiche les cartes illustrées, les effets de prière
 
 ## Plateau de placement
 
-Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. Le bandeau du bas rappelle les Prêtres disponibles. Toucher un lieu agrandit sa tuile sur le plateau. Toucher un autre lieu déplace la sélection. La croix referme la tuile.
+Les treize illustrations du fichier fourni portent le numéro, le nom et l’effet court de chaque lieu. Les jetons indiquent les présences et les cadenas signalent les seuils. En grand format, le panneau de droite réunit les cultes et les dernières actions publiques. Sur téléphone, les tuiles passent sur deux colonnes et le journal reste accessible depuis le bandeau. Chaque fiche en haut montre les Prêtres disponibles. Toucher sa propre fiche permet de consulter ses cartes. Aucun bandeau fixe ne recouvre le bas du plateau pendant le placement. Toucher un lieu agrandit sa tuile sur le plateau. Toucher un autre lieu déplace la sélection. La croix referme la tuile.
 
 **Choisissez un prêtre** présente chaque jeton disponible dans la couleur du joueur, par force croissante, puis le Patriarche couronné. Le premier jeton est coché par défaut. Changer de jeton actualise l’influence prévue et la position face aux adversaires. La force du Patriarche tient compte du paiement éventuel et de ses bonus. Un lieu inaccessible indique le seuil requis.
 
@@ -26,7 +26,7 @@ Sur chaque tuile, le pseudo du joueur accompagne ses jetons à sa couleur. Les P
 
 Après la pose, la tuile reste agrandie et montre les forces de chaque joueur. Le portrait, le nom de la divinité et le pseudo désignent l’auteur de la pose. Le dernier jeton termine l’addition et porte un halo doré continu jusqu’à **OK**, même en cas d’égalité de force. Le réglage de réduction des animations laisse un anneau lumineux fixe. Le changement d’influence et les éventuels paiements sont visibles sur place. Toucher le tour recentre la tuile. **Réserve** donne accès aux jetons et ressources après le coup.
 
-Les poses des humains et des IA attendent la même confirmation. Pendant la réflexion d’une IA et la transmission à un humain, le plateau reste visible avec le portrait du prochain joueur. Le bouton d’identité donne accès à la main privée uniquement après confirmation par son propriétaire.
+Les poses des humains et des IA attendent la même confirmation. Pendant la réflexion d’une IA et la transmission à un humain, le plateau reste visible avec le portrait du prochain joueur. Avec un seul humain, le placement s’ouvre directement sur la Cité, y compris au chargement de la sauvegarde. À plusieurs humains, le bouton d’identité protège la main privée à chaque transmission.
 
 ## Résolution par lieu
 

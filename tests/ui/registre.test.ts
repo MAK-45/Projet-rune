@@ -184,16 +184,14 @@ it.each(['cite'])(
     }).body;
     const rail = body.split('<aside')[1].split('</aside>')[0];
     expect(rail).toContain('Sam');
-    expect(rail).not.toContain('Alix');
+    expect(rail.indexOf('Alix')).toBeGreaterThan(-1);
+    expect(rail.indexOf('Alix')).toBeLessThan(rail.indexOf('Sam'));
     expect(rail).toContain('Cartes');
-    const dock = body.split('class="placement')[1];
-    expect(dock).toContain('Alix');
-    expect(dock).toContain('Ma main');
-    for (const part of [rail])
-      for (const label of ['Prêtres', 'Fidèles', 'Foules', 'Pièces'])
-        expect(part).toContain(label);
-    expect(dock).not.toContain('aria-label="Prêtre de force');
-    expect(dock).toContain('Touchez un lieu, puis un jeton.');
+    for (const label of ['Prêtres', 'Fidèles', 'Foules', 'Pièces'])
+      expect(rail).toContain(label);
+    expect(body.split('</header>')[0]).toContain('Prier');
+    expect(body).not.toContain('<footer');
+    expect(body).not.toContain('Ma main');
     expect(body).not.toContain('Choisissez un prêtre');
   },
 );

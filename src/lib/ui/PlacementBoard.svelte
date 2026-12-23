@@ -112,7 +112,7 @@
       {#if reveal}
         <button class="primary reveal" onclick={reveal}
           >{screen.solo
-            ? 'Afficher ma main'
+            ? 'Reprendre'
             : 'Je suis ' + screen.names[actor]}</button
         >
       {/if}

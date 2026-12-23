@@ -285,7 +285,16 @@ export class Table {
       if (++count > 1000) throw new Error('Trop de décisions automatiques');
       this.#step(options[0], this.#save.participants, true);
     }
-    if (!this.#bot() && this.#actor() !== this.#viewer) this.#viewer = null;
+    const actor = this.#actor();
+    if (!this.#bot()) {
+      if (
+        actor !== undefined &&
+        this.#save?.state.stack.at(-1)?.kind === 'intention' &&
+        this.#save.participants?.filter((p) => p.role === 'human').length === 1
+      )
+        this.#viewer = actor;
+      else if (actor !== this.#viewer) this.#viewer = null;
+    }
   }
   submit(action: Action, piece?: string) {
     const save = this.#save;

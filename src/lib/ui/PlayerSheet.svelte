@@ -64,6 +64,9 @@
   {/each}
   <h3 class="gold">Cartes en main</h3>
   <p>{p.miracles} Miracle(s) · {p.intrigues} Intrigue(s)</p>
+  {#if index === v.seat && v.window === 'intention'}
+    {#each v.hand as id (id)}<Card {id} />{/each}
+  {/if}
   <h3 class="gold">Aptitudes</h3>
   {#each p.abilities as id (id)}
     {@const ability = abilities[id]}

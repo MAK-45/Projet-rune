@@ -39,15 +39,7 @@
     choose: (at: Place) => void;
     person: (i: number) => void;
     open: (
-      name:
-        | 'menu'
-        | 'log'
-        | 'all'
-        | 'overview'
-        | 'rules'
-        | 'hand'
-        | 'market'
-        | 'place',
+      name: 'menu' | 'log' | 'all' | 'overview' | 'rules' | 'market' | 'place',
     ) => void;
     dock: Snippet;
     pray: () => void;
@@ -66,7 +58,7 @@
 </script>
 
 <main>
-  <header>
+  <header class:placing>
     <div class="bar line between">
       <button
         class="logo"
@@ -101,6 +93,8 @@
           ><Moon size={18} />Résolution</span
         >
       </div>
+      {#if placing}<button class="primary pray" onclick={pray}>Prier</button
+        >{/if}
       <div class="tools line">
         <button aria-label="Règles du jeu" onclick={() => open('rules')}
           ><Book size={19} /><span>Règles</span></button
@@ -113,9 +107,15 @@
         >
       </div>
     </div>
+    {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
   </header>
   <div class="mobile">
-    <PlayerRail {screen} player={person} all={() => open('all')} />
+    <PlayerRail
+      {screen}
+      includeActor={placing}
+      player={person}
+      all={() => open('all')}
+    />
   </div>
   <div class="middle scroll">
     <div class="bar table">
@@ -198,54 +198,16 @@
       </aside>
     </div>
   </div>
-  <footer class="scroll">
-    <div class="bar">
-      {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
-      {#if placing}
-        <div class="placement">
-          <button class="intro" onclick={() => person(actor)}>
-            <span class="own">
-              <img
-                class="avatar"
-                style:--tone={colors[self.color].tone}
-                src={portrait(self.rune, screen.theme)}
-                alt={deities[self.rune]}
-              />
-              <b class="ellipsis" style:color={colors[self.color].tone}
-                >{screen.names[actor]}</b
-              >
-              <span title="Fidèles"><User size={16} /> {self.followers}</span>
-              <span title="Pièces"><Coins size={16} /> {self.coins}</span>
-              <span title="Foules"><Crowd size={16} /> {self.crowds}</span>
-            </span>
-            <strong>À vous de jouer</strong>
-            <small
-              >{screen.names[actor]} · Touchez un lieu, puis un jeton.</small
-            >
-          </button>
-          <div class="line pieces scroll" aria-label="Prêtres disponibles">
-            <Reserve {screen} seat={actor} label={false} size={43} />
-          </div>
-          <div class="line actions">
-            <button
-              class="hand"
-              aria-label={'Ma main · ' + v.hand.length}
-              onclick={() => open('hand')}
-              ><Cards size={18} /><span>Ma main</span>{v.hand.length}</button
-            >
-            <button class="primary" onclick={pray}
-              ><Moon size={18} />Prier</button
-            >
-          </div>
-        </div>
-      {:else}
+  {#if !placing}
+    <footer class="scroll">
+      <div class="bar">
         {#if selected}<button class="gold" onclick={() => open('place')}
             >Fiche du lieu {selected}</button
           >{/if}
         {@render dock()}
-      {/if}
-    </div>
-  </footer>
+      </div>
+    </footer>
+  {/if}
 </main>
 
 <style>
@@ -321,8 +283,7 @@
   h2 {
     font-size: 1.36rem;
   }
-  .heading :global(svg),
-  .intro strong {
+  .heading :global(svg) {
     color: var(--gold);
   }
   .ledger {
@@ -384,39 +345,12 @@
     padding: 9px 0 max(9px, env(safe-area-inset-bottom));
     max-height: 40dvh;
   }
-  .placement {
-    display: grid;
-    grid-template-columns: 1fr minmax(0, auto) 1fr;
-    align-items: center;
-    gap: 14px;
+  .pray {
+    min-width: 72px;
+    padding-inline: 12px;
   }
-  .intro {
-    align-items: start;
-    flex-direction: column;
-    gap: 4px;
-    text-align: left;
-    overflow-wrap: anywhere;
-  }
-  .intro strong {
-    font: 1.37rem var(--title);
-  }
-  .pieces {
-    padding: 12px 6px 6px;
-    gap: 12px;
-  }
-  .own img {
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-  }
-  .own {
-    display: none;
-  }
-  .actions {
-    justify-self: end;
-  }
-  .primary {
-    min-width: 116px;
+  .middle {
+    padding-bottom: env(safe-area-inset-bottom);
   }
   @media (max-width: 1139px) {
     main {
@@ -436,35 +370,6 @@
     }
     .heading {
       margin-bottom: 4px;
-    }
-    .pieces {
-      gap: 8px;
-    }
-    .own {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      font-size: 0.92rem;
-    }
-    .own span {
-      white-space: nowrap;
-    }
-    .own :global(svg) {
-      color: var(--gold);
-    }
-    .intro strong {
-      display: none;
-      font-size: 1.14rem;
-    }
-    .intro small {
-      font-size: 0.8rem;
-    }
-    .primary {
-      min-width: 80px;
-    }
-    .hand span {
-      display: none;
     }
   }
   @media (max-width: 850px) {
@@ -487,66 +392,8 @@
     .logo svg {
       width: 30px;
     }
-    .placement {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0 8px;
-    }
-    .intro {
-      grid-column: 1;
-      min-width: 0;
-      flex-direction: column;
-      align-items: center;
-      justify-content: start;
-      min-height: 48px;
-      gap: 2px;
-      justify-content: center;
-      align-items: start;
-      min-width: 0;
-    }
-    .intro small {
+    .placing .phases span {
       display: none;
-    }
-    .own b {
-      flex: 1;
-    }
-    .actions {
-      display: contents;
-    }
-    .actions .hand {
-      grid-row: 1;
-      grid-column: 2;
-    }
-    .pieces {
-      grid-row: 2;
-      grid-column: 1;
-      min-width: 0;
-    }
-    .actions .primary {
-      grid-row: 2;
-      grid-column: 2;
-    }
-    .own {
-      gap: 7px;
-    }
-    .pieces {
-      padding-top: 10px;
-    }
-    .actions {
-      gap: 6px;
-    }
-    .actions :global(svg) {
-      display: none;
-    }
-    .actions .hand {
-      padding: 0 6px;
-      gap: 3px;
-    }
-    .actions .hand :global(svg) {
-      display: block;
-    }
-    .actions .primary {
-      padding: 0 10px;
-      min-width: 60px;
     }
     footer {
       padding-top: 5px;
@@ -572,35 +419,22 @@
     .tools button {
       border: 0;
     }
-    .pieces {
-      padding-inline: 4px;
-      gap: 6px;
+    .placing .bar {
+      gap: 4px;
+    }
+    .placing .phases b {
+      white-space: nowrap;
     }
   }
-  @media (max-width: 350px) {
-    .own {
-      gap: 6px;
-      font-size: 0.84rem;
-    }
-    .pieces {
-      gap: 5px;
-    }
-    .placement {
-      column-gap: 5px;
-    }
-    .actions .primary {
-      padding-inline: 6px;
+  @media (max-width: 385px) {
+    .placing .logo {
+      display: none;
     }
   }
   @media (max-height: 500px) {
     .mobile {
-      display: none;
-    }
-    main {
-      grid-template-rows: auto minmax(0, 1fr) auto;
-    }
-    .table {
-      grid-template-columns: minmax(0, 1fr);
+      max-height: 28dvh;
+      overflow-y: auto;
     }
     footer {
       max-height: 36dvh;

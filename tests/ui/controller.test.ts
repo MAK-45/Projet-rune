@@ -1,4 +1,6 @@
 import { vignette } from '../../src/lib/ui/layouts/atlas';
+import PlayerSheet from '../../src/lib/ui/PlayerSheet.svelte';
+import { cardInfo } from '../../src/lib/ui/library';
 import PlacementBoard from '../../src/lib/ui/PlacementBoard.svelte';
 import Board from '../../src/lib/ui/Board.svelte';
 import { label } from '../../src/lib/ui/decisions';
@@ -12,7 +14,7 @@ import type { Place } from '../../src/lib/engine/types';
 import { Table, type Screen } from '../../src/lib/ui/controller';
 import { setup } from '../engine/ability-fixtures';
 import { deal } from '../engine/card-fixtures';
-import { game, place, grant } from '../engine/fixtures';
+import { config, game, place, grant } from '../engine/fixtures';
 import { fixture, memory } from './fixtures';
 import { key } from '../../src/lib/ui/storage';
 import {
@@ -549,4 +551,32 @@ it('TH15b · le Patriarche et le coût de la quatrième pose restent visibles su
   expect(html).toContain('Alix · -1 Fidèle');
   expect(html).toContain('disc placed');
   expect(reports(screen.log, screen.view.revision)).toEqual([]);
+});
+
+it('Placement solo · plateau directement jouable au démarrage et à la reprise', () => {
+  const store = memory();
+  const table = new Table(() => store);
+  table.start(config(), ['Alix', 'IA 2'], 'solo', ['human', 'easy']);
+  for (const screen of [table.read()!, new Table(() => store).load()!]) {
+    expect(screen.covered).toBe(false);
+    expect(screen.view.window).toBe('intention');
+    expect(screen.view.options.some((a) => a.decision.kind === 'pray')).toBe(
+      true,
+    );
+  }
+  expect(table.cover()!.covered).toBe(true);
+});
+
+it('Placement · les cartes sont visibles seulement dans la fiche du joueur actif', () => {
+  const state = game();
+  deal(state, 0, 'M1a');
+  deal(state, 1, 'I2a');
+  const { table } = fixture(state);
+  const screen = table.reveal(0)!;
+  const profile = (index: number) =>
+    render(PlayerSheet, { props: { screen, index } }).body;
+  expect(profile(0)).toContain(cardInfo('M1a').art);
+  expect(profile(1)).not.toContain(cardInfo('I2a').art);
+  expect(profile(1)).not.toContain(cardInfo('M1a').art);
+  expect(table.cover()!.view.hand).toEqual([]);
 });
