@@ -17,6 +17,7 @@
     turn: NonNullable<Screen['bot']>;
     play: () => void;
   } = $props();
+  let name = $derived(screen.names[turn.actor]);
   let player = $derived(screen.view.players[turn.actor]);
   let timer: ReturnType<typeof setTimeout>;
   function schedule() {
@@ -38,11 +39,21 @@
     </div>
     <div class="actor line">
       <img class="avatar" src={portrait(player.rune, screen.theme)} alt="" />
-      <h2 aria-live="polite">
-        {screen.view.contest
-          ? 'Au tour de ' + screen.names[turn.actor]
-          : screen.names[turn.actor] + ' joue…'}
-      </h2>
+      <div class="fill" aria-live="polite">
+        {#if screen.effectOffer === 'winner'}
+          <h2>Récompense du lieu</h2>
+          <p>{name} peut prendre l’effet ou y renoncer.</p>
+        {:else if screen.effectOffer === 'community'}
+          <h2>Communauté</h2>
+          <p>{name} peut prendre l’effet à la place de l’Aumône.</p>
+        {:else if screen.view.contest}
+          <h2>
+            {screen.view.contest.result ? 'Effet du lieu' : 'Ronde'} · {name}
+          </h2>
+        {:else}
+          <h2>{name} joue…</h2>
+        {/if}
+      </div>
     </div>
     <Reserve {screen} seat={turn.actor} />
     {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}

@@ -184,6 +184,7 @@ export class Table {
     if (!save) return null;
     const actor = this.#actor();
     const bot = this.#bot();
+    const frame = save.state.stack.at(-1)?.kind;
     const choice =
       actor !== undefined && !bot
         ? seatChoice(this.#preferences, save.id, actor)
@@ -196,6 +197,7 @@ export class Table {
     return {
       names: save.names,
       phase: currentPhase(save.state),
+      effectOffer: frame === 'winner' || frame === 'community' ? frame : null,
       log: save.log,
       visited: save.visited,
       theme,

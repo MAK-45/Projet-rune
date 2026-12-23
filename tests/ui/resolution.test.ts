@@ -685,3 +685,34 @@ it('TH14 · une Inquisition qui clôt le lieu reste illustrée dans le bilan', (
   expect(html).toContain('Carte Intrigue');
   expect(html).toContain('Bloquer effet, Communautés et Aumônes');
 });
+
+it('TH14 · aux Taudis, passer ne prive pas IA 2 de la récompense et ne relance pas la ronde', () => {
+  const initial = round();
+  initial.contest!.at = 3;
+  initial.pieces['0:1:a'].zone = { kind: 'ready' };
+  place(initial, '1:3:a', 3);
+  const { state, log } = play(initial, pass, pass);
+  const screen = fixture(state).table.read()!;
+  const turn = {
+    actor: 1,
+    role: 'easy',
+    revision: state.revision,
+    game: 'demo',
+  } as const;
+  const html = render(TurnBar, {
+    props: {
+      screen: { ...screen, names: ['Joueur 1', 'IA 2'], log, bot: turn },
+      turn,
+      play: noop,
+    },
+  }).body;
+  expect(screen.view.contest?.result?.winner).toBe(1);
+  expect(html).toContain('>Passe<');
+  expect(html).not.toContain('Au tour de');
+  expect(html).toContain('Récompense du lieu');
+  expect(html).toContain('IA 2 peut prendre l’effet ou y renoncer.');
+  expect(html).toContain('>OK</button>');
+  expect(
+    play(state, { kind: 'takeEffect', at: 3 }).state.players[1].followers,
+  ).toBe(state.players[1].followers + 1);
+});
