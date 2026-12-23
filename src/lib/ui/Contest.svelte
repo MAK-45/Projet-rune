@@ -67,13 +67,13 @@
         {v.window === 'round' ? 'Avant vous' : 'Ronde en cours'}
       </div>
       <ol aria-label="Décisions déjà prises sur ce lieu">
-        {#each steps as { revision, pass, notes, lines, card, power, changes } (revision)}
+        {#each steps as { revision, pass, forcedPass, notes, lines, card, power, changes } (revision)}
           {#if pass != null}
             <li>
               <b style:color={colors[v.players[pass].color].tone}
                 >{screen.names[pass]}</b
               >
-              passe
+              {forcedPass ? '· Pas de décision' : 'passe'}
               {#if !tile.people.some((p) => p.seat === pass)}<small>
                   · Absent du lieu</small
                 >{/if}

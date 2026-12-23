@@ -3,7 +3,12 @@
   import Crown from '@lucide/svelte/icons/crown';
   import Chevron from '@lucide/svelte/icons/chevron-down';
   import { colors } from './setup';
-  import { notesBySeat, verdict, type Recap } from './resolution';
+  import {
+    roundDecisions,
+    notesBySeat,
+    verdict,
+    type Recap,
+  } from './resolution';
   import type { Screen } from './controller';
   import { placeArt, where, cardInfo } from './library';
   import { vignette } from './layouts/atlas';
@@ -57,6 +62,13 @@
         >
       {/each}
     </div>
+    <div class="divider eyebrow">Décisions de la ronde</div>
+    {#each roundDecisions(place, names.length) as [seat, decision] (seat)}
+      <div class="note">
+        <span class="actor">{@render player(seat)}</span>
+        <span>{decision}</span>
+      </div>
+    {/each}
   {/if}
 {/snippet}
 {#snippet notes()}

@@ -2,7 +2,7 @@
 
 ## La Cité Éternelle
 
-Le [thème unique](themes.md) présente les Prêtres disponibles en jetons de couleur. Le chiffre indique la force, la couronne identifie le Patriarche et × indique la quantité. Chaque compte rendu conserve la réserve au moment du coup.
+Le [thème unique](themes.md) présente les Prêtres disponibles en jetons de couleur. Seuls les Prêtres en main sont disponibles, Patriarche compris. Les Prêtres sur le plateau, en rituel ou dans la réserve générale sont exclus. Le chiffre indique la force, la couronne identifie le Patriarche et × indique la quantité. Chaque compte rendu conserve la réserve au moment du coup.
 
 Le bandeau du haut situe le tour et la phase. Les ressources publiques des autres cultes restent accessibles en haut sur téléphone. Le bandeau du bas rassemble les commandes du joueur actif. Toucher un lieu permet de consulter son effet et les Prêtres autorisés avec leur influence projetée. Le moteur vérifie le seuil avant la pose. Une pose payante demande confirmation et annonce le nombre de Fidèles restant.
 
@@ -36,7 +36,7 @@ Les actions publiques et les choix du joueur présentent deux colonnes. **Coût*
 
 **À vous de jouer** distingue les pouvoirs divins, les cartes Miracle et les cartes Intrigue. Poser, Renforcer, Retirer et Drain de vie proposent le choix du Prêtre dans la tuile. Avant confirmation, ces actions et Exorcisme indiquent les variations d’influence prévues. Annuler ferme l’aperçu sans engager le choix. Les autres décisions successives suivent l’ordre du moteur. Pendant le tour d’une IA, la tuile reste ouverte avec les seules informations publiques.
 
-Une seule annonce introduit la résolution. Les lieux occupés suivent l’ordre des [règles R04](rules.md). L’image, l’effet, les influences et la priorité en cours accompagnent les choix légaux. La ronde de chaque lieu commence avec un historique vide. La main, le journal et la vue du plateau restent accessibles pendant la ronde.
+Au décompte, les décisions publiques de la ronde restent visibles pour chaque joueur, même absent du lieu. « Passe » indique un choix volontaire et « Pas de décision » un passage imposé ou une absence de décision. Une seule annonce introduit la résolution. Les lieux occupés suivent l’ordre des [règles R04](rules.md). L’image, l’effet, les influences et la priorité en cours accompagnent les choix légaux. La ronde de chaque lieu commence avec un historique vide. La main, le journal et la vue du plateau restent accessibles pendant la ronde.
 
 - **Avant vous** présente uniquement les décisions publiques déjà prises sur ce lieu, dans leur ordre réel. Le premier joueur ne voit aucune ligne. Le deuxième voit la décision du premier, y compris une passe imposée. Les effets des cartes et aptitudes peuvent être relus sur place.
 - Quand le moteur annonce un pouvoir, une fenêtre indique le joueur, la divinité, le nom du pouvoir, son coût, son effet et ses conséquences publiques. Les choix privés intermédiaires ne déclenchent pas cette fenêtre.

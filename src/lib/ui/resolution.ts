@@ -167,6 +167,7 @@ export function roundSteps(place?: Recap) {
   const steps: {
     revision: number;
     pass?: number;
+    forcedPass?: boolean;
     card?: string;
     power?: string;
     changes: Change[];
@@ -185,6 +186,7 @@ export function roundSteps(place?: Recap) {
       steps.push({
         revision: entry.revision,
         pass: r.pass,
+        forcedPass: entry.forcedPass,
         card: r.playedCard ? entry.card : undefined,
         power: r.ability?.id,
         changes: [],
@@ -197,6 +199,27 @@ export function roundSteps(place?: Recap) {
     step.lines.push(...entry.lines);
   }
   return steps;
+}
+
+// Le décompte clôt la ronde. Les choix de récompense viennent ensuite.
+export function roundDecisions(place: Recap, seats: number) {
+  const decisions = new Map<number, string>();
+  for (const entry of place.entries) {
+    const r = entry.resolution;
+    if (!r) continue;
+    if (!r.privateChoice) {
+      if (r.pass != null)
+        decisions.set(r.pass, entry.forcedPass ? 'Pas de décision' : 'Passe');
+      else if (r.ability || r.playedCard) {
+        const action = r.notes?.[0];
+        if (action) decisions.set(action.seat, action.text);
+      }
+    }
+    if (r.score) break;
+  }
+  for (let seat = 0; seat < seats; seat++)
+    if (!decisions.has(seat)) decisions.set(seat, 'Pas de décision');
+  return decisions;
 }
 
 export function notesBySeat(place: Recap) {
@@ -232,7 +255,7 @@ export function verdict(score: PublicScore) {
 
 // Les variations publiques excluent déjà les pièces versées en aumône.
 export function explanations(place: Recap, seat: number) {
-  return place.entries.flatMap(({ resolution: r }) => {
+  return place.entries.flatMap(({ resolution: r, forcedPass }) => {
     if (!r) return [];
     const notes = r.notes?.filter((n) => n.seat === seat) ?? [];
     const effect = r.effectSeat === seat;
@@ -254,6 +277,8 @@ export function explanations(place: Recap, seat: number) {
       if (index >= 0)
         lines[index] = place.at === 1 ? '+1 Miracle' : '+1 Intrigue';
     }
+    if (r.pass === seat)
+      lines.unshift(forcedPass ? 'Pas de décision' : 'Passe');
     const details = lines.length
       ? [{ label: reason, text: lines.join(' · ') }]
       : [];

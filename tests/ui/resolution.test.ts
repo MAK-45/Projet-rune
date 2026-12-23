@@ -1,3 +1,4 @@
+import { reserve } from '../../src/lib/ui/priests';
 import { roundTerms } from '../../src/lib/ui/roundTerms';
 import { abilities } from '../../src/lib/ui/descriptions';
 import { existsSync } from 'node:fs';
@@ -343,7 +344,10 @@ it.each(themes)(
     const fourth = show(3);
     expect(fourth.match(/> passe/g)).toHaveLength(2);
     submit('pass');
-    table.reveal(1);
+    const scored = show(1);
+    expect(scored).toContain('Décisions de la ronde');
+    expect(scored).toContain('Voie de la loyauté');
+    expect(scored.match(/>Passe</g)).toHaveLength(3);
     const result = submit('takeEffect');
     const pages = reports(result.log, 0);
     expect(pages.map((p) => p.notice?.kind ?? p.phase?.kind)).toEqual([
@@ -353,6 +357,7 @@ it.each(themes)(
       'placement',
     ]);
     const html = renderNotice(result, pages[1]);
+    expect(html).toContain('Voie de la loyauté');
     expect(html.match(/<article/g)).toHaveLength(4);
     expect(html).toContain('+6');
     expect(html).toContain('-2');
@@ -610,4 +615,27 @@ it('B1 · un sacrifice et un retour restent distincts à solde constant', () => 
   expect(html).toContain('De retour');
   expect(html).toContain('Indisponible');
   expect(html).not.toContain('Prêtres prêts');
+});
+
+it('TH14 · un passage imposé reste distinct du choix de passer', () => {
+  const initial = round();
+  const result = play(initial, pass, pass);
+  result.log[1].forcedPass = true;
+  const screen = fixture(initial).table.read()!;
+  const html = render(PlaceRecap, {
+    props: { screen, place: result.place, live: true },
+  }).body;
+  expect(html).toContain('Pas de décision');
+  expect(html.match(/>Passe</g)).toHaveLength(1);
+});
+
+it('B1 · seuls les Prêtres en main sont disponibles, même après la résolution d’un autre lieu', () => {
+  const initial = round();
+  place(initial, '0:2:a', 8);
+  expect(reserve(initial.pieces, 0, 2)).toEqual({ values: [3], patriarch: 2 });
+  const result = play(initial, pass, pass, take);
+  expect(result.place.entries.at(-1)?.resolution?.totals?.[0]).toMatchObject({
+    ready: 3,
+    reserve: { values: [1, 3] },
+  });
 });

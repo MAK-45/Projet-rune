@@ -37,7 +37,7 @@
   </div>
   <div class="group">
     <div>
-      Chez {name}
+      En main · {name}
       {#if rack.arrivals}<small class="plus"
           >De retour ou reçus · +{rack.arrivals}</small
         >{/if}
