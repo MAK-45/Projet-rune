@@ -21,7 +21,11 @@
 
 {#if page === 'rules'}
   <div class="stack">
-    <img class="banner" src={placeArt(16)} alt="" />
+    <img
+      class="banner"
+      src={theme?.layout === 'balance' ? placeArt(4, theme) : placeArt(16)}
+      alt=""
+    />
     <h3 class="gold">Trois voies de victoire</h3>
     <p>
       Terminez un tour avec 5 Autels, 4 Foules ou 2 Invocations. Si plusieurs
@@ -29,11 +33,13 @@
     </p>
     <h3>1 · Prêcher ou prier</h3>
     <p>
-      Touchez un lieu, choisissez un jeton et touchez « Poser ». Confirmez si la
-      pose est payante. Votre influence y augmente de sa force. Les trois
-      premières poses sont gratuites, les suivantes coûtent un Fidèle sauf
-      Sauf-conduit. Le seuil du lieu est vérifié avant la pose. Avec 3 Fidèles,
-      vous pouvez poser à l’Académie puis payer 1 Fidèle.
+      Touchez un lieu, choisissez un jeton et touchez « {theme?.layout ===
+      'balance'
+        ? 'Prêcher'
+        : 'Poser'} ». Confirmez si la pose est payante. Votre influence y augmente
+      de sa force. Les trois premières poses sont gratuites, les suivantes coûtent
+      un Fidèle sauf Sauf-conduit. Le seuil du lieu est vérifié avant la pose. Avec
+      3 Fidèles, vous pouvez poser à l’Académie puis payer 1 Fidèle.
     </p>
     <p>
       Pour commencer, tentez les Taudis. Un Fidèle de plus vous ouvre le Port et

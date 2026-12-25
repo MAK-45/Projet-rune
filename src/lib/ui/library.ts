@@ -10,14 +10,18 @@ export const where = (n: number | string) =>
   data.places[Number(n) as Place]?.name ?? '';
 export const short = (at: Place) =>
   at === 7 ? 'Artisans' : at === 11 ? 'Quartier noble' : where(at);
+function artwork(theme: ReturnType<typeof themeFor>) {
+  if (typeof theme.sharedArt === 'string') return themeFor(theme.sharedArt);
+  return theme.sharedArt ? themeFor() : theme;
+}
 export function placeArt(at: number, theme = themeFor()) {
   if (at > 13) return '/obsidienne/lieu-' + at + '.webp';
-  // Les thèmes sans collection propre partagent les gravures de base.
-  if (theme.sharedArt) theme = themeFor();
+  theme = artwork(theme);
   const file = theme.art?.[at];
   return file ? '/' + theme.id + '/' + file : '/rune.svg';
 }
 export function portrait(rune: Rune | 'random', theme = themeFor()) {
+  theme = artwork(theme);
   const file = rune !== 'random' && theme.portraits?.[rune];
   if (file) return '/' + theme.id + '/' + file;
   return (

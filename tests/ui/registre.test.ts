@@ -8,7 +8,7 @@ import { configure, seats } from '../../src/lib/ui/setup';
 import { board, atAction } from '../../src/lib/ui/board';
 import { key } from '../../src/lib/ui/storage';
 import { locations } from '../../src/lib/ui/library';
-import { themeFor } from '../../src/lib/ui/themes/registry';
+import { themes, themeFor } from '../../src/lib/ui/themes/registry';
 import PlaceSheet from '../../src/lib/ui/PlaceSheet.svelte';
 import Board from '../../src/lib/ui/Board.svelte';
 import List from '../../src/lib/ui/layouts/List.svelte';
@@ -26,7 +26,7 @@ it('TH01 illustrations des thèmes et choix persistant sans créer de partie', (
   const preview = render(ThemePicker, {
     props: { current: table.deviceTheme().id, cancel: noop, apply: noop },
   }).body;
-  expect(preview.match(/<img /g)).toHaveLength(1);
+  expect(preview.match(/<img /g)).toHaveLength(themes.length);
   expect(preview).toContain('/cite/lieu-4.webp');
   expect(preview).not.toContain('/obsidienne/city.webp');
   expect(preview).not.toContain('cite.webp');

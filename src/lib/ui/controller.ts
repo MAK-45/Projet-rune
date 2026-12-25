@@ -189,10 +189,15 @@ export class Table {
       actor !== undefined && !bot
         ? seatChoice(this.#preferences, save.id, actor)
         : null;
+    // Le rideau masque les cartes, pas la préférence du prochain humain.
+    const humans = save.participants?.flatMap((p, i) =>
+      p.role === 'human' ? [i] : [],
+    );
+    const solo = humans?.length === 1;
     const theme = preference(
       this.#preferences,
       save.id,
-      this.#viewer ?? undefined,
+      this.#viewer ?? (solo ? humans[0] : bot ? undefined : actor),
     );
     return {
       names: save.names,
@@ -203,7 +208,7 @@ export class Table {
       theme,
       choice,
       bot,
-      solo: save.participants?.filter((p) => p.role === 'human').length === 1,
+      solo,
       view: viewFor(save.state, bot ? null : this.#viewer),
       covered: !bot && actor !== undefined && this.#viewer === null,
       warning: this.#warning,

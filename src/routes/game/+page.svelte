@@ -125,7 +125,7 @@
           />
         {:else if pages[0].placement}
           <PlacementBoard
-            {screen}
+            screen={{ ...screen, theme }}
             review={{
               placement: pages[0].placement,
               page: pages[0],

@@ -3,6 +3,10 @@
   import Forces from './Forces.svelte';
   import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
+  import Palette from '@lucide/svelte/icons/palette';
+  import Book from '@lucide/svelte/icons/book-open';
+  import Cards from '@lucide/svelte/icons/gallery-vertical-end';
+  import Lock from '@lucide/svelte/icons/lock-keyhole';
   import Menu from '@lucide/svelte/icons/menu';
   import History from '@lucide/svelte/icons/history';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
@@ -21,7 +25,6 @@
     board,
     projection,
     placementWarning,
-    pieceLabel,
     countAltars,
   } from './board';
   import { label, phase, detail, optionCard, source } from './decisions';
@@ -35,6 +38,8 @@
   import PlayerRail from './PlayerRail.svelte';
   import PlayerSheet from './PlayerSheet.svelte';
   import PlaceSheet from './PlaceSheet.svelte';
+  import Balance from './layouts/Balance.svelte';
+  import BalanceTiles from './layouts/BalanceTiles.svelte';
   import Gallery from './layouts/Gallery.svelte';
   import GalleryTiles from './layouts/GalleryTiles.svelte';
   import Folio from './layouts/Folio.svelte';
@@ -62,6 +67,8 @@
   } = $props();
   let v = $derived(screen.view),
     actor = $derived(v.actor!);
+  let balance = $derived(screen.theme.layout === 'balance');
+  let piece = $state<string>();
   let gallery = $derived(screen.theme.layout === 'gallery');
   let folio = $derived(screen.theme.layout === 'list');
   let tiles = $derived(board(v, screen.names, screen.visited, screen.log));
@@ -88,6 +95,22 @@
     rules: 'Règles du jeu',
     cards: 'Collection de cartes',
   });
+  const menuItems = [
+    ['overview', Expand],
+    ['all', Users],
+    ['theme', Palette],
+    ['market', Landmark],
+    ['log', History],
+    ['rules', Book],
+    ['cards', Cards],
+  ] as const;
+  let visibleItems = $derived(
+    menuItems.filter(([name]) => {
+      if (name === 'theme') return themes.length > 1;
+      if (name === 'overview' || name === 'all') return v.contest || balance;
+      return true;
+    }),
+  );
   let panel = $state<keyof typeof titles | null>(null);
   let pending = $state.raw<Action | null>(null);
   let hint = $derived(
@@ -102,7 +125,7 @@
   function choose(n: Place) {
     if (v.window === 'intention') {
       selected = n;
-      panel = gallery ? null : 'place';
+      panel = gallery || balance ? null : 'place';
       return;
     }
     if (at === n || !atAction(v.options, n)) {
@@ -123,7 +146,9 @@
   function ask(a: Action) {
     if (
       a.decision.kind === 'preach' &&
-      (panel !== 'place' || a.decision.at !== selected)
+      ((panel !== 'place' && !balance) ||
+        a.decision.at !== selected ||
+        !v.options.includes(a))
     )
       return;
     pending = a;
@@ -158,6 +183,20 @@
   <RoundScreen {screen} {tiles} open={(name) => (panel = name)}>
     <RoundActions {screen} {submit} />
   </RoundScreen>
+{:else if balance}
+  <Balance
+    {screen}
+    {tiles}
+    {selected}
+    bind:piece
+    {choose}
+    {person}
+    {dock}
+    {ask}
+    {submit}
+    inspect={(n) => (inspecting = n)}
+    open={(name) => (panel = name)}
+  />
 {:else if gallery && v.window === 'intention' && selected}
   <PlacementBoard
     {screen}
@@ -291,7 +330,13 @@
 {#if pending}
   {@const action = pending}
   {@const card = optionCard(v, action)}
-  <Sheet title="Confirmer le choix" {close}>
+  <Sheet
+    title={action.decision.kind === 'preach'
+      ? 'Pose payante'
+      : 'Confirmer le choix'}
+    compact={action.decision.kind === 'preach'}
+    {close}
+  >
     <div class="stack">
       {#if card}<Card id={card} />{/if}
       {#if action.decision.kind === 'takeEffect' || action.decision.kind === 'prayerEffect'}<img
@@ -303,11 +348,16 @@
       <h3>{label(v, action)}</h3>
       {#if action.decision.kind === 'preach'}
         {@const cost = projection(v, action)}
-        <strong>{pieceLabel(v, action.decision.piece)}</strong>
         {#if cost}
+          <strong
+            >{v.pieces[action.decision.piece].value === 'patriarch'
+              ? 'Patriarche · force après paiement'
+              : 'Prêtre'}
+            {cost.force}</strong
+          >
           {#if cost.paid}<p class="warning" role="alert">
               Attention, cette {v.players[actor].placements + 1}ᵉ pose coûte {cost.paid}
-              Fidèle. Il vous restera {cost.followers} Fidèle(s).
+              Fidèle. Il vous en restera {cost.followers}.
             </p>{/if}
           <p>
             Influence {cost.from} → {cost.to}{cost.tithe
@@ -381,7 +431,14 @@
             {count > 1 ? 'lieux occupés' : 'lieu occupé'}
           {/if}
         </small>
-        {#if gallery}
+        {#if balance}
+          <BalanceTiles
+            {tiles}
+            {screen}
+            {track}
+            choose={(n) => (inspecting = n)}
+          />
+        {:else if gallery}
           <GalleryTiles
             {tiles}
             {screen}
@@ -455,33 +512,18 @@
         page={panel}
       />
     {:else}
-      <div class="stack">
+      <div class="stack game-menu">
         <button class="primary" onclick={close}>Retour au plateau</button>
-        {#if v.contest}
-          <button class="secondary" onclick={() => (panel = 'overview')}
-            >Vue d’ensemble</button
-          >
-          <button class="secondary" onclick={() => (panel = 'all')}
-            >Tous les joueurs</button
-          >
-        {/if}
-        {#if themes.length > 1}<button
-            class="secondary full"
-            onclick={() => (panel = 'theme')}>Mon thème</button
-          >{/if}
-        <button class="secondary" onclick={() => (panel = 'market')}
-          >Marché du Palais</button
+        {#each visibleItems as [name, Icon] (name)}
+          <button class="secondary" onclick={() => (panel = name)}>
+            {#if balance}<Icon size={19} />{/if}
+            {titles[name]}
+            {#if balance}<ChevronRight size={16} />{/if}
+          </button>
+        {/each}
+        <button class="secondary" onclick={cover}
+          >{#if balance}<Lock size={19} />{/if}Masquer ma main</button
         >
-        <button class="secondary" onclick={() => (panel = 'log')}
-          >Journal public</button
-        >
-        <button class="secondary" onclick={() => (panel = 'rules')}
-          >Règles du jeu</button
-        >
-        <button class="secondary" onclick={() => (panel = 'cards')}
-          >Collection de cartes</button
-        >
-        <button class="secondary" onclick={cover}>Masquer ma main</button>
         <a href={resolve('/')} class="gold">Retour à l’accueil</a>
         <small
           >{screen.theme.name} · {screen.warning ||

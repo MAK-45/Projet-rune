@@ -1,8 +1,14 @@
 # CULTE · Interface mobile
 
+## Rapport de force
+
+Le tableau affiche les treize lieux et une colonne par culte. Les valeurs pleines montrent l’influence actuelle. Les hachures ajoutent l’apport du Prêtre choisi. Les filtres **Tous**, **Accessibles** et **En tête** utilisent les actions et le départage du moteur, avant la réponse adverse. La fiche du premier lieu est ouverte au départ. Toucher une ligne change de lieu et conserve le jeton. **Prêcher** engage la pose gratuite ou ouvre la confirmation du coût. **Prier** ouvre la confirmation de fin de placement.
+
+Sur téléphone, les ressources et la main passent en haut. La fiche compacte présente le lieu, son effet ou le motif du blocage et les commandes de pose. Toucher le nom du lieu affiche sa fiche complète. Les bilans de pose et les décisions de résolution se déplient dans le tableau. La variante sombre conserve ces interactions.
+
 ## La Cité Éternelle
 
-Le [thème unique](themes.md) présente les Prêtres disponibles en jetons de couleur. Seuls les Prêtres en main sont disponibles, Patriarche compris. Les Prêtres sur le plateau, en rituel ou dans la réserve générale sont exclus. Le chiffre indique la force, la couronne identifie le Patriarche et × indique la quantité. Chaque compte rendu conserve la réserve au moment du coup.
+Le [thème par défaut](themes.md) présente les Prêtres disponibles en jetons de couleur. Seuls les Prêtres en main sont disponibles, Patriarche compris. Les Prêtres sur le plateau, en rituel ou dans la réserve générale sont exclus. Le chiffre indique la force, la couronne identifie le Patriarche et × indique la quantité. Chaque compte rendu conserve la réserve au moment du coup.
 
 Le bandeau du haut situe le tour et la phase. En placement sur téléphone, la fiche du joueur actif apparaît en premier parmi les cultes. Le bouton **Prier** reste en haut, à côté du journal et du menu. Sur téléphone, son texte a la taille de **Tour** et sa zone tactile mesure 44 px de haut. Toucher un lieu permet de consulter son effet et les Prêtres autorisés avec leur influence projetée. Le moteur vérifie le seuil avant la pose. Une pose payante demande confirmation et annonce le nombre de Fidèles restant.
 

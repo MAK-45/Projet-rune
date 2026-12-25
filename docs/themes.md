@@ -1,14 +1,14 @@
-# CULTE · La Cité Éternelle
+# CULTE · Thèmes
 
-La Cité Éternelle est le seul thème disponible. Les anciennes préférences reviennent à cette présentation. Les sélecteurs sont masqués.
+La Cité Éternelle reste le thème par défaut. **Apparence** à l’accueil règle le choix de l’appareil. La configuration et **Menu → Mon thème** en partie permettent à chaque humain de le remplacer pour son siège. Les identifiants inconnus utilisent le défaut de l’appareil.
 
 | Identifiant stable | Nom affiché | Disposition du plateau | Accès aux treize Lieux |
 |---|---|---|---|
 | `cite` | [La Cité Éternelle](../static/cite/lieu-4.webp) | `gallery` | Treize tuiles illustrées, présences et effets sur le plateau, cultes et journal à droite sur grand écran. |
+| `rapport` | [Rapport de force](../static/rapport/lieu-6.webp) | `balance` | Tableau clair, projections hachurées et fiche du lieu sélectionné. |
+| `rapport-sombre` | Rapport de force · Sombre | `balance` | Même tableau sur fond anthracite, actions et contrastes adaptés. |
 
-Les sections suivantes décrivent le fonctionnement prévu pour de futurs thèmes.
-
-## Préférences locales proposées
+## Préférences locales
 
 | Portée | Clé de stockage local | Contenu |
 |---|---|---|
@@ -16,7 +16,7 @@ Les sections suivantes décrivent le fonctionnement prévu pour de futurs thème
 | Partie locale, y compris solo | `rune.ui.v1.local.<saveId>.<seat>` | Choix explicite du siège humain dans cette sauvegarde. |
 | Joueur en ligne sur cet appareil | `rune.ui.v1.online.theme` | Préférence du client local, conservée entre salles et reconnexions. |
 
-Ordre de résolution — choix explicite valide, sinon défaut valide, sinon Obsidienne. L'identifiant de sauvegarde est local, indépendant de la seed. Une nouvelle partie locale repart du défaut de l'appareil. Supprimer les préférences associées quand la sauvegarde est supprimée. Sans compte, aucune synchronisation entre appareils. Si le stockage est indisponible, garder les choix en mémoire et signaler qu'ils seront oubliés à la fermeture. Une valeur inconnue ou obsolète n'empêche jamais la reprise.
+Ordre de résolution — choix explicite valide, sinon défaut valide, sinon La Cité Éternelle. L'identifiant de sauvegarde est local, indépendant de la seed. Une nouvelle partie locale repart du défaut de l'appareil. Supprimer les préférences associées quand la sauvegarde est supprimée. Sans compte, aucune synchronisation entre appareils. Si le stockage est indisponible, garder les choix en mémoire et signaler qu'ils seront oubliés à la fermeture. Une valeur inconnue ou obsolète n'empêche jamais la reprise.
 
 Aucune clé de thème dans la configuration du moteur, son état, ses actions, ses événements, les entrées de l'IA, les journaux de replay ou les messages réseau. Une sauvegarde antérieure sans préférence reste valide. La simulation ne charge aucune ressource visuelle.
 
@@ -31,7 +31,7 @@ Le contrôleur de partie conserve l'acteur, la projection autorisée, la décisi
 
 ## Interactions communes aux dispositions actuelles et futures
 
-Le plateau transmet uniquement le numéro du lieu à `Board`. La pose commence dans `PlaceSheet`, qui filtre les Prêtres autorisés pour ce lieu. Le bandeau peut présenter les réserves sans permettre de présélection. Une pose payante conserve sa confirmation.
+La Cité ouvre les choix de pose dans la tuile. Rapport de force ouvre d’emblée la fiche du premier lieu et compare les projections du Prêtre sélectionné. Les commandes de pose utilisent les actions légales de la vue du joueur. Une pose payante conserve sa confirmation.
 
 Les décisions antérieures de la ronde, les explications des pouvoirs et les fiches de fin de lieu sont gérées en dehors des dispositions. Réutiliser `Contest`, `ResolutionReport` et `ResultCards`. Les thèmes fournissent les couleurs, les illustrations et les portraits. Les [scénarios TH14 et TH15](test-cases.md) parcourent le catalogue.
 
@@ -42,9 +42,9 @@ Le répertoire `src/lib/ui/themes/` contient le schéma, le registre, les préf�
 | Champ du manifeste | Contrat |
 |---|---|
 | `id`, `name`, `description`, `order` | Identifiant ASCII stable en minuscules avec chiffres et tirets, identique au dossier et unique. Nom et résumé en français, ordre entier. Les lettres A à I sont des repères de maquette. |
-| `layout` | Identifiant d'une disposition existante. Les trois dispositions sont décrites en tête du document. |
-| `scheme` | La valeur `light` applique le papier et les encres aux contrôles. Le défaut est sombre. |
-| `sharedArt` | La valeur `true` permet aux vues communes de réutiliser les illustrations de référence. Les vignettes du Registre utilisent la planche de la cité. |
+| `layout` | Identifiant d'une disposition existante. Les dispositions actives sont décrites en tête du document. |
+| `scheme` | Choisir `light` ou `dark` pour les contrôles et les panneaux. |
+| `sharedArt` | La valeur `true` partage les images de référence. Un identifiant de thème partage ses lieux et portraits, sans chaîne de références. |
 | `preview` | Illustration du thème dans son dossier ou dans le répertoire public correspondant. |
 | `colors` | Valeurs hexadécimales pour fond, surface, texte, texte secondaire, accent, cible, texte sur cible, bordure de contrôle et focus. Hériter des signes distinctifs des joueurs. |
 | `fonts` | Familles titre et texte, replis système obligatoires. Pour une police locale supplémentaire, inclure fichiers et licence. |
@@ -52,6 +52,6 @@ Le répertoire `src/lib/ui/themes/` contient le schéma, le registre, les préf�
 | `portraits` | Images facultatives par identifiant de divinité. La Cité Éternelle fournit Anubis, Cthulhu et Arachné. Les cinq autres conservent leur portrait habituel. |
 | `sectors` | Pour la carte, illustrations facultatives indexées par le premier Lieu du secteur (1, 4, 7, 10, 12). Elles ne contiennent ni numéro, ni Prêtre, ni donnée de partie. |
 
-**Exemple de thème supplémentaire.** Pour un « Jardin de jade » en grille, copier le dossier Obsidienne dans `packs/jade/`, modifier l'identifiant, le nom, le résumé, l'ordre, la palette et la vignette. Conserver `grid`. Remplacer les illustrations souhaitées et supprimer les références inutiles. Le sélecteur doit le découvrir à la prochaine construction, sans autre modification. Ce thème fictif sert de cas de test uniquement.
+**Exemple de thème supplémentaire.** Pour un « Jardin de jade » en grille, copier le dossier de La Cité dans `packs/jade/`, modifier l'identifiant, le nom, le résumé, l'ordre, la palette et la vignette. Choisir `grid`. Remplacer les illustrations souhaitées et supprimer les références inutiles. Le sélecteur doit le découvrir à la prochaine construction, sans autre modification. Ce thème fictif sert de cas de test uniquement.
 
-Pour une navigation inédite, créer une disposition réutilisable séparée qui consomme le même modèle de vue et l'enregistrer une fois dans le registre des dispositions. Tout thème pourra ensuite y faire référence. Refuser à la validation un identifiant en double, un champ requis absent, un chemin hors du dossier, une disposition inconnue ou une palette illisible. Exécuter les [tests TH](test-cases.md) sur tous les thèmes découverts. La grille, la liste et la galerie utilisent le même sélecteur.
+Pour une navigation inédite, créer une disposition réutilisable séparée qui consomme le même modèle de vue et l'enregistrer une fois dans le registre des dispositions. Tout thème pourra ensuite y faire référence. Refuser à la validation un identifiant en double, un champ requis absent, un chemin hors du dossier, une disposition inconnue ou une palette illisible. Exécuter les [tests TH](test-cases.md) sur tous les thèmes découverts. Toutes les dispositions utilisent le même sélecteur.

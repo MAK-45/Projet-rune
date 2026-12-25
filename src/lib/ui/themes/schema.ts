@@ -3,7 +3,7 @@ import { deities } from '../deities';
 import type sample from './packs/cite/theme.json';
 export type Theme = Omit<typeof sample, 'art' | 'portraits' | 'scheme'> & {
   portraits?: Partial<Record<Rune, string>>;
-  sharedArt?: boolean;
+  sharedArt?: boolean | string;
   scheme?: 'light' | 'dark';
   art?: Partial<Record<number, string>>;
 };
@@ -31,10 +31,15 @@ export function catalog(files: Record<string, Theme>) {
     )
       invalid('id');
     ids.add(t.id);
-    if (!['grid', 'list', 'gallery'].includes(t.layout)) invalid('layout');
+    if (!['grid', 'list', 'gallery', 'balance'].includes(t.layout))
+      invalid('layout');
     if (t.scheme !== undefined && !['light', 'dark'].includes(t.scheme))
       invalid('scheme');
-    if (t.sharedArt !== undefined && typeof t.sharedArt !== 'boolean')
+    if (
+      t.sharedArt !== undefined &&
+      typeof t.sharedArt !== 'boolean' &&
+      typeof t.sharedArt !== 'string'
+    )
       invalid('sharedArt');
     if (!Number.isInteger(t.order)) invalid('order');
     if (!t.preview || !image.test(t.preview)) invalid('preview');
@@ -78,5 +83,12 @@ export function catalog(files: Record<string, Theme>) {
     check('ink', 'accent', 4.5);
     return t;
   });
+  for (const t of items) {
+    if (
+      typeof t.sharedArt === 'string' &&
+      !items.some((source) => source.id === t.sharedArt && !source.sharedArt)
+    )
+      throw new Error(t.id + ' · sharedArt invalide');
+  }
   return items.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 }

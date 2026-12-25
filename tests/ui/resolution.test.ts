@@ -35,6 +35,7 @@ import PlaceRecap from '../../src/lib/ui/PlaceRecap.svelte';
 import PlaceSheet from '../../src/lib/ui/PlaceSheet.svelte';
 import Grid from '../../src/lib/ui/layouts/Grid.svelte';
 import List from '../../src/lib/ui/layouts/List.svelte';
+import BalanceTiles from '../../src/lib/ui/layouts/BalanceTiles.svelte';
 import GalleryTiles from '../../src/lib/ui/layouts/GalleryTiles.svelte';
 
 const names = ['Alix', 'Sam'];
@@ -256,7 +257,9 @@ it.each(themes)(
         ? List
         : theme.layout === 'gallery'
           ? GalleryTiles
-          : Grid;
+          : theme.layout === 'balance'
+            ? BalanceTiles
+            : Grid;
     const html = render(component, {
       props: { tiles, screen, choose: noop },
     }).body;
@@ -284,7 +287,9 @@ it.each(themes)(
         ? List
         : theme.layout === 'gallery'
           ? GalleryTiles
-          : Grid;
+          : theme.layout === 'balance'
+            ? BalanceTiles
+            : Grid;
     const html = render(component, {
       props: { tiles, screen, choose: noop },
     }).body;
@@ -371,26 +376,28 @@ it.each(themes)(
   },
 );
 
-it.each(themes)(
-  'TH15 · $id ne propose aucun bouton de Prêtre avant le choix du lieu',
-  (theme) => {
-    const { table } = fixture(game());
-    table.setDeviceTheme(theme.id);
-    const screen = table.reveal(0)!;
-    const html = render(Board, {
-      props: { screen, submit: noop, cover: noop },
-    }).body;
+it.each(themes)('TH15 · $id lie le choix du Prêtre au lieu ouvert', (theme) => {
+  const { table } = fixture(game());
+  table.setDeviceTheme(theme.id);
+  const screen = table.reveal(0)!;
+  const html = render(Board, {
+    props: { screen, submit: noop, cover: noop },
+  }).body;
+  if (theme.layout === 'balance') {
+    expect(html).toMatch(/data-at="1"[^>]+aria-pressed="true"/);
+    expect(html).toContain('Choisir le Prêtre');
+  } else {
     expect(html).not.toMatch(
       /<button[^>]+(?:aria-label="Prêtre |class="token)/,
     );
-    const tile = board(screen.view, screen.names, [])[2];
-    const sheet = render(PlaceSheet, {
-      props: { screen, tile, ask: noop },
-    }).body;
-    expect(sheet).toContain('Choisir un Prêtre');
-    expect(sheet).toContain('Prêtre 1');
-  },
-);
+  }
+  const tile = board(screen.view, screen.names, [])[2];
+  const sheet = render(PlaceSheet, {
+    props: { screen, tile, ask: noop },
+  }).body;
+  expect(sheet).toContain('Choisir un Prêtre');
+  expect(sheet).toContain('Prêtre 1');
+});
 
 it('TH14 · un bilan par lieu, les soldes restent ceux de chaque décompte', () => {
   const state = round();

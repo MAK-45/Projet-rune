@@ -5,7 +5,11 @@ import { themes, themeFor } from '../../src/lib/ui/themes/registry';
 import { preference, setPreference } from '../../src/lib/ui/themes/preferences';
 const base = themeFor();
 it('TH03 découvre La Cité et accepte un autre dossier en grille', () => {
-  expect(themes.map((t) => t.id)).toEqual(['cite']);
+  expect(themes.map((t) => t.id)).toEqual([
+    'cite',
+    'rapport',
+    'rapport-sombre',
+  ]);
   expect(placeArt(9, { ...base, id: 'test', art: {} })).toBe('/rune.svg');
   expect(
     catalog({
@@ -18,6 +22,7 @@ it('TH04 signale la propriété fautive', () => {
   for (const patch of [
     { id: '../test' },
     { layout: 'absent' },
+    { sharedArt: 'absent' },
     { preview: '../a.png' },
     { art: { 9: '../a.png' } },
     { name: '' },

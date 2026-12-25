@@ -1,0 +1,44 @@
+{
+  "id": "rapport",
+  "name": "Rapport de force",
+  "description": "Comparez les influences et simulez chaque pose sur fond clair.",
+  "order": 2,
+  "layout": "balance",
+  "scheme": "light",
+  "preview": "apercu.svg",
+  "colors": {
+    "base": "#f6f7f4",
+    "surface": "#ffffff",
+    "text": "#131719",
+    "muted": "#535e62",
+    "accent": "#233ee7",
+    "target": "#233ee7",
+    "ink": "#ffffff",
+    "border": "#81898b",
+    "focus": "#c14b0c"
+  },
+  "fonts": {
+    "title": "Arial, Helvetica, sans-serif",
+    "body": "Arial, Helvetica, sans-serif"
+  },
+  "art": {
+    "1": "lieu-1.webp",
+    "2": "lieu-2.webp",
+    "3": "lieu-3.webp",
+    "4": "lieu-4.webp",
+    "5": "lieu-5.webp",
+    "6": "lieu-6.webp",
+    "7": "lieu-7.webp",
+    "8": "lieu-8.webp",
+    "9": "lieu-9.webp",
+    "10": "lieu-10.webp",
+    "11": "lieu-11.webp",
+    "12": "lieu-12.webp",
+    "13": "lieu-13.webp"
+  },
+  "portraits": {
+    "Orcus": "portrait-anubis.webp",
+    "Saturne": "portrait-cthulhu.webp",
+    "Minerve": "portrait-arachne.webp"
+  }
+}

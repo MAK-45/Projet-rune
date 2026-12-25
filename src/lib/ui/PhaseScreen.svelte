@@ -52,7 +52,7 @@
   let art = $derived(
     location
       ? placeArt(location, theme)
-      : theme?.layout === 'gallery'
+      : theme?.layout === 'gallery' || theme?.layout === 'balance'
         ? placeArt(4, theme)
         : '/obsidienne/city.webp',
   );

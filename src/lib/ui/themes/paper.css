@@ -2,7 +2,7 @@
   --atlas: url('./packs/registre/cite.webp');
 }
 /* Le fond, les encres et les filets suivent la palette de la page active. */
-.skin[data-scheme='light'] {
+.skin[data-scheme='light']:not([data-layout='balance']) {
   --gold: var(--accent);
   --line: #9a774c66;
   --panel: var(--surface);

@@ -1,0 +1,332 @@
+.skin[data-layout='balance'] {
+  color-scheme: light;
+  --gold: var(--accent);
+  --panel: var(--surface);
+  --lime: #d4fc58;
+  --line: #cdd2d2;
+  --track: #e5e9e7;
+  --highlight: #e2e8ff;
+  --positive: #244616;
+  --positive-bg: #daf6ac;
+  --negative: #973713;
+  --negative-bg: #ffe5d9;
+  --player-red: #b13624;
+  --player-blue: #233ee7;
+  --player-green: #126649;
+  --player-yellow: #875400;
+  --player-black: #593490;
+  --button: #141819;
+  --button-label: white;
+  min-height: 100dvh;
+  font: 1rem/1.35 var(--body);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--base);
+
+  &[data-scheme='dark'] {
+    color-scheme: dark;
+    --line: #39434c;
+    --track: #2a343b;
+    --highlight: #243457;
+    --positive: #d4fc98;
+    --positive-bg: #243f2b;
+    --negative: #ffb393;
+    --negative-bg: #492927;
+    --player-red: #ff9380;
+    --player-blue: #99afff;
+    --player-green: #7de6bd;
+    --player-yellow: #f5ca66;
+    --player-black: #d5b8ff;
+    --button: var(--lime);
+    --button-label: #111617;
+  }
+
+  & .stripe,
+  & .bar .stripe {
+    background: repeating-linear-gradient(
+      120deg,
+      var(--accent) 0 2px,
+      var(--highlight) 2px 5px
+    );
+  }
+  & :is(h1, h2, h3) {
+    letter-spacing: -0.035em;
+  }
+  & .eyebrow {
+    font:
+      700 0.75rem/1.3 'Courier New',
+      monospace;
+    letter-spacing: 0.075em;
+  }
+  & .divider::before,
+  & .divider::after {
+    background: var(--line);
+  }
+  & .scroll {
+    scrollbar-color: var(--border) transparent;
+  }
+  & .avatar {
+    box-shadow: none;
+    border-radius: 8px;
+  }
+  & :is(button, a):hover:not(:disabled) {
+    filter: none;
+  }
+  & :is(.primary, .gilded, .enter, .secondary, input, select) {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: none;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+  }
+  & :is(.primary, .gilded, .enter) {
+    background: var(--button);
+    color: var(--button-label);
+    border-color: var(--button);
+    clip-path: none;
+  }
+  & :is(.primary, .gilded, .enter):hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  & :is(.secondary, .icon, button.pane, .item):hover:not(:disabled) {
+    background: var(--highlight);
+    border-color: var(--accent);
+  }
+  & :is(button, .item):disabled {
+    color: var(--muted);
+    background: var(--track);
+    border-color: var(--line);
+  }
+  & .warning {
+    background: var(--negative-bg);
+    color: var(--negative);
+    border-color: currentColor;
+  }
+  & :is(.pane, article, .transfer, .projection, .target, dialog) {
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: none;
+  }
+  & dialog {
+    border-radius: 13px;
+    box-shadow: 0 14px 60px #10142b33;
+  }
+  & dialog::backdrop {
+    background: #0d122899;
+    backdrop-filter: blur(3px);
+  }
+  & dialog header {
+    padding-block: 7px;
+  }
+  & dialog header h2 {
+    font-size: 1.45rem;
+  }
+  & dialog .icon {
+    border-radius: 8px;
+    color: var(--text);
+  }
+  & .places [aria-pressed='true'] {
+    color: var(--lime);
+  }
+  & .game-menu {
+    gap: 0;
+  }
+  & .game-menu .primary {
+    margin-bottom: 10px;
+  }
+  & .game-menu .secondary {
+    justify-content: start;
+    gap: 14px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding-inline: 8px;
+  }
+  & .game-menu .secondary svg:first-child {
+    color: var(--accent);
+  }
+  & .game-menu .secondary svg + svg {
+    margin-left: auto;
+    color: var(--muted);
+  }
+  & .game-menu small {
+    text-align: center;
+  }
+  & .track [aria-pressed='true'] {
+    color: var(--ink);
+  }
+  & .scene span {
+    background: var(--surface);
+  }
+  & article.miracle {
+    --tint: var(--player-green);
+  }
+  & article.intrigue {
+    --tint: var(--player-black);
+  }
+  & :is(.recent, .flash, .places span) {
+    color: white;
+    --muted: #f2f5ff;
+    --target: var(--lime);
+  }
+  & .flash .seal {
+    background: var(--surface);
+    box-shadow: none;
+  }
+
+  /* Configuration, transmission et bilans des tours. */
+  &.setup .center {
+    text-shadow: none;
+  }
+  &.setup .appearance {
+    margin-top: 8px;
+  }
+  &.setup main {
+    background: var(--base);
+  }
+  &.setup :is(header, footer) {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  &.setup article {
+    border-left-color: var(--tone);
+  }
+  & .item b,
+  & .plus {
+    color: var(--positive);
+  }
+  & .item .missing,
+  & .minus {
+    color: var(--negative);
+  }
+  & header:has(.funds),
+  & main:has(> .city) > header {
+    background-color: #111617;
+    color: white;
+    --gold: var(--lime);
+    --muted: #c9d1d6;
+  }
+  & header:has(.funds) .secondary {
+    color: var(--text);
+  }
+  & main:has(> .city) {
+    max-width: 970px;
+  }
+  & .city .labels {
+    position: static;
+  }
+  & .expanded .hero {
+    background:
+      linear-gradient(95deg, #0d21a4f5, #233ee765),
+      var(--picture) center/cover;
+    color: white;
+    --target: var(--lime);
+    --ink: #111617;
+  }
+  & .expanded .actor {
+    background: var(--base);
+    border-color: var(--line);
+  }
+  & .expanded section,
+  & .expanded .action,
+  & .expanded .choice {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  & .expanded .choice {
+    --type: var(--accent);
+    border-color: var(--border);
+  }
+  & .expanded .choice[data-type='Miracle'],
+  & .expanded .action small[data-kind='Miracle'] {
+    --type: var(--player-green);
+    color: var(--type);
+  }
+  & .expanded .choice[data-type='Intrigue'],
+  & .expanded .action small[data-kind='Intrigue'] {
+    --type: var(--player-black);
+    color: var(--type);
+  }
+  & .target[aria-pressed='true'] {
+    background: var(--highlight);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  & .terms > span,
+  & .purchase,
+  & .payment {
+    background: var(--negative-bg);
+    color: var(--negative);
+  }
+  & .terms .gain,
+  & .sale,
+  & .benefit,
+  & .facts .reward {
+    background: var(--positive-bg);
+    color: var(--positive);
+  }
+  & .terms .free {
+    background: var(--track);
+    color: var(--muted);
+  }
+  & .payment strong {
+    color: inherit;
+  }
+
+  /* Couverture en bichromie, comme les fiches des lieux. */
+  &.home main {
+    background: var(--base);
+  }
+  &.home .art {
+    inset: 0;
+    background: #203ae6;
+  }
+  &.home .art::before,
+  &.home .art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  &.home .art::before {
+    background: url('/rapport/lieu-4.webp') center 38% / cover;
+    filter: grayscale(1) contrast(1.3);
+    mix-blend-mode: screen;
+  }
+  &.home .art::after {
+    background: linear-gradient(transparent 6%, var(--base) 65%);
+    box-shadow: none;
+  }
+  &.home .art i,
+  &.home .enter::before,
+  &.home .subtitle span::before,
+  &.home .subtitle span::after {
+    display: none;
+  }
+  &.home h1 {
+    color: var(--text);
+    background: none;
+    filter: none;
+    font-style: italic;
+    letter-spacing: -0.075em;
+    padding: 0;
+  }
+  &.home .subtitle {
+    color: var(--accent);
+    text-shadow: none;
+    letter-spacing: 0.08em;
+  }
+  &.home nav button {
+    color: var(--text);
+  }
+  &.home nav button::before {
+    background: var(--line);
+  }
+  &.home .settings {
+    background: #111617;
+    color: var(--lime);
+    border: none;
+    box-shadow: none;
+  }
+}

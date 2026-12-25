@@ -10,6 +10,7 @@
   import { where } from './library';
   import { deities } from './deities';
   import { runes } from './setup';
+  import BalanceTiles from './layouts/BalanceTiles.svelte';
   import GalleryTiles from './layouts/GalleryTiles.svelte';
   import Contest from './Contest.svelte';
   import Sheet from './Sheet.svelte';
@@ -27,6 +28,9 @@
     open?: (name: 'menu' | 'hand' | 'log') => void;
     children: Snippet;
   } = $props();
+  let Tiles = $derived(
+    screen.theme.layout === 'balance' ? BalanceTiles : GalleryTiles,
+  );
   function locate(node: HTMLElement) {
     active = node;
     void tick().then(() => {
@@ -70,7 +74,7 @@
     {/if}
   </header>
   <div class="city scroll">
-    <GalleryTiles
+    <Tiles
       {screen}
       {tiles}
       expandedAt={screen.view.contest?.at}
@@ -82,7 +86,7 @@
           {@render children()}
         </div>
       {/snippet}
-    </GalleryTiles>
+    </Tiles>
   </div>
 </main>
 {#if inspected}

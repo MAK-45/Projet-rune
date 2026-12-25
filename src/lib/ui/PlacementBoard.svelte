@@ -16,6 +16,7 @@
   import { placeArt, portrait, where } from './library';
   import { colors } from './setup';
   import { deities } from './deities';
+  import BalanceTiles from './layouts/BalanceTiles.svelte';
   import GalleryTiles from './layouts/GalleryTiles.svelte';
   import Forces from './Forces.svelte';
   import Reserve from './Reserve.svelte';
@@ -39,6 +40,9 @@
     reveal?: () => void;
   } = $props();
 
+  let Tiles = $derived(
+    screen.theme.layout === 'balance' ? BalanceTiles : GalleryTiles,
+  );
   let v = $derived(screen.view);
   let tiles = $derived(board(v, screen.names, screen.visited));
   // Le moteur connaît déjà le prochain siège pendant la lecture du coup.
@@ -119,7 +123,7 @@
     </div>
   {/if}
   <div class="scroll city">
-    <GalleryTiles
+    <Tiles
       {screen}
       {tiles}
       selected={choice?.at}
@@ -210,7 +214,7 @@
           </section>
         {/if}
       {/snippet}
-    </GalleryTiles>
+    </Tiles>
   </div>
 </main>
 {#if inspected}
