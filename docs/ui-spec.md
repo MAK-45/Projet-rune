@@ -2,9 +2,9 @@
 
 ## Rapport de force
 
-Le tableau affiche les treize lieux et une colonne par culte. Les valeurs pleines montrent l’influence actuelle. Les hachures ajoutent l’apport du Prêtre choisi. Les filtres **Tous**, **Accessibles** et **En tête** utilisent les actions et le départage du moteur, avant la réponse adverse. La fiche du premier lieu est ouverte au départ. Toucher une ligne change de lieu et conserve le jeton. **Prêcher** engage la pose gratuite ou ouvre la confirmation du coût. **Prier** ouvre la confirmation de fin de placement.
+En placement, les fiches publiques de tous les joueurs, **Prier** et **Ma main** se trouvent en haut de l’écran. Chaque fiche ouvre le détail du culte. La couleur et le signe du joueur identifient sa colonne. Les chiffres et les barres reprennent cette couleur et indiquent uniquement les influences actuelles. Un tiret indique une absence. **En tête** compte les lieux où le joueur actif l’emporte déjà selon le départage du moteur, y compris les mises. **Accessibles** recense les lieux où au moins une pose est légale. Un cadenas indique une pose indisponible.
 
-Sur téléphone, les ressources et la main passent en haut. La fiche compacte présente le lieu, son effet ou le motif du blocage et les commandes de pose. Toucher le nom du lieu affiche sa fiche complète. Les bilans de pose et les décisions de résolution se déplient dans le tableau. La variante sombre conserve ces interactions.
+Les treize lignes sont repliées au départ. Toucher une ligne déplie son illustration, son effet, ses occupants et les Prêtres autorisés, ou explique le blocage. **Après la pose** indique le résultat du jeton sélectionné uniquement dans cette fiche. **Poser** engage la pose ou ouvre la confirmation du coût. Toucher à nouveau la ligne ou la croix referme la fiche. Une autre ligne déplace la sélection. Aucun bandeau ne recouvre le bas du tableau. Les bilans et les décisions de résolution se déplient aussi dans le tableau.
 
 ## La Cité Éternelle
 
@@ -69,7 +69,7 @@ Le Registre présente les treize lieux dans une seule liste défilante. Toucher 
 - Les animations publiques accompagnent la pose du jeton, les cartes jouées ou révélées, le décompte puis les effets de Lieu. Les mouvements durent 120 à 200 ms. La scène reste affichée 650 ms pour la pose et 1 s pour les autres événements. Le bouton « Passer l’animation » interrompt la séquence. La préférence système de réduction des mouvements ou le réglage de l’accueil supprime aussi cette attente.
 - La transmission, le retour après interruption et la perte de focus masquent les mains. La sauvegarde complète, y compris les décisions en cours, reste dans le stockage local de l’appareil sous `rune.game.local`. Le journal et les animations utilisent les événements publics. Le rideau suppose la confiance entre les joueurs, qui confirment leur identité à tour de rôle.
 
-**Vérification.** Les [scénarios Node](../tests/ui/) couvrent notamment la partie à deux et à cinq avec reprises, la projection du Port, la confidentialité, les images, le repérage par pseudo et l’ordre des révélations. La validation visuelle et tactile reste à faire sur téléphone. Vérifier en priorité la grille chargée à cinq, la lisibilité des pseudos longs, les commandes de pose en bas d’écran et le rythme des animations.
+**Vérification.** Les [scénarios Node](../tests/ui/) couvrent notamment la partie à deux et à cinq avec reprises, la projection du Port, la confidentialité, les images, le repérage par pseudo et l’ordre des révélations. La validation visuelle et tactile reste à faire sur téléphone. Vérifier en priorité la grille chargée à cinq, la lisibilité des pseudos longs, les commandes de pose dans la fiche et le rythme des animations.
 
 ## Jalon 1 · Neuf thèmes au choix de chaque joueur
 
@@ -147,7 +147,7 @@ Blanc `#FFFFFF`, graphite `#16191B`, gris ardoise `#48515B`, repère orange `#FF
 |---|---|
 | Accueil `/` | Nouvelle partie locale, reprendre la sauvegarde compatible, règles, Apparence et choix par défaut. Ajouter les IA au jalon 6 et la salle en ligne au 7. Ne montrer que les modes livrés. |
 | Configuration `/setup` | `SeatEditor` de 2–5 sièges ordonnés. Nom, couleur et symbole distincts, rune libre ou aléatoire, suggestion R01, seed optionnelle générée une fois au démarrage. Humains par défaut, puis IA par siège. Refuser les doublons de couleur ou de rune. Permettre un thème par humain, y compris le même pour plusieurs sièges. Avertir à 5. Au moins un humain dans l'interface locale. |
-| Plateau `/game` | `TurnBar` indique tour, phase, PJ, décideur, priorité éventuelle et progression 1–13. `PlayerRail` reste accessible. `Board` présente les 13 Lieux selon la disposition du thème. « Mon thème » reste accessible depuis le menu. `ActionDock` fixe la décision en bas. `EventLog` donne le dernier effet et le détail public. |
+| Plateau `/game` | `TurnBar` indique tour, phase, PJ, décideur, priorité éventuelle et progression 1–13. `PlayerRail` reste accessible. `Board` présente les 13 Lieux selon la disposition du thème. « Mon thème » reste accessible depuis le menu. En placement, le lieu sélectionné accueille les commandes. `EventLog` donne le dernier effet et le détail public. |
 | Apparence | `ThemePicker` présente les thèmes découverts, avec vignette, résumé, aperçu et choix actuel. Afficher la portée « Cet appareil » ou « Mon thème ». |
 | Détails | `PlayerSheet`, `PlaceSheet`, `HandSheet` et `MarketSheet` en panneaux refermables. Conserver sélection, position de défilement et focus. Un toucher ouvre une explication, aucune action de jeu par simple consultation. |
 | Transmission locale | `PassScreen` couvre intégralement le jeu, nomme le prochain humain, propose son réglage de thème et attend « Je suis … » avant de charger sa vue. Pas de retour vers la main précédente. |

@@ -38,6 +38,7 @@
   import PlayerRail from './PlayerRail.svelte';
   import PlayerSheet from './PlayerSheet.svelte';
   import PlaceSheet from './PlaceSheet.svelte';
+  import { standings } from './layouts/balance';
   import Balance from './layouts/Balance.svelte';
   import BalanceTiles from './layouts/BalanceTiles.svelte';
   import Gallery from './layouts/Gallery.svelte';
@@ -68,7 +69,6 @@
   let v = $derived(screen.view),
     actor = $derived(v.actor!);
   let balance = $derived(screen.theme.layout === 'balance');
-  let piece = $state<string>();
   let gallery = $derived(screen.theme.layout === 'gallery');
   let folio = $derived(screen.theme.layout === 'list');
   let tiles = $derived(board(v, screen.names, screen.visited, screen.log));
@@ -146,7 +146,7 @@
   function ask(a: Action) {
     if (
       a.decision.kind === 'preach' &&
-      ((panel !== 'place' && !balance) ||
+      (panel !== 'place' ||
         a.decision.at !== selected ||
         !v.options.includes(a))
     )
@@ -188,7 +188,7 @@
     {screen}
     {tiles}
     {selected}
-    bind:piece
+    close={closePlacement}
     {choose}
     {person}
     {dock}
@@ -436,7 +436,9 @@
             {tiles}
             {screen}
             {track}
-            choose={(n) => (inspecting = n)}
+            current={v.window === 'intention' ? standings(v, tiles) : undefined}
+            choose={(n) =>
+              v.window === 'intention' ? choose(n) : (inspecting = n)}
           />
         {:else if gallery}
           <GalleryTiles

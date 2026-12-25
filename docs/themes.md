@@ -5,8 +5,8 @@ La Cité Éternelle reste le thème par défaut. **Apparence** à l’accueil r�
 | Identifiant stable | Nom affiché | Disposition du plateau | Accès aux treize Lieux |
 |---|---|---|---|
 | `cite` | [La Cité Éternelle](../static/cite/lieu-4.webp) | `gallery` | Treize tuiles illustrées, présences et effets sur le plateau, cultes et journal à droite sur grand écran. |
-| `rapport` | [Rapport de force](../static/rapport/lieu-6.webp) | `balance` | Tableau clair, projections hachurées et fiche du lieu sélectionné. |
-| `rapport-sombre` | Rapport de force · Sombre | `balance` | Même tableau sur fond anthracite, actions et contrastes adaptés. |
+| `rapport` | [Rapport de force](../static/rapport/lieu-6.webp) | `balance` | Tableau des influences actuelles sur fond clair et choix de pose dans le lieu déplié. |
+| `rapport-sombre` | Rapport de force · Sombre | `balance` | Même tableau sur fond anthracite, commandes vert sauge et treize scènes illustrées partagées avec la version claire. |
 
 ## Préférences locales
 
@@ -31,7 +31,7 @@ Le contrôleur de partie conserve l'acteur, la projection autorisée, la décisi
 
 ## Interactions communes aux dispositions actuelles et futures
 
-La Cité ouvre les choix de pose dans la tuile. Rapport de force ouvre d’emblée la fiche du premier lieu et compare les projections du Prêtre sélectionné. Les commandes de pose utilisent les actions légales de la vue du joueur. Une pose payante conserve sa confirmation.
+La Cité et Rapport de force ouvrent les choix de pose dans le lieu sélectionné. Le plateau affiche uniquement les influences actuelles. La prévision reste dans la fiche ouverte. Les commandes de pose utilisent les actions légales de la vue du joueur. Une pose payante conserve sa confirmation.
 
 Les décisions antérieures de la ronde, les explications des pouvoirs et les fiches de fin de lieu sont gérées en dehors des dispositions. Réutiliser `Contest`, `ResolutionReport` et `ResultCards`. Les thèmes fournissent les couleurs, les illustrations et les portraits. Les [scénarios TH14 et TH15](test-cases.md) parcourent le catalogue.
 

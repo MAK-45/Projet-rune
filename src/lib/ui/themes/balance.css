@@ -2,12 +2,12 @@
   color-scheme: light;
   --gold: var(--accent);
   --panel: var(--surface);
-  --lime: #d4fc58;
+  --on-dark: #acd5c3;
   --line: #cdd2d2;
   --track: #e5e9e7;
-  --highlight: #e2e8ff;
-  --positive: #244616;
-  --positive-bg: #daf6ac;
+  --highlight: #e1efea;
+  --positive: #20513c;
+  --positive-bg: #d8eee4;
   --negative: #973713;
   --negative-bg: #ffe5d9;
   --player-red: #b13624;
@@ -25,30 +25,22 @@
 
   &[data-scheme='dark'] {
     color-scheme: dark;
-    --line: #39434c;
-    --track: #2a343b;
-    --highlight: #243457;
-    --positive: #d4fc98;
-    --positive-bg: #243f2b;
+    --line: #374342;
+    --track: #283331;
+    --highlight: #25413c;
+    --positive: #a1d6b7;
+    --positive-bg: #203e32;
     --negative: #ffb393;
     --negative-bg: #492927;
     --player-red: #ff9380;
-    --player-blue: #99afff;
-    --player-green: #7de6bd;
-    --player-yellow: #f5ca66;
-    --player-black: #d5b8ff;
-    --button: var(--lime);
+    --player-blue: #98c5f8;
+    --player-green: #83d9a1;
+    --player-yellow: #edc17a;
+    --player-black: #d2b7ee;
+    --button: var(--on-dark);
     --button-label: #111617;
   }
 
-  & .stripe,
-  & .bar .stripe {
-    background: repeating-linear-gradient(
-      120deg,
-      var(--accent) 0 2px,
-      var(--highlight) 2px 5px
-    );
-  }
   & :is(h1, h2, h3) {
     letter-spacing: -0.035em;
   }
@@ -128,7 +120,7 @@
     color: var(--text);
   }
   & .places [aria-pressed='true'] {
-    color: var(--lime);
+    color: var(--on-dark);
   }
   & .game-menu {
     gap: 0;
@@ -169,7 +161,7 @@
   & :is(.recent, .flash, .places span) {
     color: white;
     --muted: #f2f5ff;
-    --target: var(--lime);
+    --target: var(--on-dark);
   }
   & .flash .seal {
     background: var(--surface);
@@ -205,7 +197,7 @@
   & main:has(> .city) > header {
     background-color: #111617;
     color: white;
-    --gold: var(--lime);
+    --gold: var(--on-dark);
     --muted: #c9d1d6;
   }
   & header:has(.funds) .secondary {
@@ -219,15 +211,43 @@
   }
   & .expanded .hero {
     background:
-      linear-gradient(95deg, #0d21a4f5, #233ee765),
+      linear-gradient(0deg, #0d1212fa, #0d1010aa 38%, #15181219),
+      linear-gradient(90deg, #13161380, transparent 90%),
       var(--picture) center/cover;
     color: white;
-    --target: var(--lime);
+    --target: var(--on-dark);
     --ink: #111617;
   }
+  & .location-card .player,
   & .expanded .actor {
     background: var(--base);
     border-color: var(--line);
+  }
+  & .location-card .player .price,
+  & .location-card .lead {
+    color: var(--positive);
+  }
+  & .location-card .player .paid,
+  & .location-card .tithe {
+    color: var(--negative);
+  }
+  & .location-card .choice {
+    padding-top: 12px;
+  }
+  & .location-card .eyebrow::after {
+    border-color: var(--line);
+  }
+  & .location-card .token {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  & .location-card .token[aria-pressed='true'] {
+    background: var(--highlight);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  & .location-card .forecast strong {
+    color: var(--tone);
   }
   & .expanded section,
   & .expanded .action,
@@ -275,13 +295,13 @@
     color: inherit;
   }
 
-  /* Couverture en bichromie, comme les fiches des lieux. */
+  /* Conserver les couleurs du Forum sur la couverture. */
   &.home main {
     background: var(--base);
   }
   &.home .art {
     inset: 0;
-    background: #203ae6;
+    background: var(--base);
   }
   &.home .art::before,
   &.home .art::after {
@@ -291,8 +311,6 @@
   }
   &.home .art::before {
     background: url('/rapport/lieu-4.webp') center 38% / cover;
-    filter: grayscale(1) contrast(1.3);
-    mix-blend-mode: screen;
   }
   &.home .art::after {
     background: linear-gradient(transparent 6%, var(--base) 65%);
@@ -325,7 +343,7 @@
   }
   &.home .settings {
     background: #111617;
-    color: var(--lime);
+    color: var(--on-dark);
     border: none;
     box-shadow: none;
   }

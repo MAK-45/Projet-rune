@@ -4,11 +4,11 @@
   import Lock from '@lucide/svelte/icons/lock-keyhole';
   import type { Place } from '../../engine/types';
   import type { Screen } from '../controller';
-  import { type Tile, type projection, playable } from '../board';
+  import { type Tile, playable } from '../board';
   import { where } from '../library';
   import { colors } from '../setup';
   import { deities } from '../deities';
-  import { marks, abbreviated, numberLabel } from './balance';
+  import { marks, abbreviated, numberLabel, type standings } from './balance';
 
   let {
     screen,
@@ -18,7 +18,7 @@
     track,
     expanded,
     expandedAt,
-    forecasts,
+    current,
     person,
   }: {
     screen: Screen;
@@ -28,7 +28,7 @@
     choose: (at: Place) => void;
     expanded?: Snippet<[Tile]>;
     expandedAt?: Place;
-    forecasts?: Map<Place, ReturnType<typeof projection>>;
+    current?: ReturnType<typeof standings>;
     person?: (seat: number) => void;
   } = $props();
 
@@ -41,13 +41,7 @@
     })),
   );
   let max = $derived(
-    Math.max(
-      5,
-      ...tiles.flatMap((t) => [
-        forecasts?.get(t.at)?.to ?? 0,
-        ...t.people.map((p) => p.influence),
-      ]),
-    ),
+    Math.max(5, ...tiles.flatMap((t) => t.people.map((p) => p.influence))),
   );
 </script>
 
@@ -66,39 +60,47 @@
         v.players[c.seat].power +
         ' PD'}
       {#snippet heading()}
-        <b style:color={c.tone}>{c.symbol}</b>
+        <b>{c.symbol}</b>
         <span class="long">{c.name}</span>
         <span class="short"
-          >{person && c.seat === v.seat ? 'Vous' : c.name.slice(0, 3)}</span
+          >{person && c.seat === v.seat ? 'Vous' : 'J' + (c.seat + 1)}</span
         >
       {/snippet}
       {#if person}
-        <button title={name} aria-label={name} onclick={() => person?.(c.seat)}
-          >{@render heading()}</button
+        <button
+          style:color={c.tone}
+          title={name}
+          aria-label={name}
+          onclick={() => person?.(c.seat)}>{@render heading()}</button
         >
       {:else}
-        <span title={name} aria-label={name}>{@render heading()}</span>
+        <span style:color={c.tone} title={name} aria-label={name}
+          >{@render heading()}</span
+        >
       {/if}
     {/each}
-    <span class="caption">{forecasts ? 'Prévision' : 'État'}</span>
+    <span class="caption">État</span>
   </div>
   {#each tiles as tile (tile.at)}
     {@const at = tile.at}
-    {@const impact = forecasts?.get(at)}
-    {@const locked = !!forecasts && !impact}
-    {@const status = impact
-      ? impact.lead
+    {@const locked = !!current && !current.accessible.has(at)}
+    {@const lead = current?.ahead.has(at)}
+    {@const status = current
+      ? lead
         ? 'En tête'
-        : 'Devancé'
-      : locked
-        ? tile.placement && tile.placement.minimum > tile.placement.followers
-          ? 'Accès ' + tile.placement.minimum
-          : 'Bloqué'
-        : tile.champion
-          ? '✓ ' + tile.champion.name
-          : playable(v, at) && !tile.placement
-            ? 'Cible'
-            : tile.status}
+        : tile.people.length
+          ? 'Devancé'
+          : locked
+            ? tile.placement &&
+              tile.placement.minimum > tile.placement.followers
+              ? 'Accès ' + tile.placement.minimum
+              : 'Bloqué'
+            : 'Libre'
+      : tile.champion
+        ? '✓ ' + tile.champion.name
+        : playable(v, at) && !tile.placement
+          ? 'Cible'
+          : tile.status}
     <button
       class={[
         'columns lane',
@@ -110,6 +112,7 @@
       ]}
       data-at={at}
       aria-pressed={at === selected || at === expandedAt}
+      aria-expanded={expanded ? at === expandedAt : undefined}
       aria-label={[
         at,
         where(at),
@@ -118,7 +121,7 @@
         ...tile.people.map(
           (p) => p.name + ' influence ' + p.influence + ' · ' + p.description,
         ),
-        impact ? 'Influence prévue ' + impact.to : '',
+        locked ? 'Pose indisponible' : '',
       ].join(' ')}
       onclick={() => choose(at)}
     >
@@ -140,21 +143,13 @@
       </span>
       {#each columns as c (c.seat)}
         {@const presence = tile.people.find((p) => p.seat === c.seat)}
-        {@const current = presence?.influence ?? 0}
-        {@const after = c.seat === v.actor ? impact?.to : undefined}
-        {@const value = after ?? current}
         <span class="cell" style:--tone={c.tone} title={presence?.description}>
           <span class="score">
             <span class="bar">
-              <i style:width={(Math.min(current, value) / max) * 100 + '%'}></i>
-              {#if value > current}<i
-                  class="stripe"
-                  style:width={((value - current) / max) * 100 + '%'}
-                ></i>{/if}
+              <i style:width={((presence?.influence ?? 0) / max) * 100 + '%'}
+              ></i>
             </span>
-            <b class={{ projected: after !== undefined }}
-              >{value || (presence ? '0' : '–')}</b
-            >
+            <b class:absent={!presence}>{presence?.influence ?? '–'}</b>
           </span>
           {#if presence && (presence.parts.length > 1 || presence.hasAltar || presence.parts.some((p) => p.stake))}
             <span class="parts"><Forces p={presence} /></span>
@@ -164,7 +159,10 @@
       <span
         class={[
           'status',
-          { win: impact?.lead || tile.champion, loss: impact && !impact.lead },
+          {
+            win: lead || tile.champion,
+            loss: current && tile.people.length && !lead,
+          },
         ]}
       >
         {#if locked}<Lock size={13} />{/if}{status}
@@ -193,7 +191,7 @@
   }
   .labels {
     position: sticky;
-    top: 0;
+    top: var(--header-offset, 0px);
     background: var(--base);
     z-index: 1;
     border-top: 2px solid var(--text);
@@ -235,7 +233,7 @@
     color: var(--muted);
   }
   .lane {
-    scroll-margin-block: 50px 150px;
+    scroll-margin-block: calc(var(--header-offset, 0px) + 54px) 8px;
     width: 100%;
     min-height: clamp(44px, calc((100dvh - 263px) / 13), 67px);
     border-bottom: 1px solid var(--line);
@@ -282,9 +280,10 @@
   .score b {
     min-width: 16px;
     text-align: right;
+    color: var(--tone);
   }
-  .projected {
-    color: var(--accent);
+  .score b.absent {
+    color: var(--muted);
   }
   .status {
     font-size: 12px;
@@ -394,7 +393,7 @@
     }
     .locked .status {
       padding-inline: 0;
-      white-space: nowrap;
+      white-space: normal;
     }
     .locked .status :global(svg) {
       width: 11px;
@@ -403,20 +402,28 @@
     .parts {
       display: none;
     }
+    .location {
+      gap: 5px;
+    }
+    .labels button,
+    .labels > span:not(.caption) {
+      justify-content: center;
+    }
     .many .labels :is(button, span) {
       flex-direction: column;
       justify-content: center;
     }
-    .many .score {
+    .score {
       flex-direction: column-reverse;
       align-items: stretch;
     }
-    .many .score b {
+    .score b {
       text-align: center;
     }
-    .many .bar {
+    .bar {
       flex: none;
       height: 5px;
+      margin-inline: 3px;
     }
   }
   @container (max-width: 360px) {

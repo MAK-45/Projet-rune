@@ -383,14 +383,8 @@ it.each(themes)('TH15 · $id lie le choix du Prêtre au lieu ouvert', (theme) =>
   const html = render(Board, {
     props: { screen, submit: noop, cover: noop },
   }).body;
-  if (theme.layout === 'balance') {
-    expect(html).toMatch(/data-at="1"[^>]+aria-pressed="true"/);
-    expect(html).toContain('Choisir le Prêtre');
-  } else {
-    expect(html).not.toMatch(
-      /<button[^>]+(?:aria-label="Prêtre |class="token)/,
-    );
-  }
+  expect(html).not.toMatch(/data-at="\d+"[^>]+aria-pressed="true"/);
+  expect(html).not.toMatch(/<button[^>]+(?:aria-label="Prêtre |class="token)/);
   const tile = board(screen.view, screen.names, [])[2];
   const sheet = render(PlaceSheet, {
     props: { screen, tile, ask: noop },

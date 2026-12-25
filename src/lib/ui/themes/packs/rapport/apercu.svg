@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 120">
   <rect width="540" height="120" fill="#f6f7f4"/>
-  <rect width="540" height="22" fill="#111617"/>
-  <path fill="#d4fc58" d="M25 18 33 4l8 14h-5l-3-6-3 6Z"/>
+  <rect width="540" height="22" fill="#151c1c"/>
+  <path fill="#acd5c3" d="M25 18 33 4l8 14h-5l-3-6-3 6Z"/>
   <path stroke="#b6bfca" stroke-width="4" d="M50 11h65m305 0h35m15 0h24"/>
-  <rect x="22" y="58" width="337" height="26" fill="#233ee7" opacity=".17"/>
+  <rect x="22" y="58" width="337" height="26" fill="#3473aa" opacity=".17"/>
   <path stroke="#131719" stroke-width="6" d="M33 42h56M33 71h73M33 99h44"/>
-  <path stroke="#233ee7" stroke-width="10" d="M131 42h41m-41 29h72m-72 28h23"/>
+  <path stroke="#3473aa" stroke-width="10" d="M131 42h41m-41 29h72m-72 28h23"/>
   <path stroke="#e26750" stroke-width="10" d="M226 42h58m-58 29h35m-35 28h45"/>
-  <path stroke="#81ac50" stroke-width="10" d="M306 42h13m-13 29h37m-37 28h25"/>
-  <rect x="381" y="32" width="135" height="77" rx="6" fill="#233ee7"/>
-  <path fill="#d4fc58" d="M392 42h40v10h-40z"/>
-  <path fill="#abbcff" d="M395 98v-5h104v5zm6-9V72h9v17zm28 0V72h9v17zm28 0V72h9v17zm28 0V72h9v17zm-90-21 52-14 52 14z"/>
+  <path stroke="#d5a053" stroke-width="10" d="M306 42h13m-13 29h37m-37 28h25"/>
+  <rect x="381" y="32" width="135" height="77" rx="6" fill="#674633"/>
+  <path fill="#acd5c3" d="M392 42h40v10h-40z"/>
+  <path fill="#e6c6a2" d="M395 98v-5h104v5zm6-9V72h9v17zm28 0V72h9v17zm28 0V72h9v17zm28 0V72h9v17zm-90-21 52-14 52 14z"/>
 </svg>

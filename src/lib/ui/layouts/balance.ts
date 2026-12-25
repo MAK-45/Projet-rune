@@ -1,21 +1,19 @@
 import type { View } from '../../engine';
-import { atAction, placementChoices, projection, type Tile } from '../board';
+import { position, ranking } from '../../engine/preview';
+import { playable, type Tile } from '../board';
 
-// Le Prêtre reste sélectionné quand on change de lieu, y compris pour consulter un seuil.
-export function forecasts(view: View, tiles: Tile[], piece?: string) {
-  const first = view.options.find(
-    (a) => a.decision.kind === 'preach',
-  )?.decision;
-  const priests =
-    first?.kind === 'preach' ? placementChoices(view, first.at) : [];
-  const selected = priests.find((p) => p.piece === piece) ?? priests[0];
-  const rows = tiles.map((tile) => {
-    const action = selected && atAction(view.options, tile.at, selected.piece);
-    return { tile, action, impact: action && projection(view, action) };
-  });
-  const accessible = rows.filter((r) => r.impact);
-  const ahead = accessible.filter((r) => r.impact?.lead);
-  return { priests, selected, groups: [rows, accessible, ahead] };
+// Le classement décrit le plateau avant toute pose, même sur les lieux verrouillés.
+export function standings(view: View, tiles: Tile[]) {
+  const state = position(view, view.actor ?? 0);
+  const accessible = tiles.filter((t) => playable(view, t.at));
+  const ahead = tiles.filter(
+    (t) => t.people.length && ranking(state, t.at).winner === view.actor,
+  );
+  return {
+    groups: [tiles, accessible, ahead],
+    accessible: new Set(accessible.map((t) => t.at)),
+    ahead: new Set(ahead.map((t) => t.at)),
+  };
 }
 
 export const numberLabel = (n: number) => String(n).padStart(2, '0');

@@ -88,7 +88,8 @@
     </div>
     <div class="line between bottom">
       <div class="forecast" aria-live="polite">
-        Influence <strong>{impact.from} → {impact.to}</strong>
+        {#if screen.theme.layout === 'balance'}Après la pose{:else}Influence{/if}
+        <strong>{impact.from} → {impact.to}</strong>
         <small class={['line', { lead: impact.lead }]}>
           {#if impact.lead}<TrendingUp size={15} />{/if}
           {impact.lead ? 'En tête' : 'Derrière'}{impact.tied ? ' aux PD' : ''}

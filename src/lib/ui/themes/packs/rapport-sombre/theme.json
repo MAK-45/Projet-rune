@@ -7,15 +7,15 @@
   "scheme": "dark",
   "preview": "apercu.svg",
   "colors": {
-    "base": "#101519",
-    "surface": "#1b2228",
-    "text": "#f1f5f6",
-    "muted": "#b3c1ca",
-    "accent": "#99afff",
-    "target": "#d4fc58",
-    "ink": "#111617",
-    "border": "#748590",
-    "focus": "#ffd06a"
+    "base": "#111817",
+    "surface": "#1b2423",
+    "text": "#f3f4ee",
+    "muted": "#b8c5c1",
+    "accent": "#acd5c3",
+    "target": "#acd5c3",
+    "ink": "#14201e",
+    "border": "#768884",
+    "focus": "#e3b58a"
   },
   "fonts": {
     "title": "Arial, Helvetica, sans-serif",
