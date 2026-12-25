@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlayedCard from './PlayedCard.svelte';
   import CostBenefit from './CostBenefit.svelte';
   import { deities } from './deities';
   import { abilities } from './descriptions';
@@ -41,8 +42,22 @@
   </div>
   <CostBenefit
     id={decision.card ?? decision.power!}
-    impact={{ seat, changes: decision.changes }}
+    impact={{
+      seat,
+      changes: decision.changes,
+      variant: decision.notes[0]?.play?.variant,
+    }}
   />
+  {#if card}
+    <p>{card.text}</p>
+    {#if decision.notes[0]?.play?.target}<strong
+        >Cible · {decision.notes[0].play.target}</strong
+      >{/if}
+  {:else}
+    {#each decision.notes as note, i (i)}
+      {#if note.play}<PlayedCard play={note.play} seat={note.seat} />{/if}
+    {/each}
+  {/if}
 </div>
 
 <style>

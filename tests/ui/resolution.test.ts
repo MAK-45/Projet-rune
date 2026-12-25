@@ -25,7 +25,7 @@ import {
 import type { Entry } from '../../src/lib/ui/storage';
 import { themes, themeFor } from '../../src/lib/ui/themes/registry';
 import { data, locations, placeArt, portrait } from '../../src/lib/ui/library';
-import { setup } from '../engine/ability-fixtures';
+import { setup, ability, pick } from '../engine/ability-fixtures';
 import { playerBalances } from '../../src/lib/ui/balances';
 import ResolutionReport from '../../src/lib/ui/ResolutionReport.svelte';
 import TurnBar from '../../src/lib/ui/TurnBar.svelte';
@@ -163,6 +163,15 @@ it('R04 · Inquisition et Prise de contrôle, le bilan survit au nettoyage immé
     { kind: 'play', card: 'I10a' },
     { kind: 'play', card: 'I11a' },
   );
+  const notices = reports(result.log, 0).map((page) => page.notice);
+  expect(notices.map((notice) => notice?.kind)).toEqual([
+    'card',
+    'card',
+    'result',
+  ]);
+  expect(
+    notices.slice(0, 2).map((n) => n?.kind === 'card' && n.entry.card),
+  ).toEqual(['I10a', 'I11a']);
   expect(result.place.score).toEqual({
     winner: 1,
     blocked: true,
@@ -548,6 +557,71 @@ it('TH14c · Larcin indique le gain réel sans révéler la carte transférée',
     benefit: '+1 carte reçue',
   });
   expect(JSON.stringify(step)).not.toContain('M3b');
+});
+
+it.each(themes)(
+  'TH14h · $id montre le Gain joué par Duplicité et garde la défausse secrète',
+  (theme) => {
+    const s = setup('Mars');
+    deal(s, 0, 'M1a', 'M7c');
+    const { state, log, place } = play(
+      s,
+      ability('MARS1'),
+      pick('M1a', 'card'),
+      pick('M7c', 'card'),
+      { kind: 'pick', choice: { field: 'variant', value: 'coins' } },
+    );
+    const pages = reports(log, 0);
+    expect(pages.map((page) => page.notice?.kind)).toEqual(['ability']);
+    const screen = fixture(state).table.read()!;
+    const html = render(ResolutionReport, {
+      props: { screen, theme, notice: pages[0].notice!, next: noop },
+    }).body;
+    expect(html).toContain('Duplicité');
+    expect(html).toContain('Gain');
+    expect(html).toContain('Sceau noir');
+    expect(html).toContain('Gagnez 1 Fidèle ou 4 pièces.');
+    expect(html).toContain('+4 Pièces');
+    expect(html).toContain('carte-7.webp');
+    expect(html).not.toContain('Joue Gain');
+    expect(html + JSON.stringify(log)).not.toContain('M1a');
+    expect(roundSteps(place)).toHaveLength(1);
+  },
+);
+
+it('TH14h · le Miracle est annoncé après le choix public de sa cible', () => {
+  const s = round();
+  deal(s, 0, 'M3b', 'M1a');
+  const { state, log } = play(s, { kind: 'play', card: 'M3b' }, pick('0:1:a'));
+  expect(reports(log.slice(0, 1), 0)).toEqual([]);
+  const pages = reports(log, 0);
+  expect(pages.map((p) => p.notice?.kind)).toEqual(['card']);
+  const screen = fixture(state).table.read()!;
+  const html = render(ResolutionReport, {
+    props: {
+      screen,
+      theme: screen.theme,
+      notice: pages[0].notice!,
+      next: noop,
+    },
+  }).body;
+  expect(html).toContain('+7 influence');
+  expect(html).toContain('Prêtre de force 1');
+  expect(html).toContain('Continuer');
+  expect(html).not.toContain('M1a');
+  expect(reports(log, state.revision)).toEqual([]);
+});
+
+it('TH14h · trois Intrigues jouées par le même pouvoir restent visibles dans leur ordre', () => {
+  const s = setup('Fortuna', true);
+  deal(s, 1, ...s.piles.intrigue.filter((c) => c !== 'I4a'));
+  const { state, log } = play(s, ability('F3'), pick('0:3:a'));
+  const [page] = reports(log, 0);
+  const screen = fixture(state).table.read()!;
+  const html = render(ResolutionReport, {
+    props: { screen, theme: screen.theme, notice: page.notice!, next: noop },
+  }).body;
+  expect(html.match(/carte-11.webp/g)).toHaveLength(3);
 });
 
 it('TH14c · Gain affiche le choix résolu et conserve le secret des autres cartes', () => {

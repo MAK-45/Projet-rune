@@ -2,6 +2,8 @@
 
 **Jalons 1 à 6 terminés.** Moteur et simulation sur `new_1`. Les 100 parties standard ont abouti. Deux dépassements en diagnostic aléatoire sont consignés dans le [bilan](docs/ai.md). L’auteur a validé les thèmes A et B du jalon 5. La [version HTML autonome](docs/CULTE.html) de `new_3` utilise La Cité Éternelle par défaut.
 
+**À valider depuis `cd77cc4`.** Chaque carte jouée est illustrée et expliquée dans tous les thèmes, y compris les cartes jouées par un pouvoir. Rapport de force présente les joueurs en fiches carrées en haut du tableau. Voir les [contrôles TH14h et TH15g](docs/test-cases.md).
+
 **À valider depuis `ac9890e`.** [Rapport de force](docs/themes.md) ajoute un tableau clair ou sombre. Depuis le retour sur `085b0a4`, le classement reflète les présences actuelles et les commandes de pose se déplient dans le lieu choisi. Voir [le scénario TH15g](docs/test-cases.md).
 
 **Mise à jour validée par l’auteur sur `new_3`.** Le jeu prend le nom de CULTE. La validation couvre les noms et portraits des huit divinités, le Registre en liste continue, le choix du Prêtre depuis le lieu, la confirmation des poses payantes, le symbole des Autels et la résolution pas à pas avec bilan par lieu. Les 613 tests ont réussi.

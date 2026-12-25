@@ -6,7 +6,13 @@ import { engine, type GameState } from '../engine';
 import { assertInvariants } from '../engine/invariants';
 import type { Store } from './themes/preferences';
 
+export type PublicPlay = {
+  id: string;
+  variant?: 'followers' | 'coins';
+  target?: string;
+};
 export type PlaceNote = {
+  play?: PublicPlay;
   seat: number;
   text: string;
   kind: 'move' | 'gain' | 'alms' | 'resource';

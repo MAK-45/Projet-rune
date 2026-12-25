@@ -4,7 +4,7 @@ import { localInfluence, patriarchStrength } from '../engine/influence';
 import { eventsFor, type EventRecord, type GameState } from '../engine';
 import { abilities, effects } from './descriptions';
 import { where, cardInfo } from './library';
-import type { Entry, PlaceNote } from './storage';
+import type { Entry, PlaceNote, PublicPlay } from './storage';
 
 export function record(
   before: GameState,
@@ -19,8 +19,13 @@ export function record(
     cues: [],
   };
   const notes: PlaceNote[] = [];
-  function note(seat: number, text: string, kind: PlaceNote['kind'] = 'move') {
-    if (before.contest) notes.push({ seat, text, kind });
+  function note(
+    seat: number,
+    text: string,
+    kind: PlaceNote['kind'] = 'move',
+    play?: PublicPlay,
+  ) {
+    if (before.contest) notes.push({ seat, text, kind, play });
   }
   const alms = new Map<number, number>();
   if (before.contest) {
@@ -138,6 +143,8 @@ export function record(
         note(
           Number(a),
           (code === 'play' ? 'Joue ' : 'Révèle ') + cardInfo(String(b)).title,
+          'move',
+          code === 'play' ? { id: String(b) } : undefined,
         );
         entry.card = String(b);
         text =
@@ -148,6 +155,21 @@ export function record(
           cardInfo(entry.card).text;
         entry.cues.push({ kind: 'card', title: text, card: entry.card });
         break;
+      case 'miracle': {
+        // Le choix n'est public qu'au moment où le Miracle est effectivement joué.
+        const play = notes.at(-1)?.play;
+        if (!play || play.id !== b) break;
+        if (c === 'followers' || c === 'coins') play.variant = c;
+        else if (typeof c === 'string' && before.pieces[c]) {
+          const value = before.pieces[c].value;
+          play.target =
+            (value === 'patriarch'
+              ? 'Patriarche'
+              : 'Prêtre de force ' + value) +
+            (typeof price === 'number' ? ' → ' + where(price) : '');
+        }
+        break;
+      }
       case 'ability':
         if (entry.resolution)
           entry.resolution.ability = { seat: Number(a), id: String(b) };

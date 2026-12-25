@@ -1,5 +1,6 @@
 import { abilities, effects } from './descriptions';
 import { cards } from './library';
+import type { PublicPlay } from './storage';
 import type { Change } from './balances';
 
 // Libellés courts des effets. Les conditions complètes restent dans la fiche.
@@ -59,7 +60,11 @@ const costs: Record<string, string> = {
   MARS2:
     'Immobiliser un Prêtre de force 3 ou plus pour ce tour et rendre jusqu’à 3 autres Prêtres ordinaires',
 };
-export type PublicImpact = { seat: number; changes: Change[] };
+export type PublicImpact = {
+  seat: number;
+  changes: Change[];
+  variant?: PublicPlay['variant'];
+};
 export function roundTerms(id: string, impact?: PublicImpact) {
   const card = cards.find((c) => c.id === id);
   const key = card?.effect ?? id;
@@ -89,6 +94,15 @@ export function roundTerms(id: string, impact?: PublicImpact) {
     const coins = gain('coins');
     const plus = (count: number, noun: string) =>
       '+' + count + ' ' + noun + (count > 1 ? 's' : '');
+    // Une dépense du pouvoir ou un bonus de Privilège peut masquer le choix de Gain.
+    if (card?.effect === 'M7' && impact.variant)
+      return {
+        cost,
+        benefit: plus(
+          card[impact.variant],
+          impact.variant === 'coins' ? 'Pièce' : 'Fidèle',
+        ),
+      };
     if (key === 'I6' && received)
       benefit = plus(received, 'carte') + (received > 1 ? ' reçues' : ' reçue');
     if ((key === 'U2' || key === 'F1') && received)

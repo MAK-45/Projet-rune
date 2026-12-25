@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlayedCard from './PlayedCard.svelte';
   import CostBenefit from './CostBenefit.svelte';
   import { colors } from './setup';
   import Forces from './Forces.svelte';
@@ -106,7 +107,10 @@
                     </span>
                     {#if lines.length}<span aria-hidden="true">⌄</span>{/if}
                   </span>
-                  <CostBenefit {id} impact={{ seat, changes }} />
+                  <CostBenefit
+                    {id}
+                    impact={{ seat, changes, variant: notes[0].play?.variant }}
+                  />
                 {:else}
                   <b style:color={colors[actor.color].tone}
                     >{screen.names[seat]}</b
@@ -121,7 +125,9 @@
                 </details>
               {:else}{@render summary()}{/if}
               {#each notes.slice(1) as note, i (i)}
-                {#if !id || note.kind !== 'resource' || note.seat !== seat}
+                {#if note.play}
+                  <PlayedCard play={note.play} seat={note.seat} />
+                {:else if !id || note.kind !== 'resource' || note.seat !== seat}
                   <div>
                     {#if notes[i].seat !== note.seat}
                       <b style:color={colors[v.players[note.seat].color].tone}

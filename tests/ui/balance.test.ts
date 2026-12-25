@@ -45,6 +45,10 @@ it.each(themes.filter((t) => t.layout === 'balance'))(
     expect(html).toContain('Libre');
     expect(html).toContain('Prier');
     expect(html).toContain('Ma main');
+    expect(html).toContain('Situation des joueurs');
+    expect(html.match(/class="rack /g)).toHaveLength(2);
+    expect(html).toContain('Patriarche · Fafnir');
+    expect(html).toContain('Patriarche · Tiamat');
     const { groups } = standings(view, tiles);
     expect(groups[2]).toEqual([]);
     expect(groups[1]).not.toContain(tiles[12]);

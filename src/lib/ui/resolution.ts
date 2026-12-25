@@ -19,6 +19,7 @@ export type Report = Pick<
   placement?: Placement;
   notice?:
     | { kind: 'result'; place: Recap }
+    | { kind: 'card'; seat: number; entry: Entry }
     | { kind: 'ability'; seat: number; id: string; entry: Entry };
   at?: number;
   lines: string[];
@@ -101,6 +102,8 @@ export function reports(log: Entry[], revision: number, solo = false) {
           notice: { kind: 'result', place },
         });
     }
+    // Un pouvoir et ses cartes partagent une fiche, dans l’ordre des événements publics.
+    const play = resolution?.notes?.find((note) => note.play);
     if (resolution?.ability) {
       pages.unshift({
         title: 'Pouvoir divin',
@@ -108,6 +111,14 @@ export function reports(log: Entry[], revision: number, solo = false) {
         turn,
         lines,
         notice: { kind: 'ability', ...resolution.ability, entry: log[i] },
+      });
+    } else if (resolution && play) {
+      pages.unshift({
+        title: 'Carte jouée',
+        at: resolution.at,
+        turn,
+        lines,
+        notice: { kind: 'card', seat: play.seat, entry: log[i] },
       });
     }
     if (resolution) continue;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlayedCard from './PlayedCard.svelte';
   import CostBenefit from './CostBenefit.svelte';
   import { tick } from 'svelte';
   import Crown from '@lucide/svelte/icons/crown';
@@ -28,18 +29,18 @@
   let place = $derived(notice.kind === 'result' ? notice.place : undefined);
   let at = $derived(
     place?.at ??
-      (notice.kind === 'ability' ? notice.entry.resolution?.at : undefined),
+      (notice.kind !== 'result' ? notice.entry.resolution?.at : undefined),
   );
   let score = $derived(place?.score);
   let turn = $derived(
-    notice.kind === 'ability' ? notice.entry.turn : notice.place.turn,
+    notice.kind !== 'result' ? notice.entry.turn : notice.place.turn,
   );
   function focusHeading(node: HTMLElement) {
     void tick().then(() => node.focus({ preventScroll: true }));
   }
 </script>
 
-<main class={{ power: notice.kind === 'ability' }}>
+<main class={{ power: notice.kind !== 'result' }}>
   <section aria-labelledby="heading">
     <div class="scroll">
       <header>
@@ -52,7 +53,11 @@
         {/if}
         <div class="caption">
           <div class="eyebrow">
-            Tour {turn} · {place ? 'Lieu résolu' : 'Pouvoir divin'}
+            Tour {turn} · {place
+              ? 'Lieu résolu'
+              : notice.kind === 'card'
+                ? 'Carte jouée'
+                : 'Pouvoir divin'}
           </div>
           <h1 id="heading" tabindex="-1" {@attach focusHeading}>
             {at} · {where(at ?? 0)}
@@ -67,9 +72,11 @@
           {/if}
         </div>
       </header>
-      {#if notice.kind === 'ability'}
+      {#if notice.kind !== 'result'}
         {@const actor = screen.view.players[notice.seat]}
-        {@const info = abilities[notice.id]}
+        {@const info =
+          notice.kind === 'ability' ? abilities[notice.id] : undefined}
+        {@const notes = notice.entry.resolution?.notes ?? []}
         <div class="explanation stack" style:--tone={colors[actor.color].tone}>
           <div class="line">
             <img class="avatar" alt="" src={portrait(actor.rune, theme)} />
@@ -77,51 +84,67 @@
               <b style:color="var(--tone)"
                 >{screen.names[notice.seat]} · {deities[actor.rune]}</b
               >
-              <h2>{info.name}</h2>
+              {#if info}<h2>{info.name}</h2>{/if}
             </div>
           </div>
-          {#if notice.id === 'MARS2'}
-            <div class="payment">
-              <strong>Coût du rituel</strong>{info.cost}. Le Patriarche peut
-              remplir ce rôle.
-            </div>
-            <div class="payment">
-              <strong>Prêtres à rendre</strong>Rendre à la réserve 3 autres
-              Prêtres ordinaires disponibles, ou tous ceux qui restent s’il y en
-              a moins de 3. Le Patriarche est exclu.
-            </div>
-            <div class="payment benefit">
-              <strong>Bénéfice</strong>Prendre un Prêtre de force 5 dans la
-              réserve et le poser ici.
-            </div>
-          {:else}
-            <CostBenefit
-              id={notice.id}
-              impact={{
-                seat: notice.seat,
-                changes: notice.entry.resolution?.changes ?? [],
-              }}
-            />
-            <p>{info.text}</p>
+          {#if notice.kind === 'ability' && info}
+            {#if notice.id === 'MARS2'}
+              <div class="payment">
+                <strong>Coût du rituel</strong>{info.cost}. Le Patriarche peut
+                remplir ce rôle.
+              </div>
+              <div class="payment">
+                <strong>Prêtres à rendre</strong>Rendre à la réserve 3 autres
+                Prêtres ordinaires disponibles, ou tous ceux qui restent s’il y
+                en a moins de 3. Le Patriarche est exclu.
+              </div>
+              <div class="payment benefit">
+                <strong>Bénéfice</strong>Prendre un Prêtre de force 5 dans la
+                réserve et le poser ici.
+              </div>
+            {:else}
+              <CostBenefit
+                id={notice.id}
+                impact={{
+                  seat: notice.seat,
+                  changes: notice.entry.resolution?.changes ?? [],
+                }}
+              />
+              <p>{info.text}</p>
+            {/if}
           {/if}
-          <details>
-            <summary>Prêtre, jeton ou Patriarche ?</summary>
-            <p>
-              Un Prêtre ordinaire est un jeton numéroté de 1 à 5. Le Patriarche
-              porte une couronne. Un Prêtre disponible est chez son
-              propriétaire, libre d’agir.
-            </p>
-            <p>
-              Un rituel immobilise le Prêtre jusqu’à la fin du tour. Un
-              sacrifice le rend à la réserve générale.
-            </p>
-            <p>
-              Pour défausser une carte, le joueur peut choisir dans sa main, ses
-              Privilèges ou sa Suprématie.
-            </p>
-          </details>
-          {#each notice.entry.resolution?.notes ?? [] as note, i (i)}
-            {#if note.text !== info.name}
+          {#each notes as note, i (i)}
+            {#if note.play}
+              <PlayedCard
+                play={note.play}
+                seat={note.seat}
+                changes={notice.kind === 'card' &&
+                notice.entry.resolution?.playedCard
+                  ? notice.entry.resolution.changes
+                  : undefined}
+              />
+            {/if}
+          {/each}
+          {#if info}
+            <details>
+              <summary>Prêtre, jeton ou Patriarche ?</summary>
+              <p>
+                Un Prêtre ordinaire est un jeton numéroté de 1 à 5. Le
+                Patriarche porte une couronne. Un Prêtre disponible est chez son
+                propriétaire, libre d’agir.
+              </p>
+              <p>
+                Un rituel immobilise le Prêtre jusqu’à la fin du tour. Un
+                sacrifice le rend à la réserve générale.
+              </p>
+              <p>
+                Pour défausser une carte, le joueur peut choisir dans sa main,
+                ses Privilèges ou sa Suprématie.
+              </p>
+            </details>
+          {/if}
+          {#each notes as note, i (i)}
+            {#if !note.play && note.text !== info?.name}
               <div class="impact">
                 <b
                   style:color={colors[screen.view.players[note.seat].color]
@@ -287,8 +310,8 @@
     margin-top: 3px;
   }
   .explanation .avatar {
-    width: 64px;
-    height: 64px;
+    width: 54px;
+    height: 54px;
   }
 
   .impact {
@@ -296,6 +319,11 @@
     padding-top: 8px;
   }
   @media (max-width: 740px) {
+    .explanation {
+      padding: 14px;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
     main {
       padding-inline: 7px;
     }
