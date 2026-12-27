@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import Reserve from './Reserve.svelte';
   import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
@@ -29,7 +30,8 @@
 <main class="transfer" style:--tone={colors[p.color].tone}>
   <section class="stack center">
     <h3 class="line title">
-      <img src="/rune.svg" width="21" alt="" /> CULTE · Tour {screen.view.turn}
+      <img src={base + '/rune.svg'} width="21" alt="" /> CULTE · Tour {screen
+        .view.turn}
     </h3>
     {#if contest || last}
       <div

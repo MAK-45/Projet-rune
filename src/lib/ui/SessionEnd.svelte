@@ -6,7 +6,8 @@
   import { countAltars } from './board';
   import { ways, portrait } from './library';
   import EventLog from './EventLog.svelte';
-  let { screen }: { screen: Screen } = $props();
+  let { screen, online = false }: { screen: Screen; online?: boolean } =
+    $props();
   let v = $derived(screen.view),
     result = $derived(v.outcome!);
   let seats = $derived(
@@ -38,8 +39,10 @@
       </p>
     </article>
   {/each}
-  <a class="primary" href={resolve('/setup')}>Nouvelle partie</a>
-  <a class="secondary" href={resolve('/')}>Accueil</a>
+  {#if !online}<a class="primary" href={resolve('/setup')}>Nouvelle partie</a>
+    <a class="secondary" href={resolve('/')}>Accueil</a>{:else}<p>
+      Ouvrez le menu du salon pour quitter la table ou préparer une revanche.
+    </p>{/if}
   <details>
     <summary>Journal de la partie</summary><EventLog {screen} />
   </details>

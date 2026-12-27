@@ -20,6 +20,8 @@ export default defineConfig(
     languageOptions: {
       parserOptions: { parser: ts.parser },
       globals: {
+        URL: 'readonly',
+        SubmitEvent: 'readonly',
         document: 'readonly',
         window: 'readonly',
         localStorage: 'readonly',

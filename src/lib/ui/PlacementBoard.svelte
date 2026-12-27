@@ -25,11 +25,13 @@
 
   let {
     screen,
+    online = false,
     choice,
     review,
     reveal,
   }: {
     screen: Screen;
+    online?: boolean;
     choice?: {
       at: Place;
       choose: (at: Place) => void;
@@ -104,10 +106,18 @@
         /></button
       >
     {:else}
-      <b class="fill">Tour {v.turn} · Placement</b>
+      <b class="fill"
+        >Tour {v.turn} · {screen.phase?.kind === 'trade'
+          ? 'Commerce'
+          : screen.phase?.kind === 'prayer'
+            ? 'Prière'
+            : screen.phase?.kind === 'celebration'
+              ? 'Célébration'
+              : 'Placement'}</b
+      >
     {/if}
     <button class="gold" onclick={() => (reserveOpen = true)}>Réserve</button>
-    <a class="gold" href={resolve('/')}>Accueil</a>
+    {#if !online}<a class="gold" href={resolve('/')}>Accueil</a>{/if}
   </header>
   {#if screen.warning}<p class="warning">{screen.warning}</p>{/if}
   {#if !review && !choice}

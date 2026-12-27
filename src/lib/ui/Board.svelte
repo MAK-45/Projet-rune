@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import Reserve from './Reserve.svelte';
   import Forces from './Forces.svelte';
   import { deities } from '$lib/ui/deities';
@@ -58,9 +59,10 @@
     screen,
     submit,
     cover,
-
+    online = false,
     changeTheme,
   }: {
+    online?: boolean;
     changeTheme?: (id: string | null) => void;
     screen: Screen;
     submit: (action: Action, piece?: string) => void;
@@ -199,6 +201,7 @@
   />
 {:else if gallery && v.window === 'intention' && selected}
   <PlacementBoard
+    {online}
     {screen}
     choice={{ at: selected, choose, close: closePlacement, submit }}
   />
@@ -234,7 +237,7 @@
         class="logo title"
         aria-label="Menu de la partie"
         onclick={() => (panel = 'menu')}
-        ><img alt="" src="/rune.svg" width="21" />CULTE</button
+        ><img alt="" src={base + '/rune.svg'} width="21" />CULTE</button
       >
       <div class="phase fill ellipsis" aria-live="polite">
         Tour {v.turn} <span>◆</span>
@@ -302,7 +305,7 @@
             {/key}
           {:else}
             <div class="empty line">
-              <img src="/rune.svg" alt="" width="26" />
+              <img src={base + '/rune.svg'} alt="" width="26" />
               <div class="fill">
                 <b>{hint || 'Touchez un lieu pour le consulter.'}</b>
                 <p class="muted small">Touchez un lieu pour voir son effet.</p>
@@ -523,13 +526,21 @@
             {#if balance}<ChevronRight size={16} />{/if}
           </button>
         {/each}
-        <button class="secondary" onclick={cover}
+        <button
+          class="secondary"
+          onclick={() => {
+            close();
+            cover();
+          }}
           >{#if balance}<Lock size={19} />{/if}Masquer ma main</button
         >
-        <a href={resolve('/')} class="gold">Retour à l’accueil</a>
+        {#if !online}<a href={resolve('/')} class="gold">Retour à l’accueil</a
+          >{/if}
         <small
           >{screen.theme.name} · {screen.warning ||
-            'Sauvegarde automatique sur cet appareil après chaque décision.'}</small
+            (online
+              ? 'Partie en ligne · Sauvegarde sur le serveur.'
+              : 'Sauvegarde automatique sur cet appareil après chaque décision.')}</small
         >
       </div>
     {/if}

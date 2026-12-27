@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import '@fontsource/cinzel/latin-700.css';
   import '@fontsource/atkinson-hyperlegible/latin-400.css';
   import '@fontsource/atkinson-hyperlegible/latin-700.css';
@@ -28,7 +29,7 @@
 </script>
 
 <svelte:head
-  ><link rel="icon" href="/rune.svg" /><meta
+  ><link rel="icon" href={base + '/rune.svg'} /><meta
     name="theme-color"
     content="#10121f"
   /></svelte:head

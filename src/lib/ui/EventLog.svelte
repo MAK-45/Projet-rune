@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import type { Screen } from './controller';
   import PlaceRecap from './PlaceRecap.svelte';
   import { recaps } from './resolution';
@@ -27,7 +28,7 @@
             ? cardInfo(item.card).art
             : placeArt(item.at!, screen.theme)}
         />
-      {:else}<img alt="" src="/rune.svg" class="mark" />{/if}
+      {:else}<img alt="" src={base + '/rune.svg'} class="mark" />{/if}
       <div class="fill">
         <small class="gold">Tour {item.turn} · {item.revision}</small>
         {#each item.lines as line, i (i + line)}<p>{line}</p>{/each}

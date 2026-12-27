@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { themes, variables } from './themes/registry';
   const previews = import.meta.glob<string>(
     './themes/packs/*/*.{webp,png,svg}',
@@ -33,7 +34,7 @@
     >
       <img
         src={previews[`./themes/packs/${theme.id}/${theme.preview}`] ??
-          `/${theme.id}/${theme.preview}`}
+          `${base}/${theme.id}/${theme.preview}`}
         alt=""
       />
       <strong>{theme.name} {choice === theme.id ? '✓' : ''}</strong>

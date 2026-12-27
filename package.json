@@ -16,11 +16,12 @@
     "simulate": "node --import tsx scripts/simulate.ts",
     "replay": "node --import tsx scripts/replay.ts",
     "campaign": "node --import tsx scripts/campaign.ts",
-    "report": "node --import tsx scripts/report.ts"
+    "report": "node --import tsx scripts/report.ts",
+    "server": "node --env-file-if-exists=.env --import tsx server/index.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@sveltejs/adapter-auto": "^7.0.1",
+    "@sveltejs/adapter-static": "3.0.11",
     "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^24.19.5",
@@ -38,10 +39,14 @@
     "vitest": "^4.1.12"
   },
   "dependencies": {
+    "@colyseus/core": "0.16.26",
+    "@colyseus/schema": "3.0.76",
+    "@colyseus/ws-transport": "0.16.5",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@fontsource/cinzel": "^5.3.1",
     "@fontsource/fraunces": "^5.3.2",
     "@fontsource/source-sans-3": "^5.3.2",
-    "@lucide/svelte": "^1.91.0"
+    "@lucide/svelte": "^1.91.0",
+    "colyseus.js": "0.16.22"
   }
 }

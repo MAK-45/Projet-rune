@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import Reserve from './Reserve.svelte';
   import { vignette } from './layouts/atlas';
   import type { Place } from '../engine/types';
@@ -27,7 +28,9 @@
     page.at
       ? placeArt(page.at, theme)
       : (card?.art ??
-          (player ? portrait(player.rune, theme) : '/obsidienne/city.webp')),
+          (player
+            ? portrait(player.rune, theme)
+            : base + '/obsidienne/city.webp')),
   );
 </script>
 

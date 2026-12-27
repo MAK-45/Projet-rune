@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { placeArt, where } from './library';
   import { phaseInfo, type PhaseNotice } from './phases';
   import { recaps } from './resolution';
@@ -54,7 +55,7 @@
       ? placeArt(location, theme)
       : theme?.layout === 'gallery' || theme?.layout === 'balance'
         ? placeArt(4, theme)
-        : '/obsidienne/city.webp',
+        : base + '/obsidienne/city.webp',
   );
 </script>
 

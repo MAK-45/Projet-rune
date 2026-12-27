@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { deities } from '$lib/ui/deities';
   import { resolve } from '$app/paths';
   import { goto } from '$app/navigation';
@@ -85,7 +86,7 @@
         ><ChevronLeft /></a
       >
       <div class="line title">
-        <img src="/rune.svg" alt="" width="22" /> CULTE
+        <img src={base + '/rune.svg'} alt="" width="22" /> CULTE
       </div>
       <span></span>
     </header>

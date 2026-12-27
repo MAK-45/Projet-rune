@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import Crown from '@lucide/svelte/icons/crown';
   import { colors } from './setup';
   import { placeArt, cardInfo } from './library';
@@ -24,7 +25,7 @@
     >
       {#if cue.kind === 'pose'}{cue.token}
       {:else if cue.kind === 'score'}<Crown size={38} />
-      {:else}<img src="/rune.svg" alt="" />{/if}
+      {:else}<img src={base + '/rune.svg'} alt="" />{/if}
     </div>
     {#each [0, 45, 90, 135, 180, 225, 270, 315] as angle (angle)}
       <i style:--angle={angle + 'deg'}></i>

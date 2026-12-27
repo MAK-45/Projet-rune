@@ -1,5 +1,17 @@
 # Jalon 7 · Colyseus
 
+## Version de la branche new_3
+
+Voir le [mode d’emploi](../README.md) et le [serveur](../server/RuneRoom.ts). Les sections de conception ci-dessous décrivent la cible initiale. La version actuelle utilise les choix suivants.
+
+- Deux mots de passe vérifiés côté serveur déterminent les droits. Seul l’administrateur peut ouvrir, lancer, suspendre ou réinitialiser une partie. Son départ ferme le salon, sans donner de privilèges à un joueur. Le code est facultatif pour simplifier la connexion. Il permet de cibler une table, sans constituer un secret.
+- Le serveur utilise une enveloppe JSON individuelle `snapshot` par connexion Colyseus. La projection publique et la vue privée sont produites ensemble par `viewFor`. Le journal public est envoyé par incréments avec `logOffset`. Une demande `sync` ou une reconnexion renvoie un instantané complet. Aucune main adverse, configuration secrète ou préférence de thème dans ces messages.
+- `control` gère les sièges et le cycle de la partie. La requête `act` inclut l’identifiant de la partie pour distinguer les revanches. Le serveur vérifie l’acteur associé à la session, la révision et la décision exacte. Chaque transition est enregistrée avant diffusion. L’archive contient l’état et les décisions privées nécessaires au rejeu. Les fichiers inactifs de plus de 24 h sont purgés au démarrage puis toutes les heures.
+- La reconnexion de 120 s vaut pendant la vie du processus. Les jetons de session ne sont pas restaurés après un redémarrage. Le rejeu d’une archive vérifie l’état, sans rouvrir le salon.
+
+## Conception initiale
+
+
 À entreprendre après validation du jeu local avec humains et IA. Conserver les mêmes [actions](game-model.md), règles, projections et composants. Installer et verrouiller des versions compatibles du serveur Colyseus et de son SDK client à ce jalon. Un processus Node distinct héberge les salles. SvelteKit ne contient aucune autorité de jeu.
 
 ## Salle privée et cycle de vie

@@ -3,7 +3,7 @@ import type { Place } from '../engine/types';
 import { localInfluence, patriarchStrength } from '../engine/influence';
 import { eventsFor, type EventRecord, type GameState } from '../engine';
 import { abilities, effects } from './descriptions';
-import { where, cardInfo } from './library';
+import { where, cardInfo } from './cardText';
 import type { Entry, PlaceNote, PublicPlay } from './storage';
 
 export function record(

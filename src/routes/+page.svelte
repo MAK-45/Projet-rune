@@ -1,6 +1,6 @@
 <script lang="ts">
   import { browser } from '$app/environment';
-  import { resolve } from '$app/paths';
+  import { base, resolve } from '$app/paths';
   import { onMount } from 'svelte';
   import Book from '@lucide/svelte/icons/book-open';
   import Landmark from '@lucide/svelte/icons/landmark';
@@ -13,6 +13,8 @@
   import Guide from '$lib/ui/Guide.svelte';
   import ThemePicker from '$lib/ui/ThemePicker.svelte';
   import { themes, themeFor, variables } from '$lib/ui/themes/registry';
+  import Online from '$lib/net/Online.svelte';
+  let local = $state(false);
   const table = browser ? getTable() : null;
   let theme = $state.raw(themeFor());
   const titles = {
@@ -60,85 +62,94 @@
   <title>CULTE · La Cité éternelle</title>
   <meta
     name="description"
-    content="Un jeu de stratégie et d’influence pour 2 à 5 joueurs sur le même appareil. Explorez la cité et choisissez votre voie de victoire."
+    content="Un jeu de stratégie et d’influence pour 2 à 5 joueurs en ligne ou sur le même appareil. Explorez la cité et choisissez votre voie de victoire."
   />
-  <link rel="preload" as="image" href="/obsidienne/city.webp" />
+  <link rel="preload" as="image" href={base + '/obsidienne/city.webp'} />
 </svelte:head>
-<div
-  class="skin home"
-  data-layout={theme.layout}
-  data-scheme={theme.scheme}
-  style={variables(theme)}
->
-  {#if theme.layout === 'list'}
-    <Cover {resume} {warning} open={(name) => (page = name)} />
-  {:else}
-    <main>
-      <div class="art" aria-hidden="true">
-        {#each Array.from({ length: 36 }, (_, i) => i + 1) as n (n)}
-          <i
-            style:left={((n * 37) % 100) + '%'}
-            style:bottom={((n * 41) % 65) + '%'}
-            style:animation-delay={-n * 0.8 + 's'}
-            style:animation-duration={4 + (n % 6) + 's'}
-          ></i>
-        {/each}
-      </div>
-      <button
-        class="settings"
-        aria-label="Apparence"
-        onclick={() => (page = 'settings')}><Settings size={22} /></button
-      >
-      <section class={['center', { saved: !!resume }]}>
-        <h1>CULTE</h1>
-        <div class="subtitle title divider"><span>La Cité éternelle</span></div>
-        {#if warning}<p class="warning">{warning}</p>{/if}
-        <div class="start">
-          {#if resume}
-            <a class="enter" href={resolve('/game')}
-              ><Play size={18} fill="currentColor" />{resume}</a
-            >
-            <a class="new" href={resolve('/setup')}>Nouvelle partie</a>
-          {:else}
-            <a class="enter" href={resolve('/setup')}
-              ><Play size={18} fill="currentColor" />Nouvelle partie</a
-            >
-          {/if}
+{#if !local}
+  <Online local={() => (local = true)} />
+{:else}
+  <button class="secondary full" onclick={() => (local = false)}
+    >Jouer en ligne</button
+  >
+  <div
+    class="skin home"
+    data-layout={theme.layout}
+    data-scheme={theme.scheme}
+    style={variables(theme)}
+  >
+    {#if theme.layout === 'list'}
+      <Cover {resume} {warning} open={(name) => (page = name)} />
+    {:else}
+      <main>
+        <div class="art" aria-hidden="true">
+          {#each Array.from({ length: 36 }, (_, i) => i + 1) as n (n)}
+            <i
+              style:left={((n * 37) % 100) + '%'}
+              style:bottom={((n * 41) % 65) + '%'}
+              style:animation-delay={-n * 0.8 + 's'}
+              style:animation-duration={4 + (n % 6) + 's'}
+            ></i>
+          {/each}
         </div>
-        <nav aria-label="Découvrir le jeu">
-          <button onclick={() => (page = 'rules')}><Book />Règles</button>
-          <button onclick={() => (page = 'atlas')}><Landmark />Lieux</button>
-          <button onclick={() => (page = 'cards')}><Cards />Cartes</button>
-        </nav>
-      </section>
-    </main>{/if}
-  {#if page}
-    <Sheet title={titles[page]} close={() => (page = null)}>
-      {#if page === 'settings'}
-        <div class="stack">
-          {#if themes.length > 1}<ThemePicker
-              current={theme.id}
-              cancel={() => (page = null)}
-              apply={(id) => {
-                if (id && table) {
-                  theme = table.setDeviceTheme(id);
-                  warning = table.warning;
-                }
-                page = null;
-              }}
-            />
-          {/if}<button class="secondary" aria-pressed={still} onclick={motion}
-            >Réduire les animations · {still ? 'Oui' : 'Non'}</button
-          >
-          <small
-            >La préférence de mouvement réduit de votre appareil reste
-            prioritaire.</small
-          >
-        </div>
-      {:else}<Guide {page} {theme} />{/if}
-    </Sheet>
-  {/if}
-</div>
+        <button
+          class="settings"
+          aria-label="Apparence"
+          onclick={() => (page = 'settings')}><Settings size={22} /></button
+        >
+        <section class={['center', { saved: !!resume }]}>
+          <h1>CULTE</h1>
+          <div class="subtitle title divider">
+            <span>La Cité éternelle</span>
+          </div>
+          {#if warning}<p class="warning">{warning}</p>{/if}
+          <div class="start">
+            {#if resume}
+              <a class="enter" href={resolve('/game')}
+                ><Play size={18} fill="currentColor" />{resume}</a
+              >
+              <a class="new" href={resolve('/setup')}>Nouvelle partie</a>
+            {:else}
+              <a class="enter" href={resolve('/setup')}
+                ><Play size={18} fill="currentColor" />Nouvelle partie</a
+              >
+            {/if}
+          </div>
+          <nav aria-label="Découvrir le jeu">
+            <button onclick={() => (page = 'rules')}><Book />Règles</button>
+            <button onclick={() => (page = 'atlas')}><Landmark />Lieux</button>
+            <button onclick={() => (page = 'cards')}><Cards />Cartes</button>
+          </nav>
+        </section>
+      </main>{/if}
+    {#if page}
+      <Sheet title={titles[page]} close={() => (page = null)}>
+        {#if page === 'settings'}
+          <div class="stack">
+            {#if themes.length > 1}<ThemePicker
+                current={theme.id}
+                cancel={() => (page = null)}
+                apply={(id) => {
+                  if (id && table) {
+                    theme = table.setDeviceTheme(id);
+                    warning = table.warning;
+                  }
+                  page = null;
+                }}
+              />
+            {/if}<button class="secondary" aria-pressed={still} onclick={motion}
+              >Réduire les animations · {still ? 'Oui' : 'Non'}</button
+            >
+            <small
+              >La préférence de mouvement réduit de votre appareil reste
+              prioritaire.</small
+            >
+          </div>
+        {:else}<Guide {page} {theme} />{/if}
+      </Sheet>
+    {/if}
+  </div>
+{/if}
 
 <style>
   main {
